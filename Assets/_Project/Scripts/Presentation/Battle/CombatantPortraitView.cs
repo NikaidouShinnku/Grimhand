@@ -218,6 +218,15 @@ namespace Grimhand.Presentation.Battle
             ResetInterruptedPresentationState();
         }
 
+        void OnEnable()
+        {
+            if (!_actionFocusMounted)
+                return;
+
+            ClearActionFocusLayer();
+            RestoreHomePosition();
+        }
+
         public void BeginPlanningIdle()
         {
             if (_isDead || _isAnimating || portraitImage == null || _visuals == null)
@@ -862,6 +871,10 @@ namespace Grimhand.Presentation.Battle
                 _actionFocusOriginalParent = null;
                 return;
             }
+
+            // 停用过程中不能改父物体，留到重新启用时归位。
+            if (!portraitRoot.gameObject.activeInHierarchy || !gameObject.activeInHierarchy)
+                return;
 
             if (_actionFocusOriginalParent != null)
             {

@@ -731,6 +731,8 @@ namespace Grimhand.Presentation.Battle
 
                 if (viewport.GetComponent<RectMask2D>() == null)
                     viewport.gameObject.AddComponent<RectMask2D>();
+                // 头像圆盘与描边会略微探出卡面，遮罩四周留出余量
+                viewport.GetComponent<RectMask2D>().padding = new Vector4(-40f, -30f, -40f, -30f);
             }
 
             var content = handArea.Find("HandScroll/Viewport/Content");

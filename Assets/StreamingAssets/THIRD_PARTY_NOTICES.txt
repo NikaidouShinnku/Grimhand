@@ -42,3 +42,9 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 For a list of contributors to the Freedoom project, see the file
 CREDITS.
+
+Lettering in menu buttons and English title plates
+--------------------------------------------------
+Images rendered with Fusion Pixel Font (https://github.com/TakWolf/fusion-pixel-font)
+and Cinzel (https://github.com/google/fonts/tree/main/ofl/cinzel), both under the
+SIL Open Font License 1.1. The font files themselves are not included.

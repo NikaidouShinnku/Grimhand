@@ -1,0 +1,2659 @@
+{} 神圣灌注：再打出 {}	{} Holy Infusion: play {} again
+原攻击未能执行，再战取消	The original attack failed, so Encore is cancelled
+狂怒不足或已改为战旗供能	Not enough Rage, or it now powers the War Banner
+{} 被封印，进入弃牌堆且不生效	{} is sealed: discarded with no effect
+{} 被应对状态压制	{} is suppressed by a Counter Status
+翡翠短刀：下回合能量	Jade Dagger: energy next turn
+混沌之心弃牌：{}	Heart of Chaos discards: {}
+深渊之眼：即将抽到 {}	Eye of the Abyss: next draw is {}
+灵魂裂隙：{} 失去 {} 生命	Soul Rift: {} loses {} HP
+手动加入意图：{}（{}）	Added intent: {} ({})
+小治疗药水	Small Healing Potion
+回复该角色15%HP（含遗物治疗加成）	Heal this hero for 15% HP (relic healing bonuses apply)
+大治疗药水	Large Healing Potion
+全队存活成员各回复10%HP（含遗物治疗加成）	Heal every living hero for 10% HP (relic healing bonuses apply)
+力量药剂	Strength Potion
+使该角色获得增伤30%（1回合）	This hero gains 30% DMG Up (1 turn)
+铁壁药剂	Ironwall Potion
+使该角色获得30点护甲	This hero gains 30 Block
+泉水瓶	Spring Water Flask
+回复该角色15%HP	Heal this hero for 15% HP
+镜之碎片	Mirror Shard
+复制上一回合最后打出的己方攻击牌，由原出牌者再执行一次完整效果	Repeat the last Attack card your team played last turn, performed in full by its original user
+古卷残页	Torn Ancient Scroll
+本回合能量+2（不超过能量上限）	+2 Energy this turn (cannot exceed the cap)
+烟雾弹	Smoke Bomb
+本回合所有角色（含敌我）闪避率+50%	All units, friend and foe, gain 50% Dodge this turn
+专注药剂	Focus Potion
+选择一名我方角色，立刻抽取5张该角色的卡牌	Choose a hero and immediately draw 5 of their cards
+无效消耗品。	Invalid consumable.
+无效目标。	Invalid target.
+目标无效。	Invalid target.
+{} DEF+{}%（本回合·消耗品）	{} DEF +{}% (this turn, consumable)
+古卷残页：能量 +2	Torn Ancient Scroll: +2 Energy
+烟雾弹：全队闪避率 +50%	Smoke Bomb: team Dodge +50%
+{} 专注药剂抽 {} 张	{} draws {} cards from the Focus Potion
+上一回合未打出可用的攻击牌。	No usable Attack card was played last turn.
+无效战斗。	Invalid battle.
+第一回合无法使用镜之碎片。	Mirror Shard cannot be used on turn 1.
+上一回合未打出攻击牌。	No Attack card was played last turn.
+上一张攻击牌的出牌者已无法行动。	The user of that Attack card can no longer act.
+真实伤害	True damage
+{} -> {}（真实）	{} -> {} (true)
+{} 无敌	{} is Invulnerable
+{} 闪避	{} dodges
+{} 铁壁转化	{} Ironwall conversion
+{} 下次攻击+3	{}: next attack +3
+立即抽 {} 张牌	Draw {} cards now
+敌方下回合能量 -{}	Enemy energy next turn -{}
+下回合能量回复 -{}	Energy regained next turn -{}
+{} 武装「伤害转嫁×2」	{} readies "Damage Transfer ×2"
+{} 闪避率 +{}%	{} Dodge +{}%
+{} 消耗护甲 {}	{} spends {} Block
+获得 {} 能量	Gain {} Energy
+下回合开始获得 {} 能量	Gain {} Energy at the start of next turn
+{} 费用+{}	{} cost +{}
+下回合开始获得{}×{}	Gain {}×{} at the start of next turn
+灵界封印：敌方下一张牌将失效	Spirit Seal: the enemy's next card will fizzle
+未知意图	Unknown intent
+{} 被威慑：下回合无法使用卡牌	{} is Deterred: cannot use cards next turn
+骷髅兵	Skeleton Soldier
+蛇神的回应降临	The Serpent God answers
+下回合额外抽 {} 张	Draw {} extra cards next turn
+{} {} 层数翻倍	{}: {} stacks doubled
+{} {} 层数与持续时间翻倍	{}: {} stacks and duration doubled
+{} 护甲被移除	{} loses all Block
+{} 劫掠了 {} 的 {} 护甲	{} plunders {}'s {} Block
+{} 偷取了全体敌人的增益	{} steals every enemy's buffs
+{} 偷取了 {} 的增益	{} steals {}'s buffs
+神圣轮回：将 {} 张消耗牌洗回抽牌堆并祛除消耗	Sacred Cycle: {} exhausted cards return to the draw pile and lose Exhaust
+战旗抵扣	Banner discount
+当前无法使用消耗品。	Consumables cannot be used right now.
+未知消耗品。	Unknown consumable.
+需要选择目标。	Choose a target.
+取消已失效的再次使用	Removed an Encore that is no longer valid
+女王的命令：伤害×2 转嫁给 {}	Queen's Command: damage ×2 is transferred to {}
+{} 应对反击 {}	{} counterattacks {}
+(应对反击)	(Counter)
+潮汐之力	Power of the Tides
+深渊凝视	Abyssal Gaze
+贯穿之触手	Piercing Tentacle
+夹断护甲	Shatter Pinch
+溃烂钳击	Festering Claw
+终焉守护	Final Guard
+终焉召唤	Final Summons
+麻痹之电	Paralyzing Shock
+阿努比斯化身	Avatar of Anubis
+【消耗】	[Exhaust]
+【快速启动】	[Quick]
+【应对攻击】	[Counter: Attack]
+裂斧斩	Riftaxe Cleave
+【前/中】造成8伤害。有狂怒时消耗1点，额外造成4伤害。	[Front/Mid] Deal 8 damage. If you have Rage, spend 1 to deal 4 more.
+铁臂架挡	Iron-Arm Guard
+获得10护甲。	Gain 10 Block.
+反击重劈	Retaliating Chop
+【前/中】造成14伤害。最多消耗2点狂怒，每点使本牌伤害+4。	[Front/Mid] Deal 14 damage. Spend up to 2 Rage; +4 damage per Rage.
+压住怒火	Bottle the Fury
+【快速启动】【消耗】获得1点狂怒。	[Quick] [Exhaust] Gain 1 Rage.
+斧柄佯攻	Haft Feint
+【前/中】造成5伤害，使目标获得10%虚弱（2回合）。	[Front/Mid] Deal 5 damage and apply 10% Weak (2 turns).
+立稳脚步	Steady Footing
+获得8护甲。若自身处于前排，与中排友方交换位置。	Gain 8 Block. If you are in Front, swap places with the ally in Mid.
+横斧破阵	Sweeping Breaker
+【AOE】造成7伤害。消耗1点狂怒，清除自身的虚弱和易伤；没有狂怒仍可攻击。	[AOE] Deal 7 damage. Spend 1 Rage to clear your Weak and Vulnerable; you may still attack without Rage.
+破甲重劈	Armor-Splitting Chop
+【前/中】造成12伤害。伤害前移除目标一半护甲，每移除2护甲，本牌伤害+1。	[Front/Mid] Deal 12 damage. First remove half the target's Block; +1 damage per 2 Block removed.
+忍痛架挡	Grit and Guard
+获得9护甲；消耗所有狂怒，若消耗了狂怒，额外获得等同于出牌时自身已有护甲的护甲，最多30点。	Gain 9 Block and spend all Rage. If any was spent, also gain Block equal to the Block you had when playing this, up to 30.
+踏阵	Battle Stride
+【快速启动】与前排友方交换位置；已在前排则不换位。获得5护甲。	[Quick] Swap places with the ally in Front; no swap if you are already there. Gain 5 Block.
+锁定猎物	Mark the Prey
+【前/中/后】使目标获得15%易伤（2回合）。	[Front/Mid/Back] Apply 15% Vulnerable (2 turns).
+侧斧卸力	Side-Axe Deflect
+【应对攻击】获得45%减伤。成功应对时获得1点狂怒；本牌每次使用最多获得1点。	[Counter: Attack] Gain 45% damage reduction. On a successful counter, gain 1 Rage (once per use).
+短柄追击	Short-Haft Pursuit
+【前/中】造成7伤害。若目标本回合已被攻击，额外造成4伤害。	[Front/Mid] Deal 7 damage. If the target was already attacked this turn, deal 4 more.
+沉怒	Smoldering Fury
+【消耗】获得2点狂怒。	[Exhaust] Gain 2 Rage.
+裂盔	Helm Splitter
+【前/中】造成24伤害。最多消耗3点狂怒，每点使伤害+5。	[Front/Mid] Deal 24 damage. Spend up to 3 Rage; +5 damage per Rage.
+回斧连斩	Whirling Follow-Up
+【前/中】对同一目标造成6伤害两次。最多消耗2点狂怒，每点使每段伤害+2。	[Front/Mid] Deal 6 damage to one target twice. Spend up to 2 Rage; +2 damage per hit per Rage.
+贯阵斧	Line-Piercing Axe
+【前/中】造成13伤害，并对目标身后一格的敌人造成7伤害。最多消耗2点狂怒，每点使两处伤害分别+2。	[Front/Mid] Deal 13 damage, plus 7 to the enemy one position behind. Spend up to 2 Rage; +2 to both hits per Rage.
+浴血斧锋	Bloodbathed Edge
+【前/中】造成16伤害。自身HP不高于50%时额外造成6伤害。	[Front/Mid] Deal 16 damage. At 50% HP or below, deal 6 more.
+铁肺	Iron Lungs
+获得17护甲，清除自身的虚弱。	Gain 17 Block and clear your Weak.
+迎锋	Meet the Blade
+【应对攻击】获得60%减伤，反击攻击者8伤害。最多消耗2点狂怒，每点使反击伤害+3。	[Counter: Attack] Gain 60% damage reduction and strike back for 8 damage. Spend up to 2 Rage; +3 counter damage per Rage.
+怒吼驱怯	Fearless Roar
+清除自身的易伤。最多消耗2点狂怒，每点获得6护甲。	Clear your Vulnerable. Spend up to 2 Rage; gain 6 Block per Rage.
+追猎终结	Hunter's Finish
+【前/中】造成20伤害。击败目标后，下回合抽牌后，从自己的弃牌堆选择1张1费或以下的攻击牌加入手牌。	[Front/Mid] Deal 20 damage. If this defeats the target, after drawing next turn choose 1 of your Attack cards costing 1 or less from the discard pile and add it to your hand.
+并肩抵御	Shoulder to Shoulder
+自身与一名其他友方各获得12护甲。	You and one other ally each gain 12 Block.
+专注怒意	Focused Wrath
+【消耗】本场战斗中，自身每回合首次因敌方攻击牌损失HP时，额外获得1点狂怒。	[Exhaust] For this battle, the first time each turn you lose HP to an enemy Attack card, gain 1 extra Rage.
+旋斧风暴	Whirlaxe Storm
+【AOE】造成12伤害，敌方存活人数每少于3人一人，额外造成8伤害。消耗所有狂怒；若消耗了狂怒，本牌伤害增加30%。	[AOE] Deal 12 damage, plus 8 for each living enemy fewer than 3. Spend all Rage; if any was spent, this card deals 30% more damage.
+撕开战线	Tear the Line
+【前/中】造成19伤害。目标存活且能被换位时，与其身后一格的敌人交换位置。	[Front/Mid] Deal 19 damage. If the target survives and can be moved, it swaps places with the enemy behind it.
+留力再战	Hold Something Back
+获得14护甲。本回合结束时，留住手中未打出的裂斧攻击牌。	Gain 14 Block. At the end of this turn, keep unplayed Riftaxe Attack cards in your hand.
+淬怒	Tempered Fury
+【消耗】本场战斗中，每回合第一次通过卡牌耗尽狂怒后，下回合抽牌后，从自己的弃牌堆选择1张防御牌加入手牌。	[Exhaust] For this battle, after the first time each turn a card empties your Rage, choose 1 of your Defense cards from the discard pile after drawing next turn.
+猎者喘息	Hunter's Respite
+【消耗】消耗最多3点狂怒，每点回复4HP。无狂怒时不能使用。	[Exhaust] Spend up to 3 Rage; heal 4 HP per Rage. Cannot be played without Rage.
+不死不休	To the Death
+【消耗】与一名敌人【死斗】。它被击败后，若战斗继续，下回合从弃牌堆取回最多3张自己的攻击牌，使其在手中时费用为0。	[Exhaust] Enter a [Death Duel] with an enemy. When it is defeated and the battle goes on, next turn recover up to 3 of your Attack cards from the discard pile; they cost 0 while in hand.
+狂战之魂	Soul of Frenzy
+燃尽战旗	Burning War Banner
+【消耗】从下回合起，本场战斗中狂怒不再流失，全队出牌自动优先消耗狂怒抵扣费用：每点抵扣1费，每牌最多2费，X费牌除外。狂怒不再强化卡牌效果。	[Exhaust] From next turn on, Rage no longer decays this battle and all cards your team plays automatically spend Rage to pay costs: 1 Rage per 1 cost, up to 2 per card, X-cost cards excluded. Rage no longer empowers cards.
+受到敌方攻击并实际损失HP后获得1点狂怒，同一敌牌一次，此来源每回合最多2点。狂怒上限4，从第2回合起回合开始流失1点。毒、烧、反伤、自伤、献祭及友伤不产生狂怒。	Gain 1 Rage after losing HP to an enemy attack, once per enemy card and up to 2 per turn from this source. Rage caps at 4 and decays by 1 at the start of each turn from turn 2. Poison, Burn, reflected, self-inflicted, Sacrifice and friendly damage grant no Rage.
+狂怒	Rage
+狂怒流失	Rage decays
+凿甲：移除{}护甲	Armor Chisel: {} Block removed
+踏阵：与前排交换	Battle Stride: swapped with Front
+死斗：{}与{}	Death Duel: {} vs {}
+未出牌返还狂怒	Rage refunded for unplayed cards
+立稳脚步：与中排友方交换位置	Steady Footing: swapped with the ally in Mid
+死斗胜利	Death Duel won
+{}：取回{}	{}: recovered {}
+【消耗】本场战斗中，攻击牌获得【继承】，自身防御牌禁用。每回合首张非消耗、非快速启动攻击可【再战】一次。	[Exhaust] For this battle your Attack cards gain [Retain] and your Defense cards are disabled. Each turn, your first Attack without Exhaust or Quick may [Encore] once.
+狂战之魂：攻击继承，首张攻击可再战，自身防御禁用	Soul of Frenzy: attacks Retain, first attack may Encore, own Defense disabled
+幽灵女王之怒	Ghost Queen's Wrath
+{} 虚化并准备「幽灵女王之怒」	{} turns Ethereal and prepares Ghost Queen's Wrath
+{} 护甲获取 +1	{} Block gain +1
+造成 {} 的伤害{}	Deal {} damage{}
+造成 {} 点伤害{}	Deal {} damage{}
+，贯通后方 {}% 伤害	, piercing for {}% behind
+，打后排仅 {}% 威力	, only {}% power against Back
+，对后排威力增加 {}%	, +{}% power against Back
+，无视目标护甲	, ignoring Block
+，无视目标 {}% 护甲	, ignoring {}% of Block
+，目标 HP 低于 {}% 时额外 +{}	, +{1} more if the target is below {0}% HP
+，目标本回合已被攻击则伤害 +{}%	, +{}% if the target was already attacked this turn
+，回复等量 HP	, heal the same amount
+，回复造成伤害 {}% 的 HP	, heal for {}% of damage dealt
+，击杀回复 {} HP	, heal {} HP on kill
+，重复 {} 次	, repeated {} times
+，本回合敌方每使用一张攻击牌额外重复 {} 次（包括未生效的）	, repeated {} more times for each Attack card enemies use this turn (even if it fails)
+，目标有任意状态时改为 {} 伤害	, or {} damage if the target has any status
+，目标有减益状态时改为 {} 伤害	, or {} damage if the target has a debuff
+，本回合已使用攻击牌时改为 {} 伤害	, or {} damage if an Attack card was used this turn
+，本回合未受攻击时改为 {} 伤害	, or {} damage if you were not attacked this turn
+，自身护甲>{}时改为 {} 伤害	, or {1} damage if your Block is above {0}
+，目标有{}时额外 +{}	, +{1} if the target has {0}
+，速度快于所有敌人时额外 +{}	, +{} if you are faster than every enemy
+，对自身造成 {} 伤害	, deal {} damage to yourself
+恢复 {} 的生命	Restore {} HP
+恢复 {} 点生命	Restore {} HP
+获得 {} 的护甲	Gain {} Block
+获得 {} 点护甲	Gain {} Block
+【献祭{}%】	[Sacrifice {}%]
+【献祭{}】	[Sacrifice {}]
+【献祭】	[Sacrifice]
+出牌被锁定	Card play is locked
+狂战之魂期间无法使用自身防御牌	You cannot use your Defense cards during Soul of Frenzy
+缠绕期间无法出牌	Cannot play cards while Constricting
+攻击牌被锁定	Attack cards are locked
+{} {}，{} 未生效	{} {}: {} has no effect
+锁定返还能量	Energy refunded by lock
+伤害	Damage
+护甲	Block
+治疗	Healing
+状态	Status
+抽牌	Draw
+反射	Reflect
+威力	Power
+伤害 {}	Damage {}
+护甲 {}	Block {}
+治疗 {}	Heal {}
+状态 {}	Status {}
+抽牌 {}	Draw {}
+【前/中】	[Front/Mid]
+【前/中/后】	[Front/Mid/Back]
+【后排】	[Back]
+【中/后】	[Mid/Back]
+可以选择前排或中排的一名队友	Choose an ally in Front or Mid
+可以选择后排的一名队友	Choose an ally in Back
+可以选择中排或后排的一名队友	Choose an ally in Mid or Back
+可以选择任意一名队友	Choose any ally
+可以选择前排和中排的一名敌人	Choose an enemy in Front or Mid
+可以选择前排、中排或后排的一名敌人	Choose an enemy in Front, Mid or Back
+可以选择后排的一名敌人	Choose an enemy in Back
+可以选择中排和后排的一名敌人	Choose an enemy in Mid or Back
+{}（复活祝福）	{} (Revive Blessing)
+女王的威慑	Queen's Deterrence
+摄魂	Soul Drain
+女王的诅咒	Queen's Curse
+女王的命令	Queen's Command
+对敌方全体生效	Affects every enemy
+中毒×层数	Poison ×stacks
+回合开始每层造成1伤害，无视护甲	At turn start, take 1 damage per stack, ignoring Block
+减伤×层数	Damage Reduction ×stacks
+减少单位受到的伤害，每层减1%	Take 1% less damage per stack
+减速×层数	Slow ×stacks
+每层使角色减少1点SPD	-1 SPD per stack
+增伤×层数	DMG Up ×stacks
+攻击卡获得伤害加成，每层加1%	Attack cards deal 1% more damage per stack
+应对攻击	Counter: Attack
+当该角色受到攻击前，应对的效果会生效	Triggers just before this unit is attacked
+应对状态	Counter: Status
+当选择的目标使用状态牌时，应对的效果会生效	Triggers when the chosen target uses a Status card
+应对防御	Counter: Defense
+当选择的目标使用防御牌时，应对的效果会生效	Triggers when the chosen target uses a Defense card
+强固×层数	Fortify ×stacks
+增加防御卡给予的护甲，每层加1%	Defense cards give 1% more Block per stack
+易伤×层数	Vulnerable ×stacks
+增加单位受到的伤害，每层加1%	Take 1% more damage per stack
+污染	Tainted
+卡牌拥有者死亡，无法使用	The card's owner is dead, so it cannot be used
+消耗	Exhaust
+使用后进入消耗堆，本场不再抽到；神圣轮回可将其洗回	Goes to the exhaust pile after use and is not drawn again this battle; Sacred Cycle can return it
+灼烧×层数	Burn ×stacks
+回合结束每层造成1伤害，无视防御力	At turn end, take 1 damage per stack, ignoring defense
+献祭	Sacrifice
+使用后扣除自己生命值	Lose HP after use
+破损×层数	Frail ×stacks
+减少防御卡给予的护甲，每层减1%	Defense cards give 1% less Block per stack
+虚化	Ethereal
+本回合最多只受到1点伤害	Take at most 1 damage per hit this turn
+虚弱×层数	Weak ×stacks
+造成的伤害减少，每层减1%	Deal 1% less damage per stack
+烙印	Brand
+累计三层时该角色会即死	At three stacks this unit dies instantly
+召唤	Summon
+效果会召唤单位或造物进入战场	Brings a unit or construct onto the battlefield
+衍生	Token
+战斗中生成的临时卡牌，通常不进入常规构筑	A temporary card created in battle; not part of normal decks
+继承	Retain
+回合结束仍留在手牌，不会因回合结束被弃置	Stays in your hand at end of turn instead of being discarded
+再战	Encore
+狂战之魂每回合首张符合条件的攻击产生一次虚幻的再次使用机会。独立付费和选目标，按行动顺序执行，不复制进牌库。取消原牌会连带取消再次使用。	During Soul of Frenzy, your first eligible attack each turn creates a phantom second use. It is paid for and targeted separately, resolves in action order and is not added to your deck. Cancelling the original also cancels the Encore.
+死斗	Death Duel
+双方存活时，使用者的单体攻击只能选择死斗目标，且可跨排攻击。目标的普通单体攻击在射程允许时优先攻击使用者；AOE和指定目标的技能不受影响。目标死亡后，若使用者仍存活且战斗继续，下回合正常抽牌后，可从自己的弃牌堆选择最多3张攻击牌加入手牌，在手中时费用为0；不能超过手牌上限。	While both live, the user's single-target attacks can only hit the duel target, from any position. The target's normal single-target attacks prefer the user when in range; AOE and fixed-target skills are unaffected. When the target dies, if the user is alive and the battle goes on, after drawing next turn the user may take up to 3 Attack cards from their discard pile; they cost 0 while in hand. Hand limit applies.
+狂怒供能	Rage Power
+全队打牌时自动优先消耗现有狂怒抵扣费用，每点抵扣1费，每张牌最多2费。选牌预留，确认计划时支付，取消选牌释放预留。X费牌不参与。狂怒不再流失，也不再强化卡牌效果。	All cards your team plays automatically spend Rage to pay costs: 1 Rage per 1 cost, up to 2 per card. Rage is reserved on selection, paid on confirm and released on cancel. X-cost cards excluded. Rage no longer decays or empowers cards.
+自爆	Self-Destruct
+使用或触发后会牺牲自身并造成相应效果	Sacrifices itself for its effect when used or triggered
+额外手牌	Extra Hand
+额外置入手牌，不占用本回合常规抽牌名额	Added on top of your normal draw this turn
+缠绕可用	Usable while Constricting
+即使处于缠绕禁牌状态也可以打出	Can be played even while Constrict locks your cards
+快速启动	Quick
+打出后立即生效，无需等到本回合结算	Resolves the moment you play it, before the turn is resolved
+先手	Opener
+本回合全场第一个行动时触发额外效果	Bonus effect if this is the very first action of the turn
+压轴	Finale
+本回合全场最后一个行动时触发额外效果	Bonus effect if this is the very last action of the turn
+接力	Relay
+紧接在另一名队友的行动之后时触发额外效果	Bonus effect if this comes right after another ally's action
+截击	Intercept
+紧接在敌人的行动之后时触发额外效果	Bonus effect if this comes right after an enemy's action
+近战	Melee
+主要作用于前排与中排目标	Mainly hits Front and Mid
+可选择后排等指定站位目标	Can target chosen positions such as Back
+贯穿	Pierce
+命中主目标后可能继续影响后方单位	May carry on to units behind after hitting the main target
+可攻击后排；对后排可能有伤害修正	Can hit Back; damage against Back may be modified
+{} 鼠群狂怒 +{}% 攻击（本场死亡 {}）	{} Pack Fury +{}% attack (deaths this battle: {})
+易伤	Vulnerable
+{} 换位共鸣 +{} 最大生命	{} Shift Resonance: +{} max HP
+{} 虚化	{} turns Ethereal
+深渊侵蚀	Abyssal Erosion
+{} 伤害翻倍	{} damage doubled
+{} 最终鲜血仪式：下回合额外抽 {} 张	{} Final Blood Ritual: draw {} extra cards next turn
+（天神下凡）	 (Divine Descent)
+沙矛计数：消耗牌 +1	Sand Spear count: exhausted cards +1
+{}：尚无消耗牌计数	{}: no exhausted cards counted yet
+（沙矛重塑）	 (Sand Spear Reforge)
+{}：{} 伤 ×{}（消耗牌计数）	{}: {} damage ×{} (exhausted cards)
+终焉召唤失败：缺少深渊怪物模板	Final Summons failed: no abyss monster template
+终焉守护：能量被清空	Final Guard: all energy lost
+终焉守护：下回合无法回复能量	Final Guard: no energy regained next turn
+鲜血傀儡庇护换位	Blood Puppet's Shelter swaps positions
+{} 背水一战：HP 保留 1	{} Last Stand: HP held at 1
+瘟疫蔓延：传染 {} 层中毒	Plague Spread: {} Poison spreads
+与身后交换站位	Swap places with the unit behind
+与友方交换站位	Swap places with an ally
+后排与随机敌人交换站位	Swap a random enemy with Back
+站位交换	Swap positions
+{} 太阳金字塔：全队 +{} 护甲	{} Sun Pyramid: team gains {} Block
+赤红烈焰靴 -> {}	Crimson Flame Boots -> {}
+{} 血祭坛 增伤+{}%	{} Blood Altar DMG Up +{}%
+翡翠短刀：下回合额外抽1张牌并回复2点能量	Jade Dagger: next turn draw 1 extra card and regain 2 energy
+{} 奇迹之叶（剩余 {} 次）	{} Miracle Leaf ({} left)
+{} 血祭换能	{} Blood Rite energy
+{} 无能量可消耗	{} has no energy to spend
+易爆骷髅头	Explosive Skull
+骷髅自爆	Skull explosion
+鼠人	Ratman
+{}（鼠群呼唤）	{} (Rat Swarm Call)
+{} 法老复苏	{} Pharaoh's Revival
+{} 临终庇护	{} Deathbed Shelter
+{} 血债累击 +{}%	{} Blood Debt +{}%
+{} 血债累击结束	{} Blood Debt ends
+血祭节流：{} 费用-1	Blood Rite Thrift: {} cost -1
+零点共鸣 +1 能量	Zero Resonance: +1 Energy
+慢性毒素：中毒层数减半续存	Chronic Toxin: half the Poison lingers
+{} 已被封印武装夺取，临时加入手牌（费用+1）	{} seized by Sealed Arms and added to your hand (cost +1)
+{}（封印武装）	{} (Sealed Arms)
+刑法连击	Penal Combo
+刻上烙印	Brand
+铁壁牢门	Ironbar Gate
+打开囚笼	Open the Cage
+压迫气场	Oppressive Aura
+铁腕制裁	Iron-Fisted Sentence
+上锁	Lock Up
+审判裁决	Final Verdict
+凋零刺击	Withering Thrust
+灵魂吸取	Soul Siphon
+黑暗护盾	Dark Shield
+瘟疫之潮	Tide of Plague
+号令亡者	Command the Dead
+雪上加霜	Insult to Injury
+腐化电网	Corrupted Shocknet
+海洋神盾	Ocean's Aegis
+潮汐神力	Tidal Might
+漩涡吸引	Vortex Pull
+深渊吞噬	Abyssal Devour
+女神之怒	Goddess's Wrath
+潮汐掌握	Tidal Mastery
+魔化潮汐	Fiendish Tide
+中毒	Poison
+减速	Slow
+灼烧	Burn
+增伤	DMG Up
+强固	Fortify
+嘲讽	Taunt
+誓死守护	Sworn Guard
+吸血光环	Vampiric Aura
+复活祝福	Revive Blessing
+不屈意志	Unyielding Will
+亡灵毒	Necrotic Poison
+骨之王座	Bone Throne
+最终鲜血仪式	Final Blood Ritual
+沙矛重塑	Sand Spear Reforge
+鼠群呼唤	Rat Swarm Call
+天神下凡	Divine Descent
+破损	Frail
+隐身	Hidden
+威慑	Deterred
+神罚	Divine Punishment
+狂怒增伤	Frenzied DMG Up
+狂怒易伤	Frenzied Vulnerable
+突击增伤	Assault DMG Up
+突击易伤	Assault Vulnerable
+背水增伤	Last Stand DMG Up
+低血狂怒	Low-HP Fury
+孤猎	Lone Hunt
+连击	Combo
+血债累击	Blood Debt
+魂火节流	Soulfire Thrift
+潮汐减耗	Tidal Discount
+减伤	Damage Reduction
+应对姿态	Counter Stance
+战意觉醒	Awakened Will
+重甲强化	Heavy Armor
+最终壁垒	Final Bulwark
+背水一战	Last Stand
+瘟疫蔓延	Plague Spread
+神圣灌注	Holy Infusion
+腐朽化身	Avatar of Decay
+鲜血狂欢	Blood Revel
+血族传承	Bloodline Legacy
+分血仪式	Blood Sharing Rite
+缠绕	Constrict
+毒囊破裂	Burst Venom Sac
+不朽蛇蜕	Undying Molt
+祈求远古蛇神	Prayer to the Serpent God
+延迟伤害	Delayed Damage
+两界行者	Walker of Two Worlds
+灵能体	Psionic Body
+灵界封印	Spirit Seal
+状态封印	Status Seal
+绝望之魂	Soul of Despair
+灵界降临	Spirit Realm Descent
+永恒虚无	Eternal Void
+蛇神降临	Serpent God Descends
+蛇之疾速	Serpent's Speed
+加速	Haste
+减益免疫	Debuff Immunity
+涨潮	Rising Tide
+浪潮	Surge
+退潮	Ebbing Tide
+荆棘护甲	Thorn Armor
+战斗咆哮	Battle Roar
+末日预言	Doom Prophecy
+生命之泉	Spring of Life
+苦痛转化	Pain Conversion
+千蛇窟	Nest of a Thousand Snakes
+灵能箭雨	Psionic Arrow Rain
+灵能掌握	Psionic Mastery
+灵魂纽带	Soul Bond
+借机攻击架势	Opportunist Stance
+鲜血傀儡庇护	Blood Puppet's Shelter
+囚笼损耗	Cage attrition
+烙印引爆	Brand detonates
+缠绕解除，可再次出牌	Constrict ends; cards can be played again
+引爆毒囊	Venom Sac detonated
+绝望之魂回收	Soul of Despair returns
+蛇神的回应	Serpent God's Answer
+蛇神的回应置入手牌	Serpent God's Answer added to hand
+{} 置入手牌	{} added to hand
+（荆棘护甲）	 (Thorn Armor)
+（末日预言）	 (Doom Prophecy)
+（灵能箭雨）	 (Psionic Arrow Rain)
+{} 下回合开始获得{}护甲	{} gains {} Block at the start of next turn
+灵能预知：选择要弃置的牌	Psionic Foresight: choose cards to discard
+时空紊乱清除额外手牌	Time Warp clears extra cards
+时空紊乱重抽	Time Warp redraw
+新卡牌	New Card
+当生命第一次低于上限三分之一时，获得1回合【虚化】（本回合受到的所有攻击最多造成1点伤害），并将幽灵女王之怒加入下回合手牌	The first time HP drops below one third, become [Ethereal] for 1 turn (attacks deal at most 1 damage) and add Ghost Queen's Wrath to next turn's hand
+Boss特性	Boss Trait
+万蛇噬心	Ten Thousand Fangs
+【AOE】缠绕所有目标，使其每回合开始时受到20伤害，持续2回合。缠绕期间，毒蛇女王无法使用卡牌	[AOE] Constrict every target: 20 damage at the start of each turn for 2 turns. The Serpent Queen cannot use cards while Constricting
+不动如山	Immovable Mountain
+【应对攻击】获得90%减伤。获得20%减伤（3回合）	[Counter: Attack] Gain 90% damage reduction. Gain 20% damage reduction (3 turns)
+【消耗】在本场战斗中，当第一次血量降至25%以下时，恢复20HP	[Exhaust] This battle, the first time HP falls below 25%, restore 20 HP
+【消耗】在本场战斗中，每当自身获得中毒状态时（无论是否免疫），获得10%增伤（5回合）	[Exhaust] This battle, whenever you are Poisoned (even if immune), gain 10% DMG Up (5 turns)
+在本回合中，受到下次攻击后，获得虚化（1回合）	This turn, after the next time you are attacked, become Ethereal (1 turn)
+举盾	Raise Shield
+获得10护甲	Gain 10 Block
+举盾格挡	Shield Block
+【消耗】在本场战斗中，当任何敌人交换位置时，对其造成10伤害	[Exhaust] This battle, whenever an enemy changes position, deal 10 damage to it
+刀枪不入	Impervious
+消除自身的虚弱、破损和易伤状态，并获得20%减伤（2回合）	Clear your Weak, Frail and Vulnerable, and gain 20% damage reduction (2 turns)
+亡灵诅咒	Curse of the Dead
+【前/中/后】造成15伤害，对目标施加5层中毒（永久）	[Front/Mid/Back] Deal 15 damage and apply 5 Poison (permanent)
+以水为盾	Water Shield
+【应对攻击】获得60%减伤，对攻击者施加减速×3（永久）	[Counter: Attack] Gain 60% damage reduction and apply Slow ×3 to the attacker (permanent)
+以退为进	Strategic Retreat
+本回合获得SPD-3，获得15护甲	SPD-3 this turn; gain 15 Block
+俯冲撕咬	Diving Bite
+【前/中/后】造成12伤害，自己回复未被护甲挡下的血量	[Front/Mid/Back] Deal 12 damage; heal for the damage not blocked
+偷袭	Ambush
+【前/中】造成12伤害，如果目标身上拥有任何状态效果，改为造成2倍伤害	[Front/Mid] Deal 12 damage, doubled to 2x if the target has any status
+先发制人	First Strike
+【快速启动】【前/中】造成3伤害	[Quick] [Front/Mid] Deal 3 damage
+凝胶护壁	Gel Wall
+凝胶护盾	Gel Shield
+【消耗】在本场战斗中，当恶魔回复HP时治疗其他我方角色30%的回复量	[Exhaust] This battle, when the Demon heals, other heroes heal for 30% of the amount
+利爪劈击	Claw Rend
+【前/中】造成11伤害	[Front/Mid] Deal 11 damage
+制造外壳	Grow Shell
+剑刃风暴	Blade Storm
+对随机敌人造成5伤害，重复5次	Deal 5 damage to a random enemy, 5 times
+剑柄猛击	Pommel Strike
+【前/中】造成6伤害，使目标下一张状态牌失效	[Front/Mid] Deal 6 damage; the target's next Status card has no effect
+剧毒之触	Venomous Touch
+【前/中/后】造成2伤害，对目标施加1层中毒（3回合），若对方的速度慢于你，则改为施加5层中毒（2回合）	[Front/Mid/Back] Deal 2 damage and apply 1 Poison (3 turns); if the target is slower than you, apply 5 Poison (2 turns) instead
+剧毒反哺	Toxic Backflow
+将自身一半的中毒层数转移到随机敌人身上	Move half of your Poison stacks to a random enemy
+剧毒喷射	Venom Spray
+【AOE】造成7伤害，并施加7层中毒(永久)	[AOE] Deal 7 damage and apply 7 Poison (permanent)
+劈砍	Chop
+劫掠	Plunder
+偷取随机一名敌人身上的所有护甲（优先选择有护甲的敌人）	Steal all Block from a random enemy (prefers enemies with Block)
+厚皮护甲	Thick Hide
+获得25%强固（2回合），然后获得9护甲	Gain 25% Fortify (2 turns), then gain 9 Block
+召唤卡牌之灵	Spirit of the Cards
+下回合开始时抽2张牌，这些牌的能量消耗-2	Draw 2 cards at the start of next turn; they cost 2 less
+召唤混乱之灵	Spirit of Chaos
+【消耗】【快速启动】抽牌至手牌上限，将所有卡牌的能量消耗打乱（随机交换）	[Exhaust] [Quick] Draw up to your hand limit, then shuffle all card costs at random
+召唤骨之王座	Raise the Bone Throne
+【消耗】每回合召唤一个易爆骷髅头	[Exhaust] Summon an Explosive Skull each turn
+召唤骨盾	Summon Bone Shield
+叹息之墙	Wall of Sighs
+【应对攻击】获得80%减伤，使随机一个我方角色获得虚化（1回合）	[Counter: Attack] Gain 80% damage reduction; a random hero becomes Ethereal (1 turn)
+吸收	Absorb
+【前/中】造成5伤害。恢复4HP	[Front/Mid] Deal 5 damage. Restore 4 HP
+直到本回合结束，恶魔的攻击回复造成伤害30%的HP	Until end of turn, the Demon's attacks heal for 30% of damage dealt
+呼唤鼠群	Rat Swarm Call
+【消耗】获得【鼠群呼唤】状态：当自己死亡时，在同位置召唤一个只有50%HP的鼠人	[Exhaust] Gain [Rat Swarm Call]: on death, summon a Ratman with 50% HP in the same position
+唤骨	Call Bones
+【消耗】如果场上有空位，召唤一个骷髅兵。否则，自身获得6点护甲	[Exhaust] If there is an empty position, summon a Skeleton Soldier. Otherwise gain 6 Block
+嗜血抓挠	Bloodthirsty Scratch
+【前/中】对敌人造成4伤害。获得下次攻击+3伤害	[Front/Mid] Deal 4 damage. Your next attack deals +3 damage
+嘲讽挑衅	Taunting Challenge
+所有敌人下一行动强制攻击战士。获得19护甲	Every enemy must target the Warrior with its next action. Gain 19 Block
+回气	Recover Breath
+【消耗】回复40%HP，并对自身施加中毒×5（2回合）	[Exhaust] Restore 40% HP and apply Poison ×5 to yourself (2 turns)
+圣甲虫护盾	Scarab Shield
+为一名队友添加10护甲	Give an ally 10 Block
+地狱烈焰	Hellfire
+【AOE】【献祭12HP】造成14伤害	[AOE] [Sacrifice 12HP] Deal 14 damage
+地震波	Quake
+【AOE】造成8伤害	[AOE] Deal 8 damage
+基础斩击	Basic Slash
+【快速启动】【消耗】给一名队友附加【复活】：HP归零时恢复25%HP。每场限1次	[Quick] [Exhaust] Give an ally [Revive]: restore 25% HP when HP reaches 0. Limit 1 per battle
+夜袭连斩	Night Raid Flurry
+对随机敌人造成14伤害，所有敌人在本回合每出一张攻击牌（包括未生效的），额外重复一次	Deal 14 damage to a random enemy; repeats 1 extra time for each Attack card enemies play this turn (even if it fails)
+【消耗】在本场战斗中，当获得护甲时，对所有敌人造成8伤害	[Exhaust] This battle, whenever you gain Block, deal 8 damage to every enemy
+太阳之怒	Wrath of the Sun
+太阳神之怒	Wrath of the Sun God
+【消耗】花费剩余所有能量，每花费一点能量，便随机使一个敌人随机获得以下五种效果之一：受到13伤害、获得20%破损（2回合）、获得20%易伤（2回合）、获得2层减速（2回合）、获得5层灼烧（2回合）	[Exhaust] Spend all remaining energy. For each point, a random enemy suffers one of these 5 effects: 13 damage, 20% Frail (2 turns), 20% Vulnerable (2 turns), Slow ×2 (2 turns) or 5 Burn (2 turns)
+太阳神的庇佑	Sun God's Blessing
+花费剩余所有能量，每花费一点能量，便重复一次使所有队友获得6护甲	Spend all remaining energy. For each point, every ally gains 6 Block
+【前/中/后】移除目标所有护甲（优先选择有护甲的敌人）	[Front/Mid/Back] Remove all Block from the target (prefers enemies with Block)
+女王威信	Queen's Authority
+下回合开始时抽1张牌	Draw 1 card at the start of next turn
+出牌后武装：应对成功时格挡，并将下一次受到的攻击伤害×2转移到随机一名我方角色	Arms after play: on a successful counter, block it and transfer the next hit's damage ×2 to a random hero
+使随机一名敌人下回合无法使用卡牌	A random enemy cannot use cards next turn
+【AOE】施加6层中毒（永久）	[AOE] Apply 6 Poison (permanent)
+女王的预防	Queen's Precaution
+【应对攻击】获得60%减伤。可以在缠绕期间使用	[Counter: Attack] Gain 60% damage reduction. Usable while Constricting
+女王之吻	Queen's Kiss
+【消耗】对随机敌人施加30层中毒（永久）。在下回合开始时，将所有中毒效果转换为易伤（层数和持续时间等同于中毒）	[Exhaust] Apply 30 Poison to a random enemy (permanent). At the start of next turn, all its Poison becomes Vulnerable (same stacks and duration)
+【消耗】在本场战斗中，每回合开始时，将一张毒蛇女王的随机攻击牌置入手牌，其能量消耗为0	[Exhaust] This battle, at the start of each turn add a random Serpent Queen Attack card to your hand at 0 cost
+锐利蛇眼	Keen Serpent Eyes
+【快速启动】看破敌人一个意图	[Quick] Reveal 1 enemy intent
+守卫姿态	Guard Stance
+山崩地裂	Landslide
+【前/中】对敌人造成17伤害，若该回合石傀儡还未受到任何攻击，改为40	[Front/Mid] Deal 17 damage, or 40 if the Stone Golem has not been attacked this turn
+崩石反击	Rockfall Counter
+【应对攻击】获得50%减伤，并对攻击者造成5伤害	[Counter: Attack] Gain 50% damage reduction and deal 5 damage to the attacker
+崩裂拳	Crushing Fist
+【前/中】造成10伤害，如果敌人身上没有护甲，自己获得8护甲	[Front/Mid] Deal 10 damage; if the target has no Block, gain 8 Block
+巨蟒绞杀	Python Strangle
+【前/中/后】缠绕一个目标，使其每回合开始时受到35伤害，持续2回合。缠绕期间，毒蛇女王无法使用卡牌	[Front/Mid/Back] Constrict a target: 35 damage at the start of each turn for 2 turns. The Serpent Queen cannot use cards while Constricting
+巨钳击	Giant Pincer
+在本场战斗中，获得本场攻击牌伤害翻倍	This battle, your Attack cards deal double damage
+幽灵爆发	Ghost Burst
+幽灵爪击	Ghost Claw
+【前/中/后】造成 27伤害	[Front/Mid/Back] Deal 27 damage
+【消耗】本场战斗中，每次成功触发应对效果时获得8护甲	[Exhaust] This battle, gain 8 Block each time a Counter succeeds
+【前/中/后】目标身上所有中毒伤害立刻结算，并清除所有中毒层数（伤害=中毒层数×持续时间，永久在此视为3回合）	[Front/Mid/Back] Resolve all of the target's Poison at once and clear it (damage = stacks × duration; permanent counts as 3 turns)
+弹射蛰刺	Ricochet Sting
+【前/中】造成8伤害并施加中毒×5（永久），同时对身后位置的敌人造成相同的伤害和效果	[Front/Mid] Deal 8 damage and apply Poison ×5 (permanent), with the same damage and effect on the enemy behind
+怒火焚身	Burning Anger
+【前/中】造成10伤害，自身生命值越低伤害越高（每低5%，伤害额外提高1）	[Front/Mid] Deal 10 damage, more at low HP (for every 5% missing, +1 damage)
+怨气护体	Grudge Ward
+【应对攻击】获得90%减伤。若应对失败，则对自身施加中毒×5（永久）	[Counter: Attack] Gain 90% damage reduction. If the counter fails, apply Poison ×5 to yourself (permanent)
+怨气缠绕	Grudge Tangle
+使自身和一个随机敌人获得1层减速（2回合）	You and a random enemy each gain 1 Slow (2 turns)
+怨链投掷	Grudge Chain Throw
+【前/中/后】对敌人造成13伤害，若目标处于减速状态,额外造成6的伤害	[Front/Mid/Back] Deal 13 damage, plus 6 if the target is Slowed
+恐惧低语	Whisper of Dread
+【快速启动】看破1个敌人隐藏的意图	[Quick] Reveal 1 hidden enemy intent
+恶魔之触	Demon's Touch
+【前/中】造成6伤害，回复等量HP	[Front/Mid] Deal 6 damage and heal the same amount
+恶魔契约	Demon's Pact
+【献祭5HP】下回合开始时抽2张牌，本回合获得10%增伤	[Sacrifice 5HP] Draw 2 cards at the start of next turn; gain 10% DMG Up this turn
+恶魔诅咒	Demon's Curse
+【前/中/后】施加10%虚弱（3回合）	[Front/Mid/Back] Apply 10% Weak (3 turns)
+恶意置换	Malicious Swap
+使随机两名敌人交换位置	Two random enemies swap places
+战争怒吼	War Cry
+所有攻击牌增加30%伤害（3回合）	All Attack cards deal 30% more damage (3 turns)
+战吼鼓舞	Rallying Cry
+【快速启动】全队获得10%增伤（1回合）	[Quick] The team gains 10% DMG Up (1 turn)
+战士冲锋	Warrior's Charge
+【消耗】本场战斗中，每次掉血会使自身获得5%增伤	[Exhaust] This battle, gain 5% DMG Up each time you lose HP
+战术大师的终结技	Tactician's Finisher
+【前/中】造成整场远征中应对次数×5的伤害	[Front/Mid] Deal damage equal to the number of counters made this expedition ×5
+扫尾泼水	Tail Splash
+对随机一个敌人施加减速×2（3回合）	Apply Slow ×2 to a random enemy (3 turns)
+投掷垃圾	Throw Junk
+【中/后】造成8伤害	[Mid/Back] Deal 8 damage
+投掷骨矛	Bone Javelin
+投石	Stone Throw
+投骨	Bone Throw
+护盾猛击	Shield Slam
+【前/中】消耗所有护甲并造成等同于你护甲量+1的伤害	[Front/Mid] Spend all Block and deal damage equal to that Block +1
+掠夺火炮	Plundering Cannon
+【消耗】【AOE】造成22伤害，偷取所有敌人的增益状态	[Exhaust] [AOE] Deal 22 damage and steal every enemy's buffs
+掠夺鬼击	Plundering Ghost Strike
+【前/中/后】造成12伤害，偷取目标所有的增益状态	[Front/Mid/Back] Deal 12 damage and steal all of the target's buffs
+掠血之手	Bloodsnatching Hand
+【前/中】造成6伤害，对目标施加20%破损和20%虚弱（2回合）	[Front/Mid] Deal 6 damage; apply 20% Frail and 20% Weak (2 turns)
+提振士气	Raise Morale
+使所有友方单位获得1层加速和20%增伤（2回合）	All allies gain 1 Haste and 20% DMG Up (2 turns)
+使玩家下回合回复的能量减少2点	The player regains 2 less energy next turn
+无尽血刃	Endless Bloodblade
+【前/中/后】【献祭25%HP】造成25伤害，使用后此牌伤害在本场战斗中翻倍	[Front/Mid/Back] [Sacrifice 25%HP] Deal 25 damage; this card's damage doubles for the rest of the battle after each use
+日光审判	Daylight Judgment
+【前/中/后】造成30伤害	[Front/Mid/Back] Deal 30 damage
+暗影爪击	Shadow Claw
+暗影闪避	Shadow Evasion
+获得60%闪避率（1回合）	Gain 60% Dodge (1 turn)
+暗黑献祭	Dark Offering
+【前/中】【献祭15HP】造成35伤害	[Front/Mid] [Sacrifice 15HP] Deal 35 damage
+【消耗】在本场战斗中，回合开始时仅清除50%护甲，而非全部	[Exhaust] This battle, only 50% of your Block is lost at turn start instead of all of it
+【消耗】在本场战斗中，每当使用者触发献祭关键词，回复5HP并在下回合开始时抽1张牌	[Exhaust] This battle, whenever you trigger Sacrifice, restore 5 HP and draw 1 card at the start of next turn
+枪刺	Spear Thrust
+【消耗】在本场战斗中，每当自身施加中毒，额外施加1层	[Exhaust] This battle, whenever you apply Poison, apply 1 more
+毒液喷吐	Venom Spit
+【前/中/后】造成4伤害，对目标施加4层中毒（3回合）	[Front/Mid/Back] Deal 4 damage and apply 4 Poison (3 turns)
+毒牙刺击	Venom Fang
+【前/中】造成9伤害，30%概率额外施加中毒×5(永久)	[Front/Mid] Deal 9 damage, with a 30% chance to apply Poison ×5 (permanent)
+毒裂盛宴	Toxic Feast
+【AOE】目标身上所有中毒伤害立刻结算，并清除所有中毒层数（伤害=中毒层数×持续时间，永久在此视为3回合）	[AOE] Resolve all Poison on each target at once and clear it (damage = stacks × duration; permanent counts as 3 turns)
+毒雾弥漫	Toxic Haze
+【AOE】若敌人处于中毒状态，施加20%易伤（2回合）。施加2层中毒（永久）	[AOE] If an enemy is Poisoned, apply 20% Vulnerable (2 turns). Apply 2 Poison (permanent)
+毒鳞	Venom Scales
+【应对攻击】获得50%减伤，对攻击者施加3层中毒（永久）	[Counter: Attack] Gain 50% damage reduction and apply 3 Poison to the attacker (permanent)
+【消耗】获得虚化（永久），但每回合受到自身25%最大HP的真实伤害	[Exhaust] Become Ethereal (permanent), but take 25% of max HP as true damage each turn
+沉睡之石	Slumbering Stone
+如果本回合使用的第一张牌的类型是防御/状态，增加25%护甲获取（3回合）；如果是攻击，所有攻击牌增加25%伤害（3回合）	If the first card used this turn is Defense or Status, gain 25% more Block (3 turns); if it is an Attack, Attack cards deal 25% more damage (3 turns)
+沙之盾	Sand Shield
+【消耗】获得5护甲	[Exhaust] Gain 5 Block
+沙之箭	Sand Arrow
+【消耗】【前/中/后】造成5伤害	[Exhaust] [Front/Mid/Back] Deal 5 damage
+沙尘结界	Sandstorm Barrier
+我方所有角色各获得8护甲	All heroes gain 8 Block
+【消耗】在本场远征中，你每使用过一张消耗牌，便随机对一个敌人造成4伤害	[Exhaust] For every Exhaust card you have used this expedition, deal 4 damage to a random enemy
+沙之预知	Sand Foresight
+【快速启动】看破敌人所有意图（2回合）	[Quick] Reveal all enemy intents (2 turns)
+沙之预言	Sand Prophecy
+【消耗】在本场战斗中，回合开始时为所有友方角色回复4点HP	[Exhaust] This battle, all allies restore 4 HP at the start of each turn
+【快速启动】选择一名友方角色。本回合内，该角色或法老受到的治疗效果，也会使另一人获得50%	[Quick] Choose an ally. This turn, whenever that ally or the Pharaoh is healed, the other also receives 50%
+【AOE】施加1层末日预言状态（永久）。拥有此状态的敌人，会在使用卡牌（行动）后受到5伤害	[AOE] Apply 1 Doom Prophecy (permanent). Enemies with it take 5 damage after each card they use
+法老权令	Pharaoh's Decree
+下回合开始时抽2张牌；选择一名队友使其获得10%增伤（2回合）和10%强固（2回合）	Draw 2 cards at the start of next turn; choose an ally to gain 10% DMG Up (2 turns) and 10% Fortify (2 turns)
+法老诅咒	Pharaoh's Curse
+【前/中】施加2层减速	[Front/Mid] Apply 2 Slow
+活体强化	Living Empowerment
+获得100%增伤（1回合），但下回合失去2点能量	Gain 100% DMG Up (1 turn), but lose 2 energy next turn
+浪潮冲锋	Tidal Charge
+【前/中/后】造成12伤害。如果自身速度快于所有敌人，则额外造成8伤害	[Front/Mid/Back] Deal 12 damage, plus 8 if you are faster than every enemy
+消化剧毒	Digest Venom
+【快速启动】回复2点能量，并对自身施加8层中毒（2回合）	[Quick] Regain 2 energy and apply 8 Poison to yourself (2 turns)
+淬毒翼击	Venomous Wingstrike
+【前/中】造成10伤害，并施加中毒×8（永久）	[Front/Mid] Deal 10 damage and apply Poison ×8 (permanent)
+【AOE】施加50%破损（2回合）	[AOE] Apply 50% Frail (2 turns)
+【前/中/后】清除目标所有护甲，然后造成12伤害，每清除10点护甲额外造成5伤害（优先选择有护甲的敌人）	[Front/Mid/Back] Remove all Block from the target, then deal 12 damage; for every 10 Block removed deal 5 more (prefers enemies with Block)
+深渊鞭笞	Abyssal Lash
+【前/中/后】造成5伤害，重复3次	[Front/Mid/Back] Deal 5 damage, 3 times
+将涨潮锁定在4层，持续2回合	Lock Rising Tide at 4 stacks for 2 turns
+【前/中】造成9伤害，如果敌人成功应对该攻击，使目标的减益状态层数和持续时间翻倍	[Front/Mid] Deal 9 damage; if the enemy counters it, double the stacks and duration of the target's debuffs
+获得30%增伤（3回合），并使劈砍和破浪斩的能量消耗-1（2回合）	Gain 30% DMG Up (3 turns); Chop and Wavebreaker cost 1 less (2 turns)
+火枪射击	Musket Shot
+【后】造成12伤害。如果敌人后排没有角色，改为【前/中】	[Back] Deal 12 damage. If no enemy is in Back, becomes [Front/Mid]
+灵体漫步	Spirit Walk
+自身受到8伤害，获得虚化（1回合）	Take 8 damage and become Ethereal (1 turn)
+灵体置换	Spirit Displacement
+使后排敌人与随机另一名敌人交换位置（如果后排没有敌人则无事发生）	The enemy in Back swaps with another random enemy (nothing happens if Back is empty)
+灵气护体	Spirit Aura
+【消耗】使敌方使用的下一张卡失效	[Exhaust] The enemy's next card has no effect
+灵界爆发	Spirit Realm Burst
+【前/中】造成15伤害，如果自身处于虚化状态，则脱离虚化并改为造成30伤害	[Front/Mid] Deal 15 damage; if you are Ethereal, leave that state and deal 30 instead
+【消耗】【快速启动】所有手牌在本回合变成0点能量消耗	[Exhaust] [Quick] Every card in hand costs 0 this turn
+【消耗】在本场战斗中，我方在非战斗回合造成的伤害拥有20%增伤	[Exhaust] This battle, damage your team deals outside the resolve phase has 20% DMG Up
+灵能驱赶	Psionic Banish
+选择一名友方角色，消除其身上的虚弱、破损、易伤和灼烧状态	Clear Weak, Frail, Vulnerable and Burn from an ally
+灵能炮	Psionic Cannon
+【前/中/后】下回合开始时，对目标造成13伤害	[Front/Mid/Back] Deal 13 damage to the target at the start of next turn
+灵能聚集	Psionic Gathering
+【前/中】自身获得20%增伤（2回合），并在下回合开始时对目标造成12伤害	[Front/Mid] Gain 20% DMG Up (2 turns); at the start of next turn deal 12 damage to the target
+灵能预知	Psionic Foresight
+【快速启动】检视牌组顶3张牌。将其中任意数量的牌置入弃牌堆，其余按任意顺序放回	[Quick] Look at the top 3 cards of your deck. Discard any of them and put the rest back in any order
+每回合开始时，对随机敌人造成10伤害，持续3回合	At the start of each turn, deal 10 damage to a random enemy for 3 turns
+灵质护盾	Spectral Shield
+获得8点护甲。如果处于虚化状态，则改为下回合开始时获得	Gain 8 Block. If you are Ethereal, gain it at the start of next turn instead
+记忆苏醒·永恒虚无	Memory Awakened: Eternal Void
+记忆苏醒·灵能掌握	Memory Awakened: Psionic Mastery
+【消耗】在本场战斗中，当自身拥有虚化时，造成的伤害无视护甲	[Exhaust] This battle, your damage ignores Block while you are Ethereal
+记忆苏醒·时空紊乱	Memory Awakened: Time Warp
+【消耗】【快速启动】随机刷新敌人的意图（使其重新抽牌，重新选牌）	[Exhaust] [Quick] Reroll enemy intents (they redraw and choose again)
+灵魂吞噬	Soul Devour
+选择一名我方角色，让其受到10点伤害，下回合开始时获得3能量	Choose a hero to take 10 damage; gain 3 energy at the start of next turn
+灵魂强化	Soul Empowerment
+【献祭10HP】使其他我方角色获得25%增伤（2回合）	[Sacrifice 10HP] Your other heroes gain 25% DMG Up (2 turns)
+灵魂打击	Soul Strike
+灵魂挽歌	Soul Elegy
+【AOE】造成8伤害，在本场远征中自身每进入过一次虚化状态，则造成+1额外伤害	[AOE] Deal 8 damage, +1 for each time you have become Ethereal this expedition
+灵魂撕裂	Soul Tear
+【前/中/后】造成12伤害，无视护甲	[Front/Mid/Back] Deal 12 damage, ignoring Block
+灵魂束缚	Soul Shackles
+灵魂风暴	Soul Storm
+猛力劈砍	Mighty Cleave
+【前/中】造成18伤害。目标HP<50%时额外+8	[Front/Mid] Deal 18 damage. Target HP<50%: 8 more damage
+生命汲取	Life Drain
+【前/中】造成13伤害，对自己回复等量HP	[Front/Mid] Deal 13 damage and heal the same amount
+生命虹吸	Life Siphon
+电刺击	Electric Sting
+【消耗】本场战斗中，当敌人因中毒受伤时，有30%概率将一半层数的该效果传染给相邻敌人（持续时间和原本保持一致）	[Exhaust] This battle, when an enemy takes Poison damage, 30% chance to spread half the stacks to adjacent enemies (same duration)
+白骨风暴	Bone Storm
+相位电流	Phase Current
+使随机两个敌人交换位置，并对他们施加减速×1（2回合）	Two random enemies swap places and gain Slow ×1 (2 turns)
+石之壁垒	Stone Bulwark
+石化形态	Petrified Form
+获得11护甲，但自身获得减速×2（1回合）	Gain 11 Block, but gain Slow ×2 (1 turn)
+石拳	Stone Fist
+【前/中】造成10伤害，如果自身护甲量大于20，则改为造成20伤害	[Front/Mid] Deal 10 damage; if your Block is above 20, deal 20 instead
+破浪斩	Wavebreaker
+破甲俯冲	Armor-Piercing Dive
+【前/中/后】移除目标所有护甲，并造成10伤害	[Front/Mid/Back] Remove all Block from the target and deal 10 damage
+碎骨突袭	Bonebreaker Assault
+【前/中】造成10伤害，如果目标身上有负面状态，则造成16伤害	[Front/Mid] Deal 10 damage, or 16 if the target has a debuff
+【消耗】对自身施加50%易伤且无法使用卡牌，持续2回合。第3回合开始时及之后的每回合开始时，将一张【蛇神的回应】置入玩家手牌（不占用抽牌数）	[Exhaust] Apply 50% Vulnerable to yourself and lose the ability to use cards for 2 turns. From turn 3 on, add a [Serpent God's Answer] to your hand at the start of each turn (does not count as a draw)
+祈祷祝福	Prayer of Blessing
+【消耗】治疗一名队友10HP	[Exhaust] Heal an ally for 10 HP
+【消耗】使友方角色使用的上一张牌重复使用一次，本卡消耗的能量等于上一张牌的费用+1	[Exhaust] Repeat the last card an ally played. This card costs that card's cost +1
+神圣轮回	Sacred Cycle
+【消耗】将所有使用过的消耗牌重新洗回抽牌堆，并祛除他们的消耗关键词	[Exhaust] Shuffle every used Exhaust card back into the draw pile and remove its Exhaust keyword
+空洞凝视	Hollow Gaze
+下回合开始时抽1张牌，如果自身处于虚化状态则抽2张	Draw 1 card at the start of next turn, or 2 if you are Ethereal
+【前/中/后】造成9伤害，对后排威力增加30%	[Front/Mid/Back] Deal 9 damage, 30% more against Back
+粘液缠绕	Slime Tangle
+对随机敌人施加减速×1（2回合）	Apply Slow ×1 to a random enemy (2 turns)
+【消耗】3回合后，自杀并召唤一个深渊怪物到同位置，使其获得海巫50%最大HP的额外HP（如果海巫自杀前被玩家杀死，则不召唤）	[Exhaust] After 3 turns, die and summon an Abyss Creature in the same position with bonus HP equal to 50% of the Sea Witch's max HP (cancelled if the Sea Witch is killed first)
+获得8护甲。【应对攻击】获得50%减伤，清空敌人剩余能量，并使敌人下回合无法回复任何能量	Gain 8 Block. [Counter: Attack] Gain 50% damage reduction, drain the enemy's remaining energy and stop them regaining energy next turn
+终焉魂缚	Final Soulbind
+【前/中】施加中毒×15（永久）。若目标同时处于减速和中毒状态，则改为施加中毒×30（永久）	[Front/Mid] Apply Poison ×15 (permanent). If the target is both Slowed and Poisoned, apply Poison ×30 instead (permanent)
+【前/中/后】造成10伤害。当巫妖女王获得虚化时，从弃牌堆直接加入手牌（如果是在战斗中，则是下回合开始时直接加入手牌）	[Front/Mid/Back] Deal 10 damage. When the Lich Queen becomes Ethereal, returns from the discard pile to your hand (at the start of next turn if in the resolve phase)
+聚能	Gather Energy
+【快速启动】【献祭10HP】获得2点能量	[Quick] [Sacrifice 10HP] Gain 2 energy
+群体驱散	Mass Dispel
+消除所有友方角色身上的虚弱、破损、易伤和中毒状态	Clear Weak, Frail, Vulnerable and Poison from every ally
+【消耗】本场战斗中，战士HP不会降至1以下（2回合），并获得20%增伤	[Exhaust] The Warrior's HP cannot fall below 1 (2 turns); gain 20% DMG Up
+【消耗】在本场战斗中，每当战士获得护甲，获得3%增伤（永久）	[Exhaust] This battle, whenever the Warrior gains Block, gain 3% DMG Up (permanent)
+重整旗鼓	Regroup
+【快速启动】【消耗】弃掉所有手牌，然后抽4张牌。每弃掉一张牌，获得3点护甲	[Quick] [Exhaust] Discard your hand, then draw 4 cards. Gain 3 Block per card discarded
+报复打击	Vengeful Strike
+【前/中】造成13点伤害。本回合你每受到一次攻击，此牌伤害+8	[Front/Mid] Deal 13 damage. Each time you are attacked this turn, +8 damage
+无畏冲锋	Fearless Charge
+【前/中】造成15点伤害，并获得等量护甲。若战士上回合曾受到伤害，则此牌能量消耗-2且伤害翻倍	[Front/Mid] Deal 15 damage and gain that much Block. If the Warrior was hurt last turn, costs 2 less and deals double damage
+获得12护甲。本回合内，每次受到攻击时，对攻击者造成5伤害	Gain 12 Block. This turn, each time you are attacked, deal 5 damage to the attacker
+【消耗】本场战斗中，所有敌人在回合开始时获得2层中毒（永久）	[Exhaust] This battle, every enemy gains 2 Poison at the start of its turn (permanent)
+腐烂之触	Rotting Touch
+【前/中】造成12伤害。目标每拥有1层负面状态，额外造成2伤害	[Front/Mid] Deal 12 damage. For every 1 stack of debuff on the target, deal 2 more
+腐蚀乱射	Corrosive Volley
+致命打击	Deadly Blow
+【前/中】造成 22 伤害。目标本轮已被攻击过则伤害+50%	[Front/Mid] Deal 22 damage. 50% more if the target was already attacked this turn
+致命缠杀	Fatal Embrace
+【消耗】【中/后】造成18伤害，并扣除自己50%HP	[Exhaust] [Mid/Back] Deal 18 damage and lose 50% of your HP
+致残	Cripple
+蓄能	Charge Up
+下回合开始时，获得20%增伤（3回合）	Gain 20% DMG Up at the start of next turn (3 turns)
+虚化形态	Ethereal Form
+获得虚化（1回合），本回合自身无法使用任何牌（选牌阶段就无法选择）	Become Ethereal (1 turn); you cannot use any cards this turn (they cannot be selected)
+蛇信感知	Serpent's Tongue
+【前/中】使目标获得3层中毒（2回合）。可以在缠绕期间使用	[Front/Mid] Apply 3 Poison (2 turns). Usable while Constricting
+蛇尾突袭	Serpent Tail Raid
+【前/中/后】造成7伤害。可以在缠绕期间使用	[Front/Mid/Back] Deal 7 damage. Usable while Constricting
+蛇牙撕咬	Serpent Bite
+蛇王护佑	Serpent King's Aegis
+使我方随机一名角色获得虚化（1回合）	A random hero becomes Ethereal (1 turn)
+蛇王庇佑	Serpent King's Aegis
+【消耗】随机触发以下效果之一：【AOE】造成25伤害、【AOE】施加10层中毒（永久）、对随机一名敌人造成75伤害	[Exhaust] Trigger one at random: [AOE] deal 25 damage, [AOE] apply 10 Poison (permanent), or deal 75 damage to a random enemy
+蛛丝缠绕	Web Tangle
+蛛网包裹	Web Wrap
+【应对攻击】获得50%减伤，并使攻击者下回合无法使用攻击牌	[Counter: Attack] Gain 50% damage reduction; the attacker cannot use Attack cards next turn
+蛛网陷阱	Web Trap
+使敌人随机2张牌的能量消耗+1（永久）	2 random enemy cards cost 1 more (permanent)
+蜕皮	Molt
+清除自身所有中毒，每层回复3HP	Clear all your Poison and restore 3 HP per stack
+蝙蝠爪击	Bat Claw
+蟒蛇守护	Python Guard
+获得10护甲，并对自身施加1层中毒（1回合）	Gain 10 Block and apply 1 Poison to yourself (1 turn)
+血尾贯穿	Bloodtail Pierce
+【前/中】造成14伤害，同时对身后位置的敌人造成80%的伤害	[Front/Mid] Deal 14 damage, and 80% of that to the enemy behind
+血肉置换	Flesh Swap
+选择一名我方角色，和其交换位置	Choose a hero and swap places with them
+【消耗】在本场战斗中，恶魔可以拥有150%的最大HP	[Exhaust] This battle, the Demon can have 150% of max HP
+血之渴望	Bloodthirst
+【快速启动】【消耗】【献祭3HP】抽2张牌	[Quick] [Exhaust] [Sacrifice 3HP] Draw 2 cards
+获得6护甲。本回合内，每当受到伤害，便恢复2HP	Gain 6 Block. This turn, restore 2 HP each time you are hurt
+魔神回响	Archfiend's Echo
+【继承】【前/中/后】造成20伤害。每当使用一张献祭牌，本卡牌的能量消耗-2。当本卡牌被洗入牌库时能量消耗复原	[Retain] [Front/Mid/Back] Deal 20 damage. Costs 2 less for each Sacrifice card used. The cost resets when this is shuffled into the deck
+血焰爆发	Blood Flare
+见招拆招	Read and React
+【应对攻击】完全免疫此次伤害，并使攻击者获得2层减速	[Counter: Attack] Take no damage from this hit; the attacker gains 2 Slow
+本回合队友受到的伤害全部转移给战士，获得50%减伤	This turn, all damage to allies is redirected to the Warrior, who gains 50% damage reduction
+记忆残片	Memory Fragment
+【快速启动】抽2张牌	[Quick] Draw 2 cards
+诅咒之链	Chain of Curses
+【快速启动】【前/中/后】造成10伤害，给予目标20%易伤（2回合）	[Quick] [Front/Mid/Back] Deal 10 damage and apply 20% Vulnerable (2 turns)
+驱散	Dispel
+选择一名友方角色，消除其身上的虚弱、破损、易伤和中毒状态	Clear Weak, Frail, Vulnerable and Poison from an ally
+诅咒加深	Deepen the Curse
+【前/中/后】使目标身上所有中毒和灼烧层数翻倍（持续时间不变）	[Front/Mid/Back] Double all Poison and Burn stacks on the target (duration unchanged)
+【前/中/后】造成17伤害，目标每有1层中毒，便额外对其造成1点真实伤害（无视一切直接扣血）	[Front/Mid/Back] Deal 17 damage; for every 1 Poison on the target, deal 1 more true damage (ignores everything)
+超级·无敌·灵能·巨炮	Super Invincible Psionic Megacannon
+【继承】【前/中/后】造成100伤害	[Retain] [Front/Mid/Back] Deal 100 damage
+践踏	Trample
+连环猛击	Chain Strike
+【前/中】造成14伤害，如果本回合已经使用过攻击牌，则改为造成23伤害	[Front/Mid] Deal 14 damage, or 23 if an Attack card was already used this turn
+对随机敌人施加中毒×5（永久）	Apply Poison ×5 to a random enemy (permanent)
+重塑外壳	Reforge Shell
+重拳	Heavy Fist
+【前/中】造成10伤害，重复两次	[Front/Mid] Deal 10 damage twice
+【消耗】本场战斗中，每次获得护甲时额外+20%护甲	[Exhaust] This battle, gain 20% more Block whenever you gain Block
+钻地逃遁	Burrow Away
+【应对攻击】获得70%减伤，并使攻击者获得减速×1（2回合）	[Counter: Attack] Gain 70% damage reduction; the attacker gains Slow ×1 (2 turns)
+铁壁弹反	Ironwall Riposte
+【应对攻击】获得30%减伤，反射100%伤害给攻击者	[Counter: Attack] Gain 30% damage reduction and reflect 100% of the damage to the attacker
+锁链护体	Chain Ward
+获得3点护甲	Gain 3 Block
+锁链鞭打	Chain Whip
+防御架势	Defensive Stance
+【应对攻击】获得50%减伤	[Counter: Attack] Gain 50% damage reduction
+【消耗】在本场战斗中，临时获得额外50%的血量上限，50%增伤和50%强固，但接下来的两个回合法老不能出牌	[Exhaust] This battle, gain 50% temporary max HP, 50% DMG Up and 50% Fortify, but the Pharaoh cannot play cards for the next two turns
+【应对攻击】获得20%减伤，并在本回合剩余时间内不会受到伤害	[Counter: Attack] Gain 20% damage reduction and take no damage for the rest of the turn
+驾驶幽灵船	Board the Ghost Ship
+【消耗】船长登上他的幽灵船，获得+5SPD，驱散并免疫所有负面状态（永久）	[Exhaust] The captain boards his ghost ship: +5 SPD, and all debuffs are removed and blocked (permanent)
+骨剑斩	Bone Sword Slash
+骨墙	Bone Wall
+骨王怒吼	Bone King's Roar
+随机使两个敌人获得2层减速	Two random enemies gain 2 Slow
+骨王斩击	Bone King's Slash
+骨甲格挡	Bone Armor Guard
+骨碎斩	Bone-Shattering Slash
+对随机一个敌人造成24点伤害，然后自杀	Deal 24 damage to a random enemy, then die
+高级邪咒	Greater Hex
+鬼灵盾甲	Ghostly Shield
+鬼魅斩击	Phantom Slash
+魔力之电	Arcane Shock
+【前/中/后】造成8伤害，目标每有1层中毒，便对其施加1层灼烧	[Front/Mid/Back] Deal 8 damage; for every 1 Poison on the target, apply 1 Burn
+魔王降临	Demon Lord's Advent
+【前/中/后】【献祭25HP】造成45伤害。击杀回复30HP	[Front/Mid/Back] [Sacrifice 25HP] Deal 45 damage. Restore 30 HP on kill
+鲜血撕咬	Blood Bite
+【前/中】造成7伤害。若本回合回复过生命值则伤害翻倍	[Front/Mid] Deal 7 damage. Doubled if you healed this turn
+选择一名友方角色，当其下次受到攻击后，与其交换位置并赋予自身25%减伤（2回合）	Choose an ally. After they are next attacked, swap places with them and gain 25% damage reduction (2 turns)
+【消耗】在本场战斗中，每次献祭后获得5%增伤（永久）	[Exhaust] This battle, gain 5% DMG Up after each Sacrifice (permanent)
+鲜血铠甲	Blood Armor
+【献祭3HP】获得12护甲	[Sacrifice 3HP] Gain 12 Block
+鳞片硬化	Hardened Scales
+获得8护甲，如果自身有中毒状态，则额外获得6护甲	Gain 8 Block, plus 6 if you are Poisoned
+【前/中】造成15伤害，并使目标与其后方角色交换位置	[Front/Mid] Deal 15 damage; the target swaps places with the unit behind it
+黏糊撞击	Sticky Slam
+黑暗之雾	Dark Mist
+【AOE】【献祭10HP】造成5伤害，给予目标20%虚弱（2回合）	[AOE] [Sacrifice 10HP] Deal 5 damage and apply 20% Weak (2 turns)
+黑暗撕裂	Dark Rend
+【应对攻击】获得50%减伤，对攻击者施加20%破损（永久）	[Counter: Attack] Gain 50% damage reduction and apply 20% Frail to the attacker (permanent)
+鼠人拳击	Ratman Punch
+【诅咒】无法被打出，但会被正常抽取和弃牌	[Curse] Cannot be played, but is drawn and discarded as normal
+哥布林：瞄准	Goblin: Aim
+哥布林：猛扑	Goblin: Pounce
+哥布林：抓挠	Goblin: Scratch
+哥布林：枯萎	Goblin: Wither
+【AOE】下回合开始时，造成10伤害	[AOE] Deal 10 damage at the start of next turn
+【中/后】造成11伤害。对自己造成1点伤害	[Mid/Back] Deal 11 damage. Deal 1 damage to yourself
+怪物：诅咒	Monster: Curse
+【消耗】立即在身后召唤一个易爆骷髅头；本局有空位时，每回合开始再召唤一个	[Exhaust] Summon an Explosive Skull behind you now, and another at the start of each turn while there is room
+史莱姆：分裂	Slime: Split
+怪物：虚空	Monster: Void
+【应对攻击】获得20%减伤，并在本回合剩余时间内不会受到伤害（这次受伤依然掉血）	[Counter: Attack] Gain 20% damage reduction and take no damage for the rest of the turn (this hit still hurts)
+【前/中】造成30伤害，同时对身后位置的敌人造成50%伤害	[Front/Mid] Deal 30 damage, and 50% to the enemy behind
+对随机一名敌人施加1层【烙印】；3层时引爆并造成100%最大生命伤害	Apply 1 [Brand] to a random enemy; at 3 stacks it detonates for 100% of max HP
+【应对攻击】获得70%减伤，并使随机一个囚笼受到30伤害	[Counter: Attack] Gain 70% damage reduction; a random Prison Cage takes 30 damage
+使随机一个囚笼受到150点伤害	A random Prison Cage takes 150 damage
+【AOE】施加减速×2与20%破损（2回合）	[AOE] Apply Slow ×2 and 20% Frail (2 turns)
+【前/中】造成30伤害，并对目标施加100%易伤（2回合）	[Front/Mid] Deal 30 damage and apply 100% Vulnerable (2 turns)
+【前/中】施加100%破损（2回合）	[Front/Mid] Apply 100% Frail (2 turns)
+【AOE】施加1层【烙印】	[AOE] Apply 1 [Brand]
+【前/中】造成25伤害；目标中毒时额外15伤害	[Front/Mid] Deal 25 damage, plus 15 if the target is Poisoned
+【前/中】造成15伤害并回复等量生命	[Front/Mid] Deal 15 damage and heal the same amount
+【AOE】施加中毒×5（永久）	[AOE] Apply Poison ×5 (permanent)
+【消耗】召唤一只蜘蛛贵妇	[Exhaust] Summon a Spider Lady
+【AOE】造成10伤害；目标中毒时额外10伤害	[AOE] Deal 10 damage, plus 10 if the target is Poisoned
+获得20%增伤（2回合），每有1层涨潮重复一次	Gain 20% DMG Up (2 turns), repeated for every 1 Rising Tide
+随机交换2名敌方站位，并各施加中毒×5（永久）	Swap 2 random enemies and apply Poison ×5 to each (permanent)
+随机增加或减少1层涨潮	Randomly gain or lose 1 Rising Tide
+【消耗】每层涨潮额外提供5%减伤	[Exhaust] Each Rising Tide also gives 5% damage reduction
+【先手】【前/中】造成6伤害。先手：伤害翻倍	[Opener] [Front/Mid] Deal 6 damage. Opener: double damage
+【压轴】全队获得9护甲。压轴：护甲提高60%	[Finale] The team gains 9 Block. Finale: 60% more Block
+【压轴】【前/中/后】造成14伤害。压轴：伤害翻倍	[Finale] [Front/Mid/Back] Deal 14 damage. Finale: double damage
+【接力】全队获得4护甲，下回合开始时抽1张牌。接力：护甲翻倍	[Relay] The team gains 4 Block; draw 1 card at the start of next turn. Relay: double Block
+【接力】【前/中】造成14伤害。接力：伤害提高60%	[Relay] [Front/Mid] Deal 14 damage. Relay: 60% more damage
+【截击】【前/中/后】造成7伤害。截击：伤害翻倍	[Intercept] [Front/Mid/Back] Deal 7 damage. Intercept: double damage
+【截击】【前/中/后】造成4伤害，对目标施加3层中毒（3回合）。截击：伤害与中毒翻倍	[Intercept] [Front/Mid/Back] Deal 4 damage and apply 3 Poison (3 turns). Intercept: double damage and Poison
+【压轴】获得9护甲。压轴：护甲翻倍	[Finale] Gain 9 Block. Finale: double Block
+【先手】【前/中/后】造成6伤害。先手：伤害翻倍	[Opener] [Front/Mid/Back] Deal 6 damage. Opener: double damage
+【接力】下回合开始时获得1能量，全队获得4护甲。接力：护甲翻倍	[Relay] Gain 1 energy at the start of next turn; the team gains 4 Block. Relay: double Block
+【压轴】【前/中】造成24伤害。压轴：伤害提高60%	[Finale] [Front/Mid] Deal 24 damage. Finale: 60% more damage
+【消耗】对所有敌人造成28点伤害	[Exhaust] Deal 28 damage to every enemy
+角色	Unit
+战后奖励	Battle Rewards
+宝箱房间	Treasure Room
+太阳审判	Sun Judgment
+抢阵	Seize the Opening
+殿后	Rearguard
+暮光裁决	Twilight Verdict
+薪火相传	Pass the Flame
+血债接力	Blood Debt Relay
+夜袭	Night Raid
+伏牙	Lurking Fang
+盘身	Coiled Guard
+先兆	Omen
+魂火传递	Soulfire Relay
+先血	First Blood
+收尾一斧	Parting Axe
+鬼灵海盗船长	Phantom Captain
+深渊怪物	Abyss Creature
+王座倾覆	Throne Toppled
+击败第一章的骷髅王。	Defeat the Skeleton King of Chapter 1.
+幽魂落幕	Final Curtain
+击败第一章的幽灵女王。	Defeat the Ghost Queen of Chapter 1.
+越狱时刻	Jailbreak
+击败第二章的典狱长。	Defeat the Warden of Chapter 2.
+折断黑刃	Broken Black Blade
+击败第二章的黑暗骑士。	Defeat the Dark Knight of Chapter 2.
+深海弑神	Godslayer of the Deep
+击败第三章的腐化海洋女神。	Defeat the Corrupted Ocean Goddess of Chapter 3.
+一段旅途	One Journey
+完成一次远征。	Complete an expedition.
+初露锋芒	First Taste of Steel
+首次赢得一场远征战斗。	Win your first expedition battle.
+硬骨头	Tough Bones
+赢得一场精英战。	Win an elite battle.
+绝处逢生	Against All Odds
+至少两名角色参战，仅剩一名角色存活时赢得Boss战。	Win a boss battle with one hero left standing, having started with at least two.
+一个都不能少	No One Left Behind
+三名角色全部存活，赢得一场Boss战。	Win a boss battle with all three heroes alive.
+算无遗策	Flawless Reading
+同一回合成功应对三张不同的敌方攻击牌。	Successfully counter three different enemy Attack cards in one turn.
+留有余地	Room to Spare
+携带至少三个消耗品，且不使用任何消耗品，赢得一场Boss战。	Win a boss battle carrying at least three consumables without using any.
+毒入骨髓	Poisoned to the Marrow
+同一场战斗中，让中毒伤害击败至少三名敌人。	Defeat at least three enemies with Poison damage in one battle.
+内外交困	Trouble Inside and Out
+击败一名同时拥有中毒和灼烧的敌人。	Defeat an enemy that is both Poisoned and Burning.
+一击清场	Clean Sweep
+使用一张攻击牌击败至少三名敌人。	Defeat at least three enemies with one Attack card.
+破阵而入	Break the Line
+同一回合内，击败至少一名前排敌人和一名后排敌人。	Defeat at least one enemy in Front and one in Back in the same turn.
+轮番上阵	Taking Turns
+三名角色各成功应对至少一次敌方攻击，并赢得该场战斗。	Win a battle in which all three heroes successfully countered at least one enemy attack.
+好牌不怕晚	Worth the Wait
+让同一张继承牌连续跨过三个回合结束仍留在手中，随后使用它。	Keep the same Retain card in hand through three turn ends in a row, then use it.
+蜕变之物	Metamorphosis
+首次完成一次遗物进化。	Evolve a relic for the first time.
+刻入命运	Etched in Fate
+首次成功刻印一张橙色卡牌。	Engrave an orange card for the first time.
+收藏家	Collector
+卡牌收藏中拥有至少30种不同的卡牌。	Own at least 30 different cards in your collection.
+橙光闪耀	Orange Glow
+卡牌收藏中拥有至少五种不同的橙色卡牌。	Own at least five different orange cards in your collection.
+千锤百炼	Forged a Hundred Times
+将一张可升级卡牌提升至其最高等级。	Upgrade a card to its maximum level.
+铭刻之路	Road of Engraving
+累计成功刻印五张卡牌。	Engrave five cards in total.
+炉火纯青	Mastery
+将任意一名角色的局外等级提升至满级。	Raise any hero to the maximum camp level.
+群星齐耀	All Stars Shine
+将六名角色的局外等级全部提升至满级。	Raise all six heroes to the maximum camp level.
+复仇冒险者	Vengeful Adventurer
+骷髅佣兵	Skeleton Mercenary
+石傀儡	Stone Golem
+收藏数据无效。	Collection data is invalid.
+卡牌不存在。	That card does not exist.
+移除失败。	Could not remove the card.
+已从收藏中永久移除。	Permanently removed from your collection.
+已出售，获得 {} 黄金。	Sold for {} gold.
+编队或收藏数据无效。	Team or collection data is invalid.
+成员索引无效。	Invalid team member.
+槽位索引无效。	Invalid slot.
+收藏条目无效。	Invalid collection entry.
+收藏条目为空。	That collection entry is empty.
+该卡牌不属于当前角色。	That card does not belong to this hero.
+该收藏卡牌已被其他槽位携带。	That card is already carried in another slot.
+白色	White
+绿色	Green
+蓝色	Blue
+紫色	Purple
+传说	Legendary
+普通	Common
+战斗刻印进行中，完成前无法在祭坛刻印其他卡牌。	A battle engraving is in progress; no other card can be engraved until it is done.
+本祭坛已刻印过一次，无法再次刻印。	This altar has already engraved a card.
+无法刻印：数据无效。	Cannot engrave: invalid data.
+该卡牌已刻印。	That card is already engraved.
+刻印成功：卡牌已写入军营收藏。	Engraved: the card is now in your camp collection.
+该卡无法刻印（已刻印、收藏提取或刻印进行中）。	This card cannot be engraved (already engraved, taken from the collection, or in progress).
+已开始战斗刻印：需再胜利 {} 场战斗（普通/精英/Boss 均计）。期间该牌无法使用；完成前无法在祭坛刻印其他卡。	Battle engraving started: win {} more battles (normal, elite or boss). The card cannot be used and no other card can be engraved until then.
+普通卡包	Common Pack
+高级卡包	Advanced Pack
+大师卡包	Master Pack
+卡包	Card Pack
+先遣队补给	Vanguard Supplies
+战士	Warrior
+法老	Pharaoh
+恶魔	Demon
+毒蛇女王	Serpent Queen
+巫妖女王	Lich Queen
+裂斧	Riftaxe
+裂斧 —— 蕾芙娜，余烬中的破阵者	Riftaxe — Revna, Breaker Among the Embers
+大崩落之后，北境的部族把残存的名字刻在战旗上，带着它们迁入地底。蕾芙娜曾替族人守住通往洞窟的最后一道隘口，却没能守住身后的火光。她从灰烬里捡回一柄裂开的战斧，也带回了一面再无人应声的旗。她不肯让学者把那些名字抄进悼亡册：只要旗还没有倒下，这一页就不算写完。如今，她循着《创世叙事》的碎片踏入深处。每当旧伤绽开，她便握紧斧柄，仿佛仍能听见身后有人喊她继续向前。	After the Great Collapse, the northern clans carved their surviving names into war banners and carried them underground. Revna held the last pass before the caves for her people, but could not save the fires behind her. From the ashes she took back a cracked battle axe and a banner no one answers to anymore. She will not let the scholars copy those names into a book of mourning: while the banner stands, the page is not finished. Now she follows the fragments of the Genesis Narrative into the deep. Whenever an old wound opens, she grips the haft as if someone behind her were still calling her onward.
+战士 —— 艾德里克，最后的城墙骑士	Warrior — Aedric, Last Knight of the Wall
+她曾是王国王卫队的末席骑士。在大崩落之夜，她奉命保护图书馆，却只能眼睁睁看着《创世叙事》被撕裂。她捡起了一块嵌着“守护”二字的卡牌碎片，以此活了下来。她从不谈及过去，只会在每次远征前擦拭盾牌，低声说一句话：“这一页，我不会再让你撕掉。”	She held the lowest seat among the royal guard. On the night of the Great Collapse she was ordered to protect the library, and could only watch as the Genesis Narrative was torn apart. She survived by picking up a card fragment bearing the word "Guard". She never speaks of the past. Before every expedition she wipes down her shield and says quietly: "This page, I won't let you tear out."
+法老 —— 塞赫美特，窃取日光的祭司	Pharaoh — Sekhmet, Priestess Who Stole the Sun
+她是沙漠王朝最后一位太阳祭司。王朝覆灭时，她将神殿穹顶的最后一缕日光封入权杖，以此换得逃亡的机会。她的权杖既是武器，也是一座移动的日晷——她相信，只要还能测量时间，世界就还没有完全死去。她的言语总是充满预言般的晦涩，因为她早已习惯在“光明”与“灰烬”的夹缝中行走。	She was the last sun priestess of a desert dynasty. When it fell, she sealed the final ray of light from the temple dome into her staff and escaped with it. The staff is both a weapon and a walking sundial; she believes that as long as time can be measured, the world is not quite dead. Her words are always cryptic as prophecy, for she has long walked the narrow gap between light and ash.
+恶魔 —— 摩洛克，自焚的复仇者	Demon — Moloch, the Self-Burning Avenger
+她曾是王国边境的一名小领主，因拒绝向“黑暗之手”献出领地上的灰烬之核，被剥夺真名，放逐到了地底深处。她的身体是一具燃烧血肉才能驱动的空壳。她话很少，笑的时候会从喉咙里溢出火星。她并非为了荣耀或救赎而战——她只想找到那个夺走她名字的东西，然后问它：你还记得我叫什么吗？	She was a minor lord on the kingdom's border. For refusing to give the Grimhand the Ash Core beneath her land, she was stripped of her true name and cast into the deep. Her body is a hollow shell that moves only by burning its own flesh. She speaks little, and sparks spill from her throat when she laughs. She does not fight for glory or salvation. She only wants to find the thing that took her name and ask it: do you still remember what I was called?
+毒蛇女王 —— 希尔德，剧毒花园的末裔	Serpent Queen — Hilde, Last Heir of the Poison Garden
+她是蛇人族最后一位女王。她的族群在灰烬侵蚀下逐渐石化，临终前，所有族人将残留的毒液注入她的心脏，用古老的祈福让她活了下来，却也让她成为了一座活着的毒泉。她行走时衣摆会腐蚀地面，触碰过的物体会慢慢枯萎。她把每一次战斗称为“投毒”，因为在她看来，敌人从遇到她的那一刻起，就已经开始死亡了。	She is the last queen of the serpent people. As ash slowly turned them to stone, her dying kin poured their remaining venom into her heart and kept her alive with an ancient blessing, which also made her a living well of poison. Her hem eats into the ground as she walks, and what she touches slowly withers. She calls every battle a "poisoning", because to her an enemy begins to die the moment they meet.
+巫妖女王 —— 伊索尔德，撕书之人	Lich Queen — Isolde, Who Tore the Book
+她曾是封印图书馆的首席学者，也是百年前亲手撕下《创世叙事》最后一页的那个人。那一刻，她看到了所有的因果——包括自己的结局。为了赎罪，她在死亡前将自己转化为巫妖，把灵魂拆解成无数碎片，封入每一张她亲手制作的卡牌中。她早已记不清自己的名字，却清晰记得那场实验的每一个细节——因为那是她想要抹去的唯一一件事。	She was the chief scholar of the Sealed Library, and the one who tore out the last page of the Genesis Narrative a hundred years ago. In that moment she saw every cause and effect, her own end included. To atone, she became a lich before death and split her soul into countless shards, sealing one into every card she made. She has long forgotten her own name, yet remembers every detail of that experiment, the one thing she wishes to erase.
+尚未拥有该角色。	You do not have this hero yet.
+等级 Lv.{}	Level {}
+经验 MAX	XP MAX
+经验 {}/{}	XP {}/{}
+在远征中抵达并战胜第5层的敌人后解锁。	Unlocked by reaching and beating layer 5 on an expedition.
+腐化海洋女神	Corrupted Ocean Goddess
+黑暗骑士	Dark Knight
+蜘蛛贵妇	Spider Lady
+泉水如温暖的光流过全身，全队的伤势迅速愈合。	The spring flows through you like warm light, and the team's wounds close quickly.
+泉水迸发出奇异的力量注入肌肉，一名角色感到自己变得更强。	A strange power surges from the spring, and one hero feels stronger.
+泉水突然变得灼热刺骨，全队被烫伤后退。	The spring suddenly turns scalding, and the team recoils in pain.
+骰子定格在幸运数字上，矮人笑着退还更多金币。	The die lands on a lucky number, and the dwarf laughs as he pays you more gold.
+骰子滚落到角落，矮人摇头收走了你的赌注。	The die rolls into a corner; the dwarf shakes his head and takes your bet.
+骰子连续翻转后稳稳立住，矮人惊讶地将双倍金币推还给你。	The die tumbles and stands firm. Astonished, the dwarf pushes double the gold back to you.
+骰子滚出桌面消失不见，矮人耸肩收走了你所有的金币。	The die rolls off the table and vanishes. The dwarf shrugs and takes all your gold.
+你输了，矮人收走了你的金币，却从怀里掏出一件神秘物品作为补偿。	You lose, and the dwarf takes your gold, but pulls a mysterious item from his coat to make up for it.
+一只石傀儡从熔渣中苏醒并发起攻击。	A stone golem wakes in the slag and attacks.
+你在炉灰中翻找出一件遗物。	You dig a relic out of the ashes.
+你仔细搜索了一番，但什么也没找到。	You search carefully but find nothing.
+神秘旅者	Mysterious Traveler
+戴兜帽的旅者摊开手掌，展示发光的物品。	A hooded traveler opens a palm to show something glowing.
+「交易，还是离开？」	"A trade, or shall you go?"
+用 30 金币购买	Buy for 30 gold
+随机卡牌奖励	A random card reward
+你掏出金币换得一张卡牌，旅者满意地收下，转身离去。	You trade gold for a card. The traveler takes it, satisfied, and leaves.
+接受礼物	Accept the gift
+随机遗物 + 牌组加入诅咒牌「混沌之触」	A random relic + the curse card "Touch of Chaos" is added to your deck
+你伸手接过礼物的瞬间，一道阴影般的诅咒悄悄爬进了你的牌组。	As you reach for the gift, a shadowy curse slips into your deck.
+拒绝离开	Decline and leave
+无事发生	Nothing happens
+旅者耸耸肩，转身消失在阴影中。	The traveler shrugs and fades into the shadows.
+古老神殿	Ancient Temple
+残破神殿中祭台圣火仍在燃烧，神像似乎在注视着你。	A sacred flame still burns on the altar of a ruined temple, and the idol seems to watch you.
+虔诚祈祷	Pray devoutly
+全队 -10% 最大生命值，当前卡组中所有状态牌升1级，同时全队获得+5经验	Team -10% max HP; every Status card in your deck gains 1 level; the team gains +5 XP
+你跪地虔诚祈祷，神像微微发光，一股力量灌注全队，但也带来了刺痛。	You kneel and pray. The idol glows faintly, and power fills the team, along with a sting of pain.
+亵渎圣堂	Desecrate the shrine
+获得50金币；下场战斗敌人获得20%增伤（永久）	Gain 50 gold; enemies in the next battle gain 20% DMG Up (permanent)
+你撬开祭台取走金币，殿内传来低沉的怒吼，似乎惊动了潜伏的敌人。	You pry open the altar and take the gold. A low growl fills the hall, as if something lurking has been disturbed.
+静默离开	Leave quietly
+你悄悄退出神殿，未引起任何注意。	You slip out of the temple unnoticed.
+受伤的冒险者	Wounded Adventurer
+倒地的冒险者仍在流血：「求你…帮帮我…」	A fallen adventurer is still bleeding: "Please... help me..."
+救治	Treat them
+全队 -15% HP，随机遗物	Team -15% HP, gain a random relic
+你为他包扎伤口，他用尽最后的力气将一件遗物塞进你手中，随后闭眼，不知是死了还是陷入沉睡。	You bandage the wounds. With the last of his strength he presses a relic into your hand and closes his eyes; asleep or dead, you cannot tell.
+搜刮	Loot them
+20 金币 + 随机卡牌	20 gold + a random card
+你翻找他的口袋，拿走了金币和一张卡牌，留他自生自灭。	You go through his pockets, take his gold and a card, and leave him to his fate.
+无视	Ignore
+你转身离开，他的呻吟声逐渐消失在身后。	You turn away, and his moans fade behind you.
+魔法泉水	Magic Spring
+荧光泉水映照出奇异影像。	Strange images shimmer in the glowing water.
+饮用泉水	Drink from the spring
+随机：60% 全队 +25% HP / 25% 1 人选择3张卡各升1级 / 15% 全队 -15% HP	Random: 60% team +25% HP / 25% 1 hero upgrades 3 chosen cards by 1 level / 15% team -15% HP
+装瓶带走	Bottle it
+获得 2 个「泉水瓶」消耗品	Gain 2 Spring Water Flasks
+你小心地将泉水装入两个空瓶，收好备用。	You carefully fill two empty bottles and pack them away.
+不碰	Leave it alone
+你绕过泉水，继续向前走去。	You walk around the spring and move on.
+赌徒的骰子	Gambler's Dice
+矮人转着发光骰子：「来玩一把？」	A dwarf spins a glowing die: "Care for a round?"
+小赌（20 金币）	Small bet (20 gold)
+50% 获得 50 金币	50% chance to win 50 gold
+大赌（全部金币）	All in (all your gold)
+40% 翻倍 / 30% 清零 / 30% 稀有遗物	40% double / 30% lose it all / 30% a rare relic
+不赌	No bet
+你摆摆手谢绝，矮人遗憾地收起骰子。	You wave it off, and the dwarf puts his die away with a sigh.
+镜中幻影	Phantom in the Mirror
+魔法镜中映出会动的队伍影子。	A magic mirror shows shadows of your team that move by themselves.
+进入镜中挑战	Enter the mirror
+镜像战斗；胜利获得蓝色卡牌和全队 +20 经验	Mirror battle; win a blue card and +20 XP for the team
+镜面波动，你好像看到了你的倒影们冲了出来...	The mirror ripples, and your reflections seem to come charging out...
+打碎镜子	Smash the mirror
+获得「镜之碎片」消耗品	Gain a Mirror Shard
+你一拳击碎镜面，碎片散落一地，你捡起其中闪烁的一片放入背包。	You shatter the mirror with a punch and pocket one glittering piece.
+离开	Leave
+镜中的影子模仿着你的转身动作，缓缓消失。	The shadow in the mirror copies your turn, then slowly disappears.
+被诅咒的书架	Cursed Bookshelf
+一本书在自行翻页，文字不断变化。	A book turns its own pages, its words forever changing.
+阅读	Read it
+随机 1 人 -10 HP，随机蓝色卡牌，全队 +10 经验	A random 1 hero -10 HP; gain a random blue card; team +10 XP
+书页自行翻动，一段文字钻入你的脑海，伴随刺痛，但你也学到了新的招式。	The pages turn on their own and words burrow into your mind. It stings, but you learn something new.
+撕页带走	Tear out a page
+获得「古卷残页」消耗品	Gain a Torn Ancient Scroll
+你迅速撕下一页塞进口袋，书架发出一阵不满的震动。	You rip out a page and pocket it. The shelf rattles with displeasure.
+合上书	Close the book
+你合上书本，书架重新归于沉寂。	You close the book, and the shelf falls silent again.
+冒险者的复仇	Adventurer's Revenge
+被你搜刮过的冒险者带着同伴出现了，他们似乎想讨要一个说法...	The adventurer you looted is back with a friend, and they want a word...
+道歉赔偿（40 金币）	Apologize and pay (40 gold)
+和解，透露之后 3 层（不含即将前往的一层）的敌人组合	Make peace and learn the enemies of the 3 layers after the next one
+你递上金币诚恳道歉，对方接过后冷哼一声，但还是放你通过并透露了前路的情报。	You offer gold and an honest apology. They snort, but let you pass and tell you what lies ahead.
+应战	Fight
+2 骷髅兵战斗；胜利获得同层普通战斗胜利奖励	Battle 2 skeletons; win a normal battle reward for this layer
+冒险者和同伴缓缓摘下伪装，露出阴森白骨，冰冷的说:"那就偿命吧..."	The adventurer and his friend shed their disguises to show bare bones: "Then pay with your life..."
+逃跑	Run
+全队 -5% HP	Team -5% HP
+你转身就跑，对方的追击让全队受了些轻伤。	You turn and run, and the chase leaves the team lightly wounded.
+训练人偶	Training Dummy
+破旧训练人偶仍可用于练习。	A battered training dummy, still good for practice.
+全队训练	Train the team
+整场远征中所有我方角色获得5%强固（永久），获得+5经验	All heroes gain 5% Fortify for the whole expedition (permanent) and +5 XP
+全队轮番对人偶展开特训，每个人的防御技巧都有所提升。	The team takes turns at the dummy, and everyone's defense improves.
+单人特训	Train one hero
+1 名角色 -20% HP，该角色选择1张卡升1级并获得+10经验	1 hero -20% HP; that hero upgrades 1 chosen card by 1 level and gains +10 XP
+一名角色独自苦练到精疲力竭，但攻击力得到了显著提升。	One hero trains to exhaustion and comes away hitting much harder.
+休息	Rest
+全队回复 10% HP	The team restores 10% HP
+队伍围坐在人偶旁稍作休整，恢复了些体力。	You sit around the dummy for a while and recover some strength.
+灵魂裂隙	Soul Rift
+紫色能量从空间裂缝中涌出。	Purple energy pours from a crack in space.
+吸收能量	Absorb the energy
+能量上限 +1；每场战斗开始随机 1 人 -3% HP	Energy cap +1; at the start of each battle, a random 1 hero loses -3% HP
+你将手伸入裂缝，紫色能量涌入体内，增强了你的能量上限，但狂暴的能量也留下了更深的隐患。	You reach into the rift. Purple energy floods in and raises your energy cap, but leaves a deeper danger behind.
+封印裂隙	Seal the rift
+移除 1 张卡牌，获得稀有遗物	Remove 1 card and gain a rare relic
+你献上一张卡牌试图封住裂缝，过了一会卡牌消失，但裂隙中弹出了一件遗物。	You offer a card to close the rift. The card vanishes, and the rift spits out a relic.
+绕行	Go around
+你绕开裂缝，紫光在你身后悄然闭合。	You go around the rift, and the purple light closes silently behind you.
+流浪铁匠	Wandering Smith
+驼背铁匠的炉火仍在燃烧。	The hunchbacked smith's forge still burns.
+强化卡牌（15 金币）	Strengthen a card (15 gold)
+1 张卡牌升 1 级	1 card gains 1 level
+铁匠接过金币，用锤子在你选中的卡牌上敲打出新的纹路，使其威力增强。	The smith takes your gold and hammers new lines into the card, making it stronger.
+融合卡牌	Fuse cards
+销毁 2 张同稀有度牌，随机获得更高稀有度牌（归属所选角色之一）	Destroy 2 cards of the same rarity for a random card of a higher rarity (belongs to one of the chosen heroes)
+铁匠将两张卡牌投入炉火，熔炼出一张品质更高的新卡牌。	The smith throws both cards into the fire and draws out a finer one.
+无视离开	Ignore and leave
+铁匠摆摆手，继续摆弄手中的工具。	The smith waves you off and goes back to his tools.
+疲惫营地	Weary Camp
+废弃营地余烬未熄，可以休整。	The embers of an abandoned camp are still warm. You could rest here.
+深度休息	Rest deeply
+跳过下一层选择，全队回复 30% HP	Skip the next layer's choice; the team restores 30% HP
+队伍睡了一夜好觉，醒来时神清气爽，但隐隐感觉迷失了原本的方向。	The team sleeps well and wakes refreshed, but with a feeling of having lost the way.
+简单休息	Rest briefly
+队伍稍作小憩，恢复了一些体力后继续上路。	The team naps, recovers a little and moves on.
+搜索营地	Search the camp
+10-25 金币	10-25 gold
+你在灰烬中翻找，发现了几枚遗留的金币。	You dig through the ashes and find a few coins left behind.
+玉匠工坊	Jadesmith's Workshop
+老工匠看到你的翡翠原石，眼睛一亮。	The old craftsman's eyes light up at your raw jade.
+打磨为戒指	Polish it into a ring
+翡翠原石 → 翡翠戒指	Raw Jade → Jade Ring
+老工匠仔细打磨原石，将其雕琢成一枚闪烁的戒指。	The craftsman polishes the stone and carves it into a glittering ring.
+雕刻为短刀	Carve it into a dagger
+翡翠原石 → 翡翠短刀	Raw Jade → Jade Dagger
+老工匠精心雕刻原石，制成了一把锋利的翡翠短刀。	The craftsman carves the stone into a keen jade dagger.
+你摇头谢绝，老工匠遗憾地叹了口气。	You shake your head, and the old craftsman sighs.
+古老熔炉	Ancient Furnace
+远古熔炉仍在燃烧，靴子似乎有所回应。	An ancient furnace still burns, and the boots seem to answer it.
+以血淬火	Quench it with blood
+全队 -10% HP，燃烬之靴 → 赤红烈焰靴	Team -10% HP; Ember Boots → Crimson Flame Boots
+队伍将血液滴入熔炉，靴子在烈焰中重塑，散发出赤红的光芒。	You drip blood into the furnace, and the boots are reforged in the flames, glowing crimson.
+保留原样	Leave them as they are
+你决定不冒险，靴子安静地留在原处。	You decide not to risk it. The boots stay as they were.
+探索熔炉	Explore the furnace
+40% 石傀儡战斗（胜利 +10 经验）/ 30% 随机遗物 / 30% 无事	40% Stone Golem battle (win +10 XP) / 30% a random relic / 30% nothing
+深渊低语	Whispers of the Abyss
+黑暗中的呢喃让你感到诱惑，那是恶魔的低语...	A murmur in the dark tempts you: the whisper of a demon...
+倾听低语	Listen
+恶魔 -20% HP，恶魔获得紫卡「魔王降临」1 张	Demon -20% HP; the Demon gains 1 purple card "Demon Lord's Advent"
+低语在恶魔耳边回响，伴随着剧痛，一张全新的禁忌卡牌悄然融入了它的牌组。	The whisper echoes in the Demon's ear. With searing pain, a forbidden card melts into her deck.
+献出记忆	Offer a memory
+移除 1 张卡牌，恶魔随机 1 张牌升 2 级	Remove 1 card; 1 random Demon card gains 2 levels
+你献祭一张卡牌作为代价，黑暗低语中暗藏的祝福让恶魔的力量显著增强。	You sacrifice a card, and the blessing hidden in the whisper makes the Demon much stronger.
+你捂住耳朵快步离开，低语逐渐消失在黑暗中。	You cover your ears and hurry off as the whisper fades into the dark.
+魔焰祭坛	Altar of Hellflame
+这是邪恶的仪式，它的力量诱惑着你...	A wicked ritual, and its power calls to you...
+加入仪式	Join the ritual
+玩家获得魔焰颅骨遗物	Gain the Hellflame Skull relic
+你在仪式中感到力量被抽走，两眼昏暗。当你再次睁眼，一颗诡异的颅骨出现在你手中。	You feel your strength drain away and your sight go dark. When your eyes open again, a strange skull rests in your hand.
+上前查看	Take a closer look
+进入对应层数精英战斗	Enter an elite battle for this layer
+你上前查看仪式祭坛，突然几个影子从黑暗中蹦出，他们笑着靠近你...	You step up to the altar. Shadows leap out of the dark and close in, laughing...
+悄悄离开	Sneak away
+你悄悄的离开，仪式的呼唤逐渐消失在黑暗中。	You sneak away, and the call of the ritual fades into the dark.
+事件已结束。	The event has ended.
+无效选择。	Invalid choice.
+事件结束。	The event is over.
+金币不足，无法购买（需要 30 金币）。	Not enough gold (30 gold needed).
+你拒绝交易，悄然离开。	You refuse the trade and slip away.
+无法购买卡牌（配置缺失）。	The card cannot be bought (configuration missing).
+购得一张卡牌，请点击领取。	Card bought. Click to claim it.
+旅者翻找行囊，却什么也没给你。	The traveler searches the pack, but gives you nothing.
+神秘旅者的礼物	The Traveler's Gift
+旅者赠予一件遗物，请点击领取；同时一张诅咒牌被塞入了牌组……	The traveler gives you a relic. Click to claim it. A curse card has slipped into your deck...
+一张诅咒牌被塞入了牌组……	A curse card has slipped into your deck...
+亵渎圣堂获得 50 金币；下场战斗敌人将获得 20% 增伤。	You gain 50 gold from the shrine; enemies in the next battle will have 20% DMG Up.
+你静默离开神殿。	You leave the temple in silence.
+祈祷生效：状态牌已各升 1 级；全队经验请点击领取。	Your prayer is answered: each Status card gains 1 level. Click to claim the team's XP.
+古神殿	Ancient Temple
+祈祷生效：{} 张状态牌已各升 1 级；全队经验请点击领取。	Your prayer is answered: {} Status cards gain 1 level each. Click to claim the team's XP.
+祈祷生效：没有可升级的状态牌；全队经验请点击领取。	Your prayer is answered, but no Status card can be upgraded. Click to claim the team's XP.
+冒险者感激地留下一件遗物，请点击领取。	The grateful adventurer leaves a relic. Click to claim it.
+你选择无视，继续赶路。	You ignore them and move on.
+搜刮冒险者	Looted Adventurer
+你搜刮了冒险者。	You looted the adventurer.
+你没有触碰泉水。	You left the spring alone.
+你带走了 2 瓶泉水。	You took 2 bottles of spring water.
+魔法泉	Magic Spring
+选择一名角色，从其卡组中挑选最多三张可升级卡牌各升一级。	Choose a hero, then up to three of their upgradable cards to gain a level each.
+你没有参与赌博。	You did not gamble.
+金币不足。	Not enough gold.
+小赌获胜：+50 金币。	You won the small bet: +50 gold.
+小赌获胜	Small Bet Won
+小赌失败，金币打了水漂。	You lost the small bet, and the gold is gone.
+大赌翻倍！	All in, and doubled!
+大赌翻倍	All-In Doubled
+大赌输光所有金币。	You went all in and lost everything.
+大赌失败，什么也没得到。	You went all in and got nothing.
+大赌获得稀有遗物！	All in, and you won a rare relic!
+大赌遗物	All-In Relic
+镜之碎片落入手心。	A Mirror Shard falls into your palm.
+你离开了魔镜。	You left the magic mirror.
+镜中挑战	Mirror Challenge
+镜中挑战开始！	The mirror challenge begins!
+带走古卷残页。	You took the Torn Ancient Scroll.
+你合上了书。	You closed the book.
+无人阅读古书。	No one read the old book.
+{} 失去 10 HP，获得一张蓝色卡牌与全队经验。请点击领取。	{} loses 10 HP; you gain a blue card and XP for the team. Click to claim.
+古书奖励	Old Book's Reward
+对方接受赔偿，并告知前方路况。	They accept your gold and tell you about the road ahead.
+金币不足，无法赔偿（需要 40 金币）。	Not enough gold to pay (40 gold needed).
+冒险者发起复仇战！	The adventurer attacks for revenge!
+你在混乱中逃离。	You escape in the confusion.
+短暂休息后继续前行。	You rest a moment and move on.
+特训成功：选中的卡牌升 1 级。	Training complete: the chosen card gains 1 level.
+裂隙能量涌入：能量上限 +1。	Rift energy pours in: energy cap +1.
+你绕行而过。	You went around.
+裂隙被封印，留下一件遗物。	The rift is sealed and leaves a relic behind.
+金币不足（需要 15 金币）。	Not enough gold (15 gold needed).
+你谢绝了铁匠。	You declined the smith.
+深度休息：跳过下一层路线，全队回复 30% HP。	Deep rest: the next layer is skipped, and the team restores 30% HP.
+简单休息后恢复了一些体力。	A short rest restores some strength.
+搜刮营地。	You searched the camp.
+营地搜刮	Camp Loot
+你没有合适的材料。	You do not have the right material.
+进化完成：翡翠戒指。	Evolved: Jade Ring.
+进化完成：翡翠短刀。	Evolved: Jade Dagger.
+你离开了工坊。	You left the workshop.
+熔炉对你的装备没有反应。	The furnace does not react to your gear.
+淬火完成：燃烬之靴进化为赤红烈焰靴。	Quenched: Ember Boots evolved into Crimson Flame Boots.
+熔炉淬火未能完成：缺少燃烬之靴。	The quenching failed: no Ember Boots.
+你保留了原样的靴子。	You kept the boots as they are.
+石傀儡从熔渣中苏醒！	A stone golem wakes in the slag!
+你捂耳离开。	You cover your ears and leave.
+队伍中没有恶魔。	There is no Demon on the team.
+恶魔听懂了低语，获得「魔王降临」，请点击领取。	The Demon understood the whisper and gains "Demon Lord's Advent". Click to claim it.
+记忆献祭完成：恶魔的一张卡牌升 2 级。	Memory offered: one of the Demon's cards gains 2 levels.
+你上前查看仪式祭坛，突然几个影子从黑暗中蹦出……	You step up to the altar. Shadows leap out of the dark...
+冒险者的谢礼	The Adventurer's Thanks
+拾取奖励	Claim Rewards
+进化失败：缺少所需材料。	Evolution failed: missing material.
+队伍全员倒下，远征失败。	The whole team has fallen. The expedition has failed.
+新手教程 — 完成六个固定节点。	Tutorial: complete six set nodes.
+测试遗物：{}	Test relic: {}
+测试卡牌：{}（{}）	Test card: {} ({})
+战斗失败，队伍无法继续。	You lost the battle, and the team cannot go on.
+事件战利品	Event Spoils
+已放弃远征。	Expedition abandoned.
+遗物进化：{}	Relic evolved: {}
+已从{}加入卡牌。	Added a card from {}.
+已放弃{}。	Gave up {}.
+祭坛 — 选择服务	Altar: choose a service
+你离开了祭坛。	You left the altar.
+{} 最大 HP +{}	{} max HP +{}
+能量上限 +1	Energy cap +1
+抽牌数量 +1	Cards drawn +1
+{} 已强化	{} upgraded
+队伍围着营火休整，全队回复 {}% 生命	The team rests around the campfire and restores {}% HP
+花费 {} 金币，全队回复 {}% 生命	Spent {} gold; the team restores {}% HP
+花费 {} 经验，全队回复 {}% 生命	Spent {} XP; the team restores {}% HP
+当前无法刻印。	Engraving is not available now.
+未找到要刻印的卡牌。	The card to engrave was not found.
+局外金币不足（需要 {}，当前 {}）。	Not enough camp gold (need {}, have {}).
+{}：花费 {} 局外金。	{}: spent {} camp gold.
+献祭刻印需要目标牌与 2 张同稀有度卡牌。	Sacrifice engraving needs the target card and 2 cards of the same rarity.
+献祭卡不能与目标相同，且两张献祭卡须不同。	The sacrificed cards must be different from the target and from each other.
+献祭卡必须与目标同为{}稀有度。	The sacrificed cards must also be {} rarity.
+献祭失败：无法移除第一张献祭卡。	Sacrifice failed: could not remove the first card.
+献祭失败：无法移除第二张献祭卡。	Sacrifice failed: could not remove the second card.
+{}：献祭 2 张{}卡。	{}: sacrificed 2 {} cards.
+请先为当前角色选择要取出的卡牌。	Choose a card for this hero first.
+{} 尚未选择要取出的卡牌。	{} has not chosen a card yet.
+{} 本趟祭坛已取出过卡牌。	{} has already taken a card at this altar.
+{} 的该收藏牌已被取出。	{}'s collection card has already been taken.
+已为 {} 取出：{}	{} takes: {}
+已为 {} 取出卡牌。	{} takes a card.
+无法解析收藏卡牌。	The collection card could not be read.
+{} 卡组已满，请先选择要替换的卡牌。	{}'s deck is full. Choose a card to replace first.
+{} 替换目标无效，请重新选择。	{}: invalid replacement, please choose again.
+祭坛召唤：{}（{}）	Altar summon: {} ({})
+获得卡牌：{}（{}）	Card gained: {} ({})
+已将 {} 加入 {} 的卡组。	{} added to {}'s deck.
+已放弃购买的卡牌。	You gave up the card you bought.
+已放弃获得的卡牌。	You gave up the card.
+已放弃卡包中的卡牌。	You gave up the card from the pack.
+已放弃新卡牌。	You gave up the new card.
+卡包是空的。	The pack is empty.
+请先处理当前卡包。	Deal with the current pack first.
+金币不足以刷新商品。	Not enough gold to refresh the goods.
+已刷新商品（-{} 金币）。	Goods refreshed (-{} gold).
+无法购买该卡包。	This pack cannot be bought.
+购买{}（-{} 金币）	Bought {} (-{} gold)
+无法获得该消耗品。	This consumable cannot be gained.
+（栏位已满，请选择替换或放弃）	 (slots full: replace one or give it up)
+购买 {}（-{} 金币）{}	Bought {} (-{} gold){}
+无法获得该遗物。	This relic cannot be gained.
+购买遗物：{}（-{} 金币）	Bought relic: {} (-{} gold)
+无效商品。	Invalid item.
+只能在商店删牌。	Cards can only be removed at a shop.
+这家店今天不再收牌了。	This shop will not take any more cards today.
+每名角色至少保留 {} 张牌。	Each hero must keep at least {} cards.
+移除了{}（-{} 金币）。	Removed {} (-{} gold).
+你离开了商店。	You left the shop.
+获得遗物：{}	Relic gained: {}
+Boss 在前方。	The boss is ahead.
+混沌之触	Touch of Chaos
+海渊	Abyss
+地牢	Dungeon
+洞穴	Cave
+战斗胜利	Victory
+宝箱	Treasure Chest
+诅咒牌入池：{}	Curse card added: {}
+骷髅王	Skeleton King
+幽灵女王	Ghost Queen
+守关 Boss	Chapter Boss
+第 {} 层守关 Boss：唯一通路。	Layer {} boss: the only way forward.
+第 {} 层终局守关。	Layer {}: the final guardian.
+普通战斗：获得经验与金币。	Normal battle: earn XP and gold.
+精英战斗：更高难度，遗物奖励。	Elite battle: harder, with a relic reward.
+华丽宝箱	Ornate Chest
+诅咒宝箱	Cursed Chest
+普通木箱	Wooden Chest
+开箱获得卡牌、金币或消耗品。	Open it for cards, gold or consumables.
+购买卡包、遗物与消耗品，也可以花钱删牌。	Buy packs, relics and consumables, or pay to remove a card.
+祭坛	Altar
+生火休整回复生命，刻印或强化卡牌。	Rest by the fire to heal, or engrave and upgrade cards.
+哥布林哨站	Goblin Outpost
+暗影通道	Shadow Passage
+断裂石桥	Broken Stone Bridge
+低语深坑	Pit of Whispers
+蛮兵营地	Brute Camp
+腐化洞窟	Corrupted Cavern
+精英战阵	Elite Battle Line
+骸骨要塞	Bone Fortress
+幽魂祭坛	Altar of Spirits
+堕落骑士厅	Hall of the Fallen Knight
+流浪商人	Wandering Merchant
+黑市帐篷	Black Market Tent
+旅途驿站	Wayside Post
+迷雾岔路	Misty Crossroads
+坍塌矿道	Collapsed Mine
+前方通路，情况不明。	A way forward. Conditions unknown.
+满级	MAX
+已达最高等级 Lv.10	Maximum level Lv.10 reached
+即将升至 Lv.{}	About to reach Lv.{}
+距 Lv.{} 还需 {} 经验（本级需 {}）	{1} XP to Lv.{0} (this level needs {2})
+一次开出 3 张卡牌，全部加入收藏。	Contains 3 cards, all added to your collection.
+升级卡牌收藏上限	Expand Card Collection
+花费金币将军营收藏上限 +5（最高 100）。	Pay gold to raise your collection limit by +5 (max 100).
+商店数据未就绪。	Shop data is not ready.
+无效卡包。	Invalid pack.
+军营收藏已满（{}/{}），请先整理后再购买。	Collection full ({}/{}). Make room before buying.
+商品未配置。	This item is not set up.
+卡池为空，无法开包。	The card pool is empty, so the pack cannot be opened.
+已购买{}，请过目并收下卡牌。	{} bought. Look over and collect your cards.
+军营收藏上限已达最大值（{}）。	Your collection limit is already at its maximum ({}).
+军营收藏上限已提升至 {}/{}。	Collection limit raised to {}/{}.
+无效操作。	Invalid action.
+卡牌数据无效。	Invalid card data.
+已收下 {} 张卡牌（收藏 {}/{}）。	Collected {} cards (collection {}/{}).
+镜像·{}	Mirror {}
+未知组合	Unknown Group
+太阳金字塔	Sun Pyramid
+法老专属	Pharaoh only
+法老给予的护甲量+33%。法老每次施放状态类卡牌时，全队获得3点护甲。	Block given by the Pharaoh +33%. Whenever the Pharaoh uses a Status card, the team gains 3 Block.
+城堡骑士	Castle Knight
+战士专属	Warrior only
+战士拥有护甲期间获得20%减伤。战士每回合首次被攻击时自动获得12点护甲。	The Warrior takes 20% less damage while she has Block. The first time she is attacked each turn, she gains 12 Block.
+血祭坛	Blood Altar
+恶魔专属	Demon only
+恶魔使用献祭类卡牌时，献祭的HP消耗减少15%。每次献祭后获得增伤5%（永久）（可叠加）。	The Demon's Sacrifice cards cost 15% less HP. Gain 5% DMG Up after each Sacrifice (permanent, stacks).
+翡翠原石	Raw Jade
+翡翠系列·基础	Jade set, basic
+每回合开始时，随机一名队友获得2点护甲。	At the start of each turn, a random ally gains 2 Block.
+翡翠戒指	Jade Ring
+翡翠系列·防御进化	Jade set, defense evolution
+每回合开始时，全队获得3点护甲。被攻击时15%概率完全闪避（不受任何伤害）。	At the start of each turn, the team gains 3 Block. 15% chance to fully dodge an attack (no damage).
+翡翠短刀	Jade Dagger
+翡翠系列·攻击进化	Jade set, attack evolution
+全队获得5%增伤（永久）。每场战斗首次击杀敌人时，下回合额外抽1张牌，额外回复2点能量。	The team gains 5% DMG Up (permanent). The first kill of each battle draws 1 extra card and regains 2 extra energy next turn.
+燃烬之靴	Ember Boots
+烈焰系列·基础	Flame set, basic
+每场战斗第一回合，全队SPD临时+2（仅影响第一回合结算顺序）。	On the first turn of each battle, the team has +2 SPD (affects that turn's order only).
+赤红烈焰靴	Crimson Flame Boots
+烈焰系列·进化	Flame set, evolution
+每场战斗前2回合全队SPD临时+2。每回合开始时给予所有敌人2层灼烧（永久）。	For the first 2 turns of each battle, the team has +2 SPD. At the start of each turn, apply 2 Burn to every enemy (permanent).
+烈焰之剑	Sword of Flame
+通用	Universal
+全队获得5%增伤。攻击类卡牌有20%概率附加5层灼烧效果（5回合）	The team gains 5% DMG Up. Attack cards have a 20% chance to apply 5 Burn (5 turns)
+铁壁战甲	Ironwall Plate
+每场战斗开始时，前排角色获得15点护甲。全队获得5%强固	At the start of each battle, the hero in Front gains 15 Block. The team gains 5% Fortify
+角斗士之盔	Gladiator's Helm
+全队HP+8。角色被攻击后，该角色下一次攻击伤害+4。	Team HP +8. After a hero is attacked, their next attack deals +4 damage.
+猫灵雕像	Cat Spirit Statue
+每场战斗开始时额外抽1张牌（首回合手牌变为6张）。不会再抽取污染的卡牌。	Draw 1 extra card at the start of each battle (first hand becomes 6 cards). Tainted cards are no longer drawn.
+精灵之弓	Elven Bow
+后排角色的攻击类卡牌可以指定攻击敌方任意位置的目标（无视敌方位置优先级）。	Attack cards of the hero in Back can target any enemy position.
+龙纹指环	Dragon-Scale Ring
+全队获得10%增伤。任何角色打出费用≥3的卡牌时，该卡牌伤害额外+15%。	The team gains 10% DMG Up. Cards costing ≥3 deal 15% more damage.
+圣骑之盾	Shield of the Holy Knight
+全队获得10%强固。每回合第一个受到攻击的友方角色，受伤减少30%	The team gains 10% Fortify. The first hero attacked each turn takes 30% less damage
+银月项链	Silver Moon Necklace
+每回合结束时回复全队2HP。所有增益/减益状态持续时间+1回合（含中毒、灼烧等）。	The team restores 2 HP at the end of each turn. All buffs and debuffs last +1 turn (including Poison and Burn).
+太极指环	Taiji Ring
+每回合中，每个角色打出的第一张攻击牌伤害+5，第一张防御牌额外获得5护甲。若同一角色本回合既出了攻击又出了防御，该角色在回合结束时回复5HP。	Each turn, each hero's first Attack card deals +5 damage and first Defense card gives 5 more Block. A hero who used both in one turn restores 5 HP at the end of it.
+奇迹之叶	Miracle Leaf
+每次远征限2次：当任何队友HP首次降至0时，该队友不进入死亡状态，而是恢复至20%HP并获得无敌1回合。	2 times per expedition: when an ally's HP first reaches 0, they survive with 20% HP and are Invulnerable for 1 turn.
+烈火长剑	Blazing Longsword
+使我方前排角色对拥有灼烧状态的敌人造成1.5倍的伤害	Your hero in Front deals 1.5x damage to Burning enemies
+水晶剑	Crystal Sword
+使我方前排角色的攻击无视对方护甲，但仅造成75%的伤害	Attacks by your hero in Front ignore Block, but deal only 75% damage
+便携篝火	Portable Campfire
+每场战斗胜利后，所有我方角色恢复3%HP	After each victory, all heroes restore 3% HP
+圣阳之书	Book of the Holy Sun
+当使用任何名字中含有“阳”或“日”的卡牌时，使该卡牌视为等级+3（可超出卡牌升级上限）	Cards with "Sun" or "Daylight" in their name count as +3 levels when used (can exceed the upgrade cap)
+瓶中之灵	Spirit in a Bottle
+巫妖女王专属	Lich Queen only
+当巫妖女王打出任何牌时，对随机一名敌人施加延迟伤害（每张牌3点，下回合开始结算）；可提前在目标脚标看到延迟伤害	Whenever the Lich Queen plays a card, a random enemy gains Delayed Damage (3 per card, resolved at the start of next turn); shown under the target
+毒蛇蛋	Viper Egg
+毒蛇女王专属	Serpent Queen only
+获取时，使所有毒蛇女王的卡牌等级+1	When gained, all Serpent Queen cards gain +1 level
+魔焰颅骨	Hellflame Skull
+每场战斗开始时，你必须选择其一：A.所有我方角色失去5%HP，本场战斗获得1额外能量上限；B.在本场战斗中失去1点能量上限，所有我方角色获得10%增伤（永久）	At the start of each battle, choose one: A. all heroes lose 5% HP and gain 1 energy cap this battle; B. lose 1 energy cap this battle and all heroes gain 10% DMG Up (permanent)
+法老给予的护甲量+33%。法老每次施放状态类卡牌时，全队获得{}点护甲。	Block given by the Pharaoh +33%. Whenever the Pharaoh uses a Status card, the team gains {} Block.
+战士拥有护甲期间获得20%减伤。战士每回合首次被攻击时自动获得{}点护甲。	The Warrior takes 20% less damage while she has Block. The first time she is attacked each turn, she gains {} Block.
+恶魔使用献祭类卡牌时，献祭的HP消耗减少{}%。每次献祭后获得增伤5%（永久）（可叠加）。	The Demon's Sacrifice cards cost {}% less HP. Gain 5% DMG Up after each Sacrifice (permanent, stacks).
+每回合开始时，随机一名队友获得{}点护甲。	At the start of each turn, a random ally gains {} Block.
+每回合开始时，全队获得{}点护甲。被攻击时15%概率完全闪避（不受任何伤害）。	At the start of each turn, the team gains {} Block. 15% chance to fully dodge an attack (no damage).
+全队获得{}%增伤（永久）。每场战斗首次击杀敌人时，下回合额外抽1张牌，额外回复2点能量。	The team gains {}% DMG Up (permanent). The first kill of each battle draws 1 extra card and regains 2 extra energy next turn.
+每场战斗前2回合全队SPD临时+2。每回合开始时给予所有敌人{}层灼烧（永久）。	For the first 2 turns of each battle, the team has +2 SPD. At the start of each turn, apply {} Burn to every enemy (permanent).
+全队获得{}%增伤。攻击类卡牌有20%概率附加{}层灼烧效果（5回合）	The team gains {}% DMG Up. Attack cards have a 20% chance to apply {} Burn (5 turns)
+每场战斗开始时，前排角色获得{}点护甲。全队获得{}%强固	At the start of each battle, the hero in Front gains {} Block. The team gains {}% Fortify
+全队HP+{}。角色被攻击后，该角色下一次攻击伤害+{}。	Team HP +{}. After a hero is attacked, their next attack deals +{} damage.
+全队获得10%增伤，额外获得{}点攻击。任何角色打出费用≥3的卡牌时，该卡牌伤害额外+15%。	The team gains 10% DMG Up and {} attack. Cards costing ≥3 deal 15% more damage.
+全队获得10%强固。每回合第一个受到攻击的友方角色，受伤减少{}%	The team gains 10% Fortify. The first hero attacked each turn takes {}% less damage
+每回合结束时回复全队{}HP。所有增益/减益状态持续时间+1回合（含中毒、灼烧等）。	The team restores {} HP at the end of each turn. All buffs and debuffs last +1 turn (including Poison and Burn).
+每回合中，每个角色打出的第一张攻击牌伤害+{}，第一张防御牌额外获得{}护甲。若同一角色本回合既出了攻击又出了防御，该角色在回合结束时回复{}HP。	Each turn, each hero's first Attack card deals +{} damage and first Defense card gives {} more Block. A hero who used both in one turn restores {} HP at the end of it.
+每次远征限2次：当任何队友HP首次降至0时，该队友不进入死亡状态，而是恢复至{}%HP并获得无敌1回合。	2 times per expedition: when an ally's HP first reaches 0, they survive with {}% HP and are Invulnerable for 1 turn.
+每场战斗胜利后，所有我方角色恢复{}%HP	After each victory, all heroes restore {}% HP
+当巫妖女王打出任何牌时，对随机一名敌人施加延迟伤害（每张牌{}点，下回合开始结算）；可提前在目标脚标看到延迟伤害	Whenever the Lich Queen plays a card, a random enemy gains Delayed Damage ({} per card, resolved at the start of next turn); shown under the target
+越战越勇：受到敌方攻击并实际损失HP后获得1点狂怒，同一张敌牌仅触发一次，此来源每回合最多2点。狂怒上限4，从第2回合起回合开始流失1点；毒、灼烧、反伤、自伤、献祭及友伤不触发。	Born for Battle: gain 1 Rage after losing HP to an enemy attack, once per enemy card and up to 2 per turn. Rage caps at 4 and decays by 1 at turn start from turn 2. Poison, Burn, reflected, self-inflicted, Sacrifice and friendly damage do not count.
+余烬	Embers
+每场战斗开始时获得1点狂怒。	Start each battle with 1 Rage.
+钢铁怒意	Iron Fury
+成功应对敌方攻击时额外获得1点狂怒，每张应对牌每次使用触发一次，不占受击获取额度。	Gain 1 extra Rage when you successfully counter an enemy attack, once per use of a Counter card. Does not count toward the limit for being hit.
+每次与其他角色成功交换位置时获得1点狂怒。	Gain 1 Rage each time you successfully swap places with another hero.
+压住杀意	Hold the Killing Urge
+本回合未使用裂斧的攻击牌时，下回合开始不自然流失狂怒。	If you used no Riftaxe Attack card this turn, Rage does not decay at the start of next turn.
+乘胜	Press the Advantage
+裂斧用实际消耗过狂怒的攻击牌击败敌人后，返还1点狂怒；每回合最多一次，整张AOE也最多一次。	When a Riftaxe Attack card that spent Rage defeats an enemy, regain 1 Rage; once per turn, and once per AOE.
+凿甲	Armor Chisel
+每回合首次通过攻击牌消耗至少2点狂怒时，在伤害前移除该牌所有攻击目标各6护甲；同一目标不因多段攻击重复触发。	The first time each turn an Attack card spends at least 2 Rage, remove 6 Block from each of its targets before damage; multi-hit attacks do not repeat it.
+并肩	Side by Side
+每回合首次被其他友方实际治疗HP时，获得1点狂怒；不计自疗、溢出治疗，不重复计联动回调。	The first time each turn another ally actually heals you, gain 1 Rage. Self-healing and overhealing do not count.
+留有后招	Something in Reserve
+每回合首次通过卡牌把狂怒从正数耗至0后，下回合开始额外抽1张牌。费用抵扣也只计一次。	The first time each turn a card empties your Rage, draw 1 extra card at the start of next turn. Paying costs with Rage counts, once.
+额外效果：	Extra effect: 
+前排护甲	Frontline Block
+如果处于前排，回合开始时获得2护甲	Gain 2 Block at turn start if in Front
+突击姿态	Assault Stance
+当不处于前排时，获得33%易伤和33%增伤	While not in Front, gain 33% Vulnerable and 33% DMG Up
+养精蓄锐	Save Your Strength
+回合结束时如果护甲量大于0，则回复2HP	At the end of the turn, restore 2 HP if you have any Block
+当护甲超过HP时，获得20%增伤	Gain 20% DMG Up while your Block exceeds your HP
+绝地格挡	Desperate Block
+每场战斗第一次即将受到致死攻击时，获得50点护甲	The first time each battle you would take a lethal hit, gain 50 Block
+应对护甲	Counter Block
+成功应对攻击后，下回合开始时获得5护甲	After a successful counter, gain 5 Block at the start of next turn
+应对增伤	Counter DMG Up
+成功应对攻击后，获得20%增伤（2回合）	After a successful counter, gain 20% DMG Up (2 turns)
+战阵鼓舞	Rallying Line
+战士场上存活时，全队最大HP+10	While the Warrior lives, team max HP +10
+如果一回合中连续使用三张战士的攻击牌，当回合获得33%增伤（不包括快速启动牌）	Using three Warrior Attack cards in a row in one turn gives 33% DMG Up that turn (Quick cards excluded)
+铁壁转化	Ironwall Conversion
+不再获得护甲，每当获取护甲时变为下一张攻击牌增加护甲量的伤害	You no longer gain Block; instead that amount is added to your next Attack card's damage
+镜像护甲	Mirrored Block
+使用护甲类卡牌时，如果目标不是自己，自己也获得25%的护甲	When your Block card targets someone else, you also gain 25% of it
+法老复苏	Pharaoh's Revival
+每场远征中，法老获得一次复活机会并回复30%HP	Once per expedition, the Pharaoh revives with 30% HP
+溢出护甲	Overflowing Block
+治疗超出目标HP上限时，溢出转化为等量护甲	Healing beyond max HP becomes that much Block
+临终庇护	Deathbed Shelter
+法老死亡时，全队获得25护甲	When the Pharaoh dies, the team gains 25 Block
+先声状态	Opening Status
+每场战斗第一张状态牌能量消耗-1（任意角色的第一张状态牌皆可）	The first Status card of each battle costs 1 less (any hero's)
+剧毒	Virulence
+施加的中毒层数+2	Poison you apply has +2 stacks
+初击减速	First-Strike Slow
+每场战斗中，受到法老伤害的第一个敌人获得1层减速（永久）	Each battle, the first enemy hurt by the Pharaoh gains 1 Slow (permanent)
+烈日焚心	Heart of the Blazing Sun
+法老施加的中毒都变为灼烧，且当敌人被灼烧掉血时，使随机友方角色回复2HP	Poison applied by the Pharaoh becomes Burn, and whenever an enemy loses HP to Burn a random hero restores 2 HP
+温和献祭	Gentle Sacrifice
+献祭类卡牌减少25%的血量消耗	Sacrifice cards cost 25% less HP
+微献保护	Minor Sacrifice Ward
+献祭生命值小于等于5时不会扣血	Sacrifices of 5 HP or less cost nothing
+血怒献祭	Furious Sacrifice
+献祭类攻击卡增加30%伤害，但同时增加40%血量消耗	Sacrifice Attack cards deal 30% more damage but cost 40% more HP
+当HP低于30%时，获得25%增伤	Below 30% HP, gain 25% DMG Up
+献祭总血量每达到50点（整场远征累计），恶魔便获得2%增伤，最多20%	For every 50 HP sacrificed (over the whole expedition), the Demon gains 2% DMG Up, up to 20%
+嗜血护甲	Bloodthirsty Block
+吸血效果超出HP上限时，溢出转化为等量护甲	Life drain beyond max HP becomes that much Block
+血祭节流	Blood Rite Thrift
+使用献祭牌后，下一回合随机1张牌能量消耗-1（最低0）	After using a Sacrifice card, next turn a random 1 card costs 1 less (minimum 0)
+远征开始时，将一张「无尽血刃」置入该角色牌组	At the start of an expedition, add an Endless Bloodblade to this hero's deck
+非Boss战中，若敌方队伍只剩一人，则获得30%增伤	Outside boss battles, gain 30% DMG Up when one enemy remains
+毒血免疫	Venom Immunity
+使自身免疫中毒伤害	Immune to Poison damage
+毒甲共生	Venom Armor
+自身每拥有1层中毒，便视为拥有1%强固	For every 1 Poison on you, gain 1% Fortify
+毒息汲取	Venom Siphon
+敌人受到中毒伤害时，自身回复1HP	Restore 1 HP whenever an enemy takes Poison damage
+以毒养命	Living on Venom
+自身受到的中毒伤害变为治疗	Poison damage heals you instead
+毒蜕净化	Cleansing Molt
+受到一次性大于自身25%最大HP的伤害后，清除自身所有负面状态	After a single hit above 25% of max HP, clear all your debuffs
+若任何敌人拥有中毒状态，获得+1SPD（不可叠加）	Gain +1 SPD while any enemy is Poisoned (does not stack)
+毒囊武装	Armed Venom Sac
+远征开始时，将一张「引爆毒囊」置入该角色牌组	At the start of an expedition, add a "Detonate Venom Sac" to this hero's deck
+慢性毒素	Chronic Toxin
+中毒的持续时间结束时，将中毒层数减半而非完全消除（仅正常持续时间结束时生效，卡牌消除无法联动）	When Poison runs out, halve its stacks instead of removing it (only when it expires normally)
+虚界恩赐	Gift of the Void
+获得虚化状态时，回复3HP	Restore 3 HP when you become Ethereal
+灵体无伤	Untouchable Spirit
+在虚化状态下受到伤害不会掉血且会回复2HP	While Ethereal, damage costs no HP and restores 2 HP instead
+零点共鸣	Zero Resonance
+回合开始时，若剩余能量为0，则额外回复1能量	At turn start, regain 1 extra energy if you had 0 left
+灵火齐奏	Soulfire Chorus
+若一回合中打出的所有卡牌都属于巫妖女王，则下回合开始时，对所有敌人造成10伤害	If every card played in a turn belongs to the Lich Queen, deal 10 damage to every enemy at the start of next turn
+灵界专注	Spirit Focus
+自身在非战斗回合造成的伤害拥有10%增伤	Damage you deal outside the resolve phase has 10% DMG Up
+每场战斗开始时，巫妖女王的所有卡牌能量消耗-1；点选一张后效果消失，但该牌保持减费（取消选择可恢复）；提交出牌后本场不再触发	At the start of each battle, all Lich Queen cards cost 1 less. Selecting one ends the effect but keeps its discount (deselecting restores it). It ends for the battle once you confirm.
+周期虚化	Phasing Cycle
+每4回合巫妖女王会获得虚化（1回合）	Every 4 turns the Lich Queen becomes Ethereal (1 turn)
+封印武装	Sealed Arms
+远征开始时，将一张「灵界封印」置入该角色牌组。当成功封印时，将被封印的卡临时加入玩家手牌，但是能量消耗+1	At the start of an expedition, add a "Spirit Seal" to this hero's deck. When it seals a card, that card is added to your hand for this battle at +1 cost
+当前无生效天赋。	No active talents.
+槽位{}：{}	Slot {}: {}
+【槽位{}·{}】	[Slot {} · {}]
+训练假人	Training Dummy
+囚笼	Prison Cage
+骷髅精英	Elite Skeleton
+幽灵精英	Elite Wraith
+巨翼蝙蝠	Giant-Winged Bat
+教学遭遇	Tutorial Encounter
+哥布林与史莱姆。学习能量、出牌与选敌。	A goblin and a slime. Learn energy, playing cards and targeting.
+教学宝箱	Tutorial Chest
+打开宝箱，获得遗物与消耗品。	Open the chest for a relic and a consumable.
+固定事件：魔法泉水。	Set event: Magic Spring.
+旅行商人	Traveling Merchant
+花费金币购买卡包、遗物或消耗品。	Spend gold on packs, relics or consumables.
+精英战：学习应对攻击与使用消耗品。	Elite battle: learn Counter: Attack and consumables.
+学习刻印：把卡牌带入收藏。	Learn engraving: take a card into your collection.
+教学胜利	Tutorial Victory
+精英击破	Elite Defeated
+典狱长	Warden
+卡牌	Card
+→ 阶段: {}	→ Phase: {}
+能量 {}/{}	Energy {}/{}
+预选 {}（能量 {}/{}）	Selected {} (energy {}/{})
+取消预选 {}	Deselected {}
+牌堆污染 · {}（{} 张）	Deck tainted · {} ({} cards)
+选择目标 · {}	Target · {}
+敌方意图 · {}	Enemy intent · {}
+施加状态 · {} x{} → {}	Status · {} x{} → {}
+状态结束 · {} → {}	Status ends · {} → {}
+状态伤害 {}	Status damage {}
+（格挡 {}）	 (blocked {})
+应对 · {}：{}	Counter · {}: {}
+换位 · {} ↔ {}	Swap · {} ↔ {}
+【玩家】确认出牌	[Player] Confirms the plan
+【玩家】空过回合	[Player] Skips the turn
+【结算】{}{} · {}	[Resolve] {}{} · {}
+【结束】{}{}	[Done] {}{}
+护甲 +{} · {}	Block +{} · {}
+下一张攻击 +{} · {}（铁壁转化）	Next attack +{} · {} (Ironwall Conversion)
+治疗 +{} · {}	Heal +{} · {}
+复活 · {}（{} HP）	Revived · {} ({} HP)
+阵亡 · {}	Fallen · {}
+抽牌 · {}	Draw · {}
+弃牌 · {}	Discard · {}
+洗切抽牌堆	Draw pile reshuffled
+战斗结束 · {}	Battle over · {}
+伤害 {}{} · {}	Damage {}{} · {}
+伤害 {}{} · {} → {}	Damage {}{} · {} → {}
+我方	Allies
+敌方	Enemies
+规划	Planning
+速度结算	Resolving
+回合结束	End of turn
+战斗结束	Battle over
+生命 {}/{}	HP {}/{}
+速度 {}	Speed {}
+增伤 +{}	DMG Up +{}
+拖到另一角色上可交换站位	Drag onto another hero to swap positions
+手牌	Hand
+抽牌堆	Draw Pile
+弃牌堆	Discard Pile
+牌组	Deck
+遗物	Relics
+消耗品	Consumables
+丢弃	Discard
+背包	Inventory
+护甲被移除	Block removed
+消耗护甲	Block spent
+闪避	Dodge
+出牌	Play
+空过	Skip
+包	Bag
+图鉴	Codex
+假人出牌	Dummy Cards
+测试怪物	Test Monster
+[训练场]	[Training]
+假人出牌 — 选择等级后按序加入意图	Dummy cards: choose a level, then add intents in order
+选择一名友军	Choose an ally
+选择一名敌军	Choose an enemy
+选择一名目标	Choose a target
+远征胜利	Expedition Victory
+返回营地	Return to Camp
+放弃	Give Up
+远征结束	Expedition Over
+远征失败	Expedition Failed
+队伍已无法继续作战。	The team can no longer fight.
+Boss 测试 — 第 {} 层	Boss test: layer {}
+远征开始 — 共 {} 层 · 请先选择路线	Expedition begins: {} layers. Choose a route
+新手教程开始 — 完成六个固定节点	Tutorial begins: complete six set nodes
+继续远征 — 第 {} 层战斗	Expedition resumed: layer {} battle
+继续远征 — 当前阶段：{}	Expedition resumed: current phase {}
+幽灵女王 Boss 测试 — 全队 Lv.7 · 3 遗物 · 每人 +3 卡牌	Ghost Queen boss test: team Lv.7 · 3 relics · +3 cards each
+训练场 — 使用军营携带卡组对战假人	Training ground: fight the dummy with your camp decks
+战斗开始 — 种子 {}	Battle begins: seed {}
+第 {} 层战斗开始	Layer {} battle begins
+队伍 HP:	Team HP: 
+当前无法操作	Not available now
+仅训练场可用	Training ground only
+敌方队伍已满（前/中/后）	The enemy team is full (Front/Mid/Back)
+训练场加入敌方：{}（{}）	Training ground enemy added: {} ({})
+使用 {} — 请选择目标	Using {}: choose a target
+使用 {}	Used {}
+丢弃消耗品：{}	Discarded consumable: {}
+已替换消耗品栏位	Consumable slot replaced
+已放弃新消耗品	Gave up the new consumable
+请选择前进路线	Choose a route
+拾取奖励 — 点击领取或放弃	Claim or give up each reward
+流浪商人 — 点击商品购买	Wandering Merchant: click goods to buy
+打开{} — 三选一	Opening {}: choose one of three
+卡组已满 — 请选择要替换的卡牌	Deck full: choose a card to replace
+遭遇特殊事件	A special event
+发现祭坛 — 召唤卡牌	You found an altar
+遇到流浪商人	You met a wandering merchant
+领取金币 +{}（合计 {}）	Gained {} gold (total {})
+放弃金币	Gave up gold
+放弃遗物	Gave up relic
+卡牌 {} — 卡组已满，请选择要替换的卡牌	Card {}: deck full, choose a card to replace
+卡牌加入卡组：{}	Card added to deck: {}
+放弃卡牌	Gave up card
+获得消耗品：{}	Consumable gained: {}
+获得消耗品：{} — 请选择替换栏位	Consumable gained: {}. Choose a slot to replace
+放弃消耗品	Gave up consumable
+放弃属性奖励	Gave up the stat reward
+获得属性奖励	Stat reward gained
+{} 增伤 +{}	{} DMG Up +{}
+全队增伤 +{}	Team DMG Up +{}
+全队防御 +{}	Team defense +{}
+全队强固 +{}%	Team Fortify +{}%
+能量上限 +{}	Energy cap +{}
+全队经验 +{}	Team XP +{}
+已放弃剩余奖励	Gave up the remaining rewards
+仅远征模式可获取遗物。	Relics can only be gained on an expedition.
+未知遗物。	Unknown relic.
+未能获取「{}」。	Could not gain "{}".
+图鉴测试更新遗物成长：{} +{}（层 {}-{}）	Codex test: relic growth updated: {} +{} (layers {}-{})
+图鉴测试获取遗物：{} +{}（层 {}-{}）	Codex test: relic gained: {} +{} (layers {}-{})
+仅远征模式可获取消耗品。	Consumables can only be gained on an expedition.
+图鉴测试获取消耗品：{}	Codex test: consumable gained: {}
+消耗品栏已满 — 请选择替换：{}	Consumable slots full. Choose one to replace: {}
+训练结束 — 假人已被击破	Training over: the dummy is destroyed
+训练结束	Training over
+第 {} 场胜利 — 待领取奖励	Victory {}: rewards to claim
+经验池 +{}（当前 {}）	XP pool +{} (now {})
+点击领取或放弃每项奖励	Claim or give up each reward
+远征完成！	Expedition complete!
+远征失败。	Expedition failed.
+药水	Potion
+战斗结束: {}	Battle over: {}
+阵亡: {}	Fallen: {}
+牌堆污染: {} ({} 张)	Deck tainted: {} ({} cards)
+伤害 {}: {}	Damage {}: {}
+【远征获取】	[Gained on Expedition]
+【本战消耗品】	[Consumables This Battle]
+暂无战斗明细。	No battle details yet.
+出牌结算后可在此查看（最多保留 40 条）。	Details appear here after cards resolve (up to 40 entries).
+【战斗明细】	[Battle Details]
+（本回合暂无出牌记录）	(No cards played this turn)
+明细	Details
+【消耗品】{} 使用 {}	[Consumable] {} uses {}
+对 {} 造成 {} 伤害{}	Deals {1} damage to {0}{2}
+{} 获得 {} 护甲	{} gains {} Block
+{} 铁壁转化：下一张攻击 +{}	{} Ironwall Conversion: next attack +{}
+{} 恢复 {} 生命	{} restores {} HP
+{} 复活（{} HP）	{} revives ({} HP)
+{} 阵亡	{} falls
+{} 获得 {} x{}	{} gains {} x{}
+{} 受到 {} {} 伤害	{0} takes {2} {1} damage
+{} 触发应对：{}	{} triggers a counter: {}
+{} 牌堆污染 {} 张	{}'s deck: {} cards tainted
+前排	Front
+中排	Mid
+后排	Back
+自己	Self
+HP {}/{}  速{}	HP {}/{}  SPD {}
+使用后此牌伤害在本场战斗中翻倍	This card's damage doubles for the rest of the battle after each use
+随机 {} 伤 ×{}（远征消耗牌计数）	Random {} damage ×{} (Exhaust cards this expedition)
+随机 {} 伤 ×0（尚未打出消耗牌）	Random {} damage ×0 (no Exhaust card played yet)
+对{}预计掉血 {} / 次命中	Expected loss for {}: {} HP / hit
+未计目标减伤的伤害 {} / 次命中	Damage before the target's reduction: {} / hit
+当前预估：	Current estimate:
+选择一名敌人	Choose an enemy
+选择一名队友	Choose an ally
+{}并{}	{} and {}
+{}%概率：	{}% chance: 
+最大生命 {}%	max HP {}%
+对自身造成 {} 点伤害{}	Deal {} damage to yourself{}
+造成 {} 点伤害	Deal {} damage
+下张攻击伤害 +{}（铁壁转化）	Next attack +{} damage (Ironwall Conversion)
+所受伤害减少 {}%	Take {}% less damage
+获得相当于所受伤害 {}% 的护甲	Gain Block equal to {}% of the damage taken
+将 {}% 所受伤害反弹给攻击者	Reflect {}% of the damage to the attacker
+恢复自身 {} 的生命	Restore {} HP
+抽 {} 张牌	Draw {} cards
+下回合抽 {} 张牌	Draw {} cards next turn
+（费用-{}）	 (cost -{})
+随机使 {} 名敌人获得减速 {} 层{}	{0} random enemies gain {1} Slow{2}
+随机使 {} 名敌人获得{} {} 层{}	{0} random enemies gain {2} {1}{3}
+清除{}	Clear {}
+【应对攻击】完全免疫此次伤害，并使攻击者获得 {} 层减速{}	[Counter: Attack] Take no damage from this hit; the attacker gains {} Slow{}
+使中毒和灼烧层数翻倍（持续时间不变）	Double Poison and Burn stacks (duration unchanged)
+将所有使用过的消耗牌洗回抽牌堆，并移除其消耗关键词	Shuffle every used Exhaust card back into the draw pile and remove its Exhaust keyword
+将自身一半中毒层数转移到随机敌人身上	Move half of your Poison stacks to a random enemy
+立刻结算并清除所有中毒（层数×剩余回合，永久视为3回合）	Resolve and clear all Poison at once (stacks × turns left; permanent counts as 3 turns)
+有空位时召唤{}，否则获得 {} 护甲	Summon a {} if there is room, otherwise gain {} Block
+获得 {}% 闪避率{}	Gain {}% Dodge{}
+下回合无法使用攻击牌	Cannot use Attack cards next turn
+对随机一名{}友方造成 {} 伤害	Deal {1} damage to a random allied {0}
+清除目标全部护甲，然后造成 {} 伤害，每清除10护甲额外造成 {} 伤害（优先有护甲的敌人）	Clear all Block from the target, then deal {} damage; for every 10 Block cleared deal {} more (prefers enemies with Block)
+随机增加或减少1层{}	Randomly gain or lose 1 {}
+每有1层{}，获得 {}% 增伤{}	For every 1 {}, gain {}% DMG Up{}
+将涨潮锁定在4层{}	Lock Rising Tide at 4 stacks{}
+随机 {} 张敌方手牌费用永久 +{}	{} random enemy cards cost +{} (permanent)
+偷取随机敌人的全部护甲（优先有护甲的敌人）	Steal all Block from a random enemy (prefers enemies with Block)
+偷取全部增益状态	Steal all buffs
+清除自身全部减益状态	Clear all your debuffs
+使全部减益状态层数和剩余回合翻倍（永久保持不变）	Double the stacks and remaining turns of all debuffs (permanent ones stay permanent)
+使目标与其身后角色交换位置	The target swaps places with the unit behind it
+目标每有1层{}，额外受到 {} 真实伤害	For every 1 {} on the target, deal {} more true damage
+与前排队友交换位置	Swap places with the ally in Front
+与选中友方交换位置	Swap places with the chosen ally
+使后排敌人与随机另一名敌人交换位置	The enemy in Back swaps places with another random enemy
+本场战斗生命上限、增伤、强固 +50%	This battle: max HP, DMG Up and Fortify +50%
+接下来 2 回合无法出牌	Cannot play cards for the next 2 turns
+下回合玩家能量回复 -{}	The player regains {} less energy next turn
+应对成功时格挡，并将所受伤害×2转嫁给随机一名队友	On a successful counter, block it and transfer the damage ×2 to a random ally
+造成整场远征中应对次数×{} 的伤害	Deal damage equal to counters made this expedition ×{}
+造成 {} 点伤害；自身生命每低 {}% 最大生命，额外提高 {} 伤害	Deal {} damage; for every {}% of max HP you are missing, deal {} more
+消耗全部护甲，造成（护甲量 + {}）点伤害	Spend all Block and deal (that Block + {}) damage
+造成 {} 点伤害；本回合若回复过生命，改为 {} 点伤害	Deal {} damage, or {} if you healed this turn
+造成 {} 点伤害；目标每有 1 层负面状态额外 +{}	Deal {} damage; for every 1 debuff stack on the target, +{}
+获得 {} 点护甲；自身有中毒时额外 +{}	Gain {} Block, +{} if you are Poisoned
+造成 {} 点伤害；若目标速度慢于自身则附加中毒 {} 层，否则 1 层	Deal {} damage; apply {} Poison if the target is slower than you, otherwise 1
+清除自身中毒，每层恢复 {} 点生命	Clear your Poison and restore {} HP per stack
+施加缠绕：每回合开始受到 {} 点伤害{}	Constrict: {} damage at the start of each turn{}
+随机：全体敌人 {} 点伤害 / 全体中毒 {} 层 / 随机敌人 {} 点伤害	Random: {} damage to every enemy / {} Poison to every enemy / {} damage to a random enemy
+下回合开始时，{}	At the start of next turn, {}
+下回合开始时获得 {} 点能量	Gain {} energy at the start of next turn
+下回合开始时，对全体敌人各造成 {} 点伤害	At the start of next turn, deal {} damage to every enemy
+下回合开始时，造成 {} 点伤害	At the start of next turn, deal {} damage
+使敌方使用的下一张卡失效	The enemy's next card has no effect
+造成 {} 点伤害（本场远征每进入过一次虚化 +{}）	Deal {} damage (+{} for each time you became Ethereal this expedition)
+其他友方	other allies
+下回合抽 {} 张牌（虚化时改为抽 {} 张）	Draw {} cards next turn ({} if Ethereal)
+获得 {} 点能量	Gain {} energy
+抽牌至手牌上限	Draw up to your hand limit
+将手牌费用随机打乱	Shuffle the costs of your hand at random
+自身 {} 回合无法出牌	You cannot play cards for {} turns
+看破敌人意图	Reveal enemy intents
+将一张牌置入玩家手牌	Add a card to the player's hand
+对自身	To yourself
+自身	Self
+敌前排	Enemy Front
+敌中排	Enemy Mid
+敌后排	Enemy Back
+前排队友	Ally in Front
+中排队友	Ally in Mid
+后排队友	Ally in Back
+随机敌人	Random enemy
+全体敌人	Every enemy
+所有敌人	Every enemy
+所有友方	All allies
+{}，共 {} 次	{}, {} times
+对全体敌人各造成 {} 点伤害{}	Deal {} damage to every enemy{}
+对全体敌人各{}{}	Every enemy: {}{}
+对全体敌人各造成 {} 点伤害	Deal {} damage to every enemy
+对全体敌人：	Every enemy: 
+攻击伤害 +{}（本回合）	Attack damage +{} (this turn)
+护甲获取 +{}（本回合）	Block gained +{} (this turn)
+施加 {}% 虚弱（造成的伤害减少）{}	Apply {}% Weak (deals less damage){}
+施加 {}% 易伤{}	Apply {}% Vulnerable{}
+所有敌人下一行动强制攻击自身	Every enemy must target you with its next action
+本回合队友伤害转移给自身，减伤 {}%	This turn, damage to allies is redirected to you at {}% less
+直到本回合结束，攻击回复造成伤害 {}% 的生命	Until end of turn, attacks heal for {}% of damage dealt
+附加复活：HP 归零时恢复 25% HP（每场 1 次）	Grant Revive: restore 25% HP when HP reaches 0 (1 per battle)
+HP 低于 25% 时恢复 20 HP（每场 1 次，使用后移出牌组）	Restore 20 HP when below 25% HP (1 per battle, removed from the deck after use)
+本场战斗中，每当触发【献祭】，回复 {} 点生命并在下回合开始时抽 1 张牌	This battle, whenever you trigger [Sacrifice], restore {} HP and draw 1 card at the start of next turn
+本场战斗中，获得护甲时对全体敌人造成 8 伤害	This battle, whenever you gain Block, deal 8 damage to every enemy
+本场战斗中，受到生命伤害后获得 {}% 增伤（永久）	This battle, gain {}% DMG Up after losing HP (permanent)
+本场战斗中，获得护甲时额外 +{}%	This battle, gain {}% more Block
+最终壁垒：回合结束仅保留 {}% 护甲	Final Bulwark: keep only {}% of your Block at end of turn
+本场战斗中，敌人因中毒受伤时 {}% 概率将一半层数传染给相邻敌人	This battle, when an enemy takes Poison damage, {}% chance to spread half the stacks to adjacent enemies
+本场战斗中，触发【献祭】后获得 {}% 增伤（永久）	This battle, gain {}% DMG Up after each [Sacrifice] (permanent)
+本场战斗中，回复生命时，治疗其他我方角色回复量的 {}%	This battle, when you heal, your other heroes heal for {}% of it
+最大生命 +{}%（当前生命不变）	Max HP +{}% (current HP unchanged)
+本场战斗中，我方在非战斗时段造成的伤害 +{}%	This battle, damage your team deals outside the resolve phase +{}%
+本场战斗中，每回合开始对所有敌人施加 {} 层中毒（永久）	This battle, apply {} Poison to every enemy at the start of each turn (permanent)
+本场战斗中，每当自身施加中毒，额外施加 {} 层	This battle, whenever you apply Poison, apply {} more
+获得虚化时，从弃牌堆回收本牌；结算期间获得虚化则在下回合开始回收	Returns from the discard pile when you become Ethereal; during the resolve phase, returns at the start of next turn
+本场战斗中，每当敌人交换位置，对其造成 {} 伤害	This battle, whenever an enemy changes position, deal {} damage to it
+本场战斗中，应对成功时获得 {} 点护甲	This battle, gain {} Block on each successful counter
+本场战斗中，获得中毒时获得 {}% 增伤（5 回合）	This battle, gain {}% DMG Up whenever you are Poisoned (5 turns)
+附加中毒 {} 层{}	Apply {} Poison{}
+施加减速 {} 层{}	Apply {} Slow{}
+施加灼烧 {} 层{}	Apply {} Burn{}
+施加 {} {} 层{}	Apply {1} {0}{2}
+永久	permanent
+本回合	this turn
+全队获得 {} 的护甲	The team gains {} Block
+全队获得 {} 点护甲	The team gains {} Block
+全队获得 {}% 增伤{}	The team gains {}% DMG Up{}
+全队攻击伤害 +{}{}	Team attack damage +{}{}
+全队获得 {}% 强固{}	The team gains {}% Fortify{}
+全队护甲获取 +{}{}	Team Block gained +{}{}
+全队获得 {} {} 层{}	The team gains {1} {0}{2}
+护甲+{}%所受伤害	Block +{}% of damage taken
+反射{}%伤害	Reflect {}% damage
+治疗{}	Heal {}
+下回合抽{}张	Draw {} next turn
+抽{}张	Draw {}
+清除状态	Clear statuses
+与前排队友换位	Swap with Front ally
+与选中友方换位	Swap with chosen ally
+后排敌人与随机敌人换位	Enemy Back swaps with a random enemy
+随机交换{}对敌人站位	Swap {} random pairs of enemies
+下回合无法出牌	No cards next turn
+下回合能量-{}	Energy next turn -{}
+格挡并转嫁×2	Block and transfer ×2
+伤害{}	Damage {}
+贯通{}%	Pierce {}%
+后排{}%	Back {}%
+护甲{}	Block {}
+{}{}层	{1} {0}
+{}回合	{} turns
+前中	Front/Mid
+中后	Mid/Back
+全排	Any
+友前排	Ally Front
+友中排	Ally Mid
+友后排	Ally Back
+本场战斗狂怒不再流失，全队出牌自动优先用狂怒抵扣费用：每点抵扣1费，每牌最多2费，X费牌除外。狂怒不再强化卡牌效果。	This battle Rage no longer decays, and all cards your team plays automatically spend Rage to pay costs: 1 Rage per 1 cost, up to 2 per card, X-cost cards excluded. Rage no longer empowers cards.
+下回合起生效：狂怒不再流失，并自动为全队抵扣出牌费用，不再强化卡牌效果。	From next turn: Rage no longer decays, automatically pays for the team's cards, and no longer empowers cards.
+本场战斗每回合首次因敌方攻击牌损失HP时，额外获得1点狂怒。	This battle, the first time each turn you lose HP to an enemy Attack card, gain 1 extra Rage.
+本场战斗每回合第一次通过卡牌耗尽狂怒后，下回合抽牌后，从自己的弃牌堆选择1张防御牌加入手牌。	This battle, after the first time each turn a card empties your Rage, choose 1 of your Defense cards from the discard pile after drawing next turn.
+本回合结束时，保留受此效果影响且仍在手中的攻击牌；打出后照常离开手牌。	At end of turn, keep affected Attack cards that are still in hand; they leave as normal when played.
+狂怒 {}/4	Rage {}/4
+栏位一天赋：	Slot 1 talent: 
+由卡牌或天赋效果获得的狂怒；上限4，从第2回合起回合开始流失1点。	Rage gained from cards or talents. Caps at 4 and decays by 1 at the start of each turn from turn 2.
+本回合基础获取已用{}/2。	Basic gains used this turn: {}/2.
+燃尽战旗已生效：狂怒仅用于抵扣费用，不再强化卡牌效果。	Burning War Banner is active: Rage only pays costs and no longer empowers cards.
+禁出牌	No Cards
+剩余 {} 回合无法出牌	Cannot play cards for {} more turns
+缠绕禁牌	Constrict Lock
+剩余 {} 回合无法出牌（部分牌可例外）	Cannot play cards for {} more turns (some cards are exempt)
+禁攻击牌	No Attacks
+剩余 {} 回合无法使用攻击牌	Cannot use Attack cards for {} more turns
+血怒	Blood Rage
+下一张攻击 +{}%	Next attack +{}%
+献祭增伤	Sacrifice DMG Up
+增伤 +{}%（血祭坛等）	DMG Up +{}% (Blood Altar and others)
+下次攻击	Next Attack
+额外 +{} 伤害	+{} extra damage
+打出费用为 0 的卡牌时获得（永久，上限 100%）；当前 +{}%，提升所有攻击牌伤害	Gained by playing cards that cost 0 (permanent, up to 100%); currently +{}% damage on all Attack cards
+前排专属：对拥有灼烧的敌人造成 1.5 倍伤害	Front only: deal 1.5x damage to Burning enemies
+本回合首次受击有 {}% 概率完全闪避伤害	{}% chance to fully dodge the first hit this turn
+受击时有 {}% 概率完全闪避伤害	{}% chance to fully dodge a hit
+获得护甲 +{}%（铁壁战甲/圣骑之盾等）	Block gained +{}% (Ironwall Plate, Shield of the Holy Knight and others)
+拥有护甲期间受伤减少 {}%	Take {}% less damage while you have Block
+本回合第一个受到攻击的友方，该次受伤减少 {}%	The first hero attacked this turn takes {}% less damage from that hit
+生命/攻击/防御 +50%；剩余禁出牌由化身状态维护	HP/attack/defense +50%; the remaining card lock is tracked by the Avatar status
+敌人因中毒受伤时，{}% 概率向相邻敌人传染一半层数	When an enemy takes Poison damage, {}% chance to spread half the stacks to adjacent enemies
+回合结束仅保留 {}% 护甲	Keep only {}% of your Block at end of turn
+受到生命伤害后获得 {}% 增伤（永久）	Gain {}% DMG Up after losing HP (permanent)
+获得护甲时额外 +{}%	Gain {}% more Block
+触发【献祭】后获得 {}% 增伤（永久）	Gain {}% DMG Up after each [Sacrifice] (permanent)
+回复生命时，治疗其他我方角色回复量的 {}%	When you heal, your other heroes heal for {}% of it
+应对成功时获得 {} 点护甲	Gain {} Block on a successful counter
+获得中毒时获得 {}% 增伤（5 回合）	Gain {}% DMG Up whenever you are Poisoned (5 turns)
+触发【献祭】时回复 {} HP，并在下回合开始时抽 1 张牌	Restore {} HP on each [Sacrifice] and draw 1 card at the start of next turn
+本回合队友受到的伤害转移给自身，并减伤 {}%	Damage to allies this turn is redirected to you at {}% less
+（已废弃）旧版神圣灌注待重复状态	(Obsolete) old Holy Infusion pending status
+回合开始每层 1 伤害，无视护甲	1 damage per stack at turn start, ignoring Block
+回合结束每层 2 伤害	2 damage per stack at turn end
+造成的伤害减少 {}%（每层 -1%）	Deal {}% less damage (-1% per stack)
+受到的伤害增加 {}%（每层 +1%）	Take {}% more damage (+1% per stack)
+增伤 +20%；HP 将降至 0 以下时保留 1 HP	DMG Up +20%; survive with 1 HP when HP would fall below 0
+敌人下一行动强制攻击自身	Enemies must target this unit with their next action
+HP 归零时恢复 25% HP（每场 1 次）	Restore 25% HP when HP reaches 0 (1 per battle)
+本场战斗中，每当获得护甲时，对所有敌人造成 8 点伤害	This battle, whenever you gain Block, deal 8 damage to every enemy
+劈砍与破浪斩的能量消耗 -{}（每层 -1，可叠加；各层按自身剩余回合独立到期）	Chop and Wavebreaker cost {} less (-1 per stack, stackable; each stack expires on its own)
+受到的伤害增加 {}%（蜘蛛贵妇：每 5 层中毒视为 10% 易伤）	Take {}% more damage (Spider Lady: every 5 Poison counts as 10% Vulnerable)
+受到的伤害增加 {}%（黑暗骑士：每层中毒视为 1 层易伤）	Take {}% more damage (Dark Knight: each Poison counts as 1 Vulnerable)
+己方手牌费用变为 0	Your hand costs 0
+速度 -{}（每层 -1）	Speed -{} (-1 per stack)
+速度 +{}（每层 +1）	Speed +{} (+1 per stack)
+受到的伤害减少 {}%（每层 -1%）	Take {}% less damage (-1% per stack)
+不屈：特定条件下不会被击败或触发对应保命效果	Unyielding: under certain conditions, cannot be defeated or triggers a life-saving effect
+骨之王座：获得时与每回合开始召唤易爆骷髅头	Bone Throne: summons an Explosive Skull when gained and at the start of each turn
+幽灵女王之怒：大幅提升攻击伤害（机制增益，不可驱散）	Ghost Queen's Wrath: greatly increases attack damage (cannot be dispelled)
+沙矛重塑：相关沙矛/重塑效果已激活	Sand Spear Reforge: Sand Spear effects are active
+鼠群呼唤：死亡时召唤鼠群克隆	Rat Swarm Call: summons a rat clone on death
+摄魂：下回合玩家能量回复减少	Soul Drain: the player regains less energy next turn
+终焉召唤倒计时：到期时召唤终焉造物	Final Summons countdown: summons a construct of the end when it expires
+腐朽化身：敌人回合开始时对其施加 2 层中毒	Avatar of Decay: applies 2 Poison to enemies at the start of their turn
+缠绕：每回合开始受到 {} 点伤害；期间可能无法出牌	Constrict: {} damage at the start of each turn; cards may be locked meanwhile
+毒囊破裂：施加中毒时额外 +1 层	Burst Venom Sac: +1 extra stack when applying Poison
+祈求远古蛇神：每回合注入蛇神的回应相关效果	Prayer to the Serpent God: brings the Serpent God's Answer each turn
+延迟伤害：下回合开始受到 {} 点伤害	Delayed Damage: take {} damage at the start of next turn
+两界行者：下次受到伤害后获得虚化	Walker of Two Worlds: become Ethereal after the next hit
+灵能体：非战斗回合相关增伤效果已激活	Psionic Body: DMG Up outside the resolve phase is active
+灵界封印：敌方使用的下一张卡将失效	Spirit Seal: the enemy's next card has no effect
+状态封印：目标下一张状态牌无法有效使用	Status Seal: the target's next Status card has no effect
+绝望之魂：获得虚化时从弃牌堆将相关牌加入手牌	Soul of Despair: returns its card from the discard pile to your hand when you become Ethereal
+永恒虚无：永久虚化，每回合受到 25% 最大生命的真实伤害	Eternal Void: permanently Ethereal, but take 25% of max HP as true damage each turn
+蛇神降临：蛇神回应链相关标记	Serpent God Descends: marks the Serpent God's chain of answers
+减益免疫：不会再受到新的减益状态	Debuff Immunity: no new debuffs can be applied
+荆棘护甲：相关反伤/护甲效果已激活	Thorn Armor: thorns and Block effects are active
+战斗咆哮：相关战吼增伤效果已激活	Battle Roar: war cry DMG Up is active
+末日预言：使用卡牌（行动）后受到 5 点伤害（永久）	Doom Prophecy: take 5 damage after each card used (permanent)
+生命之泉：相关持续回复效果已激活	Spring of Life: healing over time is active
+苦痛转化：相关伤害转化效果已激活	Pain Conversion: damage conversion is active
+千蛇窟：相关蛇群效果已激活	Nest of a Thousand Snakes: snake swarm effects are active
+灵能箭雨：相关灵能箭雨效果已激活	Psionic Arrow Rain is active
+灵能掌握：相关灵能掌握效果已激活	Psionic Mastery is active
+灵魂纽带：相关灵魂纽带效果已激活	Soul Bond is active
+亡灵毒：回合开始造成伤害的特殊中毒	Necrotic Poison: a special poison that deals damage at turn start
+攻击吸血 {}%	Life drain {}% on attacks
+所有攻击牌伤害 +{}（每层 +{}）	All Attack cards +{} damage (+{} per stack)
+所有攻击牌伤害 +{}%（每层 +{}%）	All Attack cards +{}% damage (+{}% per stack)
+强固：获得护甲每层 +{}	Fortify: +{} Block gained per stack
+强固：获得护甲 +{}%（每层 +{}%）	Fortify: Block gained +{}% (+{}% per stack)
+受到的攻击伤害最多造成 1 点	Attacks deal at most 1 damage to this unit
+本回合剩余时间内不会受到伤害	Takes no damage for the rest of the turn
+下回合无法使用卡牌	Cannot use cards next turn
+破损：获得护甲减少 {}%（每层 -{}%）	Frail: Block gained -{}% (-{}% per stack)
+减伤 +{}%，增伤 +{}%（每层 15% 减伤 / 10% 增伤）；达到 {} 层时消耗全部涨潮并获得退潮	Damage reduction +{}%, DMG Up +{}% (15% / 10% per stack); at {} stacks, all Rising Tide is spent and becomes Ebbing Tide
+攻击伤害 +{}%（同位置速度优势；无同位置敌人时为 50%）	Attack damage +{}% (speed advantage over the same position; 50% if no enemy is there)
+攻击伤害 +{}%（敌方有角色死亡或血量低于 25% 时）	Attack damage +{}% (when an enemy is dead or below 25% HP)
+受到的伤害 +{}%（敌方有角色死亡或血量低于 25% 时）	Damage taken +{}% (when an enemy is dead or below 25% HP)
+攻击伤害 +{}%（突击姿态：非前排）	Attack damage +{}% (Assault Stance: not in Front)
+受到的伤害 +{}%（突击姿态：非前排）	Damage taken +{}% (Assault Stance: not in Front)
+攻击伤害 +{}%（背水一战：护甲超过HP）	Attack damage +{}% (Last Stand: Block above HP)
+攻击伤害 +{}%（低血狂怒：HP低于30%）	Attack damage +{}% (Low-HP Fury: HP below 30%)
+攻击伤害 +{}%（孤猎：非Boss且敌方仅剩一人）	Attack damage +{}% (Lone Hunt: one enemy left, not a boss)
+攻击伤害 +{}%（连击：本回合连续打出三张战士攻击牌）	Attack damage +{}% (Combo: three Warrior Attack cards in a row this turn)
+攻击伤害 +{}%（血债累击：远征献祭累计）	Attack damage +{}% (Blood Debt: HP sacrificed this expedition)
+无法获得涨潮；受到的伤害 +{}%	Cannot gain Rising Tide; damage taken +{}%
+涨潮锁定在 {} 层	Rising Tide locked at {} stacks
+魔化潮汐：每层涨潮额外提供 5% 减伤	Fiendish Tide: each Rising Tide also gives 5% damage reduction
+累计三层时该角色会即死（引爆并造成等同最大生命的伤害）	At three stacks this unit dies instantly (detonates for its max HP)
+回合开始每层 {} 伤害	{} damage per stack at turn start
+回合结束每层 {} 伤害	{} damage per stack at turn end
+受到的伤害每层 +{}%	Damage taken +{}% per stack
+减伤 +{}%（每层 +{}%）	Damage reduction +{}% (+{}% per stack)
+获得护甲减少 {}%（每层 -{}%）	Block gained -{}% (-{}% per stack)
+最大生命每层 +{}%	Max HP +{}% per stack
+获得护甲每层 +{}	Block gained +{} per stack
+获得护甲每层 +{}%	Block gained +{}% per stack
+血怒×{}  下一张攻击+{}%	Blood Rage ×{}  next attack +{}%
+#{} {} · {} 费{} {}{}	#{} {} · {} cost {} {}{}
+敌	E
+{} 使用 {} {}{}	{} uses {} {}{}
+→ 全体玩家	→ all heroes
+→ 自身	→ self
+队伍 HP: —	Team HP: —
+金币 {}	Gold {}
+普通战斗	Normal Battle
+精英战斗	Elite Battle
+事件	Event
+营火祭坛	Campfire Altar
+【前/中】造成 {} 伤害，并获得等量护甲；若上回合受到伤害，费用-2且伤害翻倍	[Front/Mid] Deal {} damage and gain that much Block; if hurt last turn, costs 2 less and deals double damage
+【前/中】造成 {} 伤害，本回合每受到一次攻击额外 +{}	[Front/Mid] Deal {} damage, +{} for each time you are attacked this turn
+【继承】【前/中/后】造成 {} 伤害；每使用一张献祭牌费用-2，洗入牌库时恢复	[Retain] [Front/Mid/Back] Deal {} damage; costs 2 less per Sacrifice card used, reset when shuffled into the deck
+【前/中】造成 {} 伤害；虚化时脱离虚化，改为 {} 伤害	[Front/Mid] Deal {} damage; if Ethereal, leave that state and deal {} instead
+获得 {} 点护甲；本回合受击时反弹 {} 伤害	Gain {} Block; this turn, reflect {} damage when attacked
+【消耗】本场战斗中，每当获得护甲，获得 {}% 增伤（永久）	[Exhaust] This battle, whenever you gain Block, gain {}% DMG Up (permanent)
+【快速启动】【消耗】弃掉所有手牌，然后抽 {} 张牌。每弃掉一张牌，获得 {} 点护甲	[Quick] [Exhaust] Discard your hand, then draw {} cards. Gain {} Block per card discarded
+【消耗】本场战斗中，回合开始时每名我方角色回复 {} 点生命	[Exhaust] This battle, each hero restores {} HP at the start of each turn
+获得 {} 点护甲；本回合内，每当受到伤害，回复 {} 点生命	Gain {} Block; this turn, restore {} HP each time you are hurt
+【AOE】若敌人已处于中毒状态，施加 {}% 易伤（2回合）；然后施加 {} 层中毒（永久）	[AOE] If an enemy is already Poisoned, apply {}% Vulnerable (2 turns); then apply {} Poison (permanent)
+【消耗】对随机敌人施加 {} 层中毒（永久）；下回合开始时，将所有敌人的中毒转换为等层数、等持续时间的易伤	[Exhaust] Apply {} Poison to a random enemy (permanent); at the start of next turn, all enemy Poison becomes Vulnerable with the same stacks and duration
+获得 {} 点护甲；若处于虚化状态，改为下回合开始时获得	Gain {} Block; if Ethereal, gain it at the start of next turn instead
+接下来 {} 回合，每回合开始对随机敌人造成 {} 点伤害	For the next {} turns, deal {} damage to a random enemy at the start of each turn
+【消耗】花费剩余所有能量，每点能量对随机敌人随机触发：{}伤害、{}%破损（2回合）、{}%易伤（2回合）、{}层减速（2回合）、{}层灼烧（2回合）之一；额外结算 {} 次	[Exhaust] Spend all remaining energy. For each point, a random enemy suffers one of: {} damage, {}% Frail (2 turns), {}% Vulnerable (2 turns), {} Slow (2 turns) or {} Burn (2 turns); {} extra times
+【消耗】使友方角色使用的上一张牌重复使用一次，本卡费用=max(0，上一张牌费用+1-{})	[Exhaust] Repeat the last card an ally played. This card costs max(0, that card's cost +1-{})
+花费剩余所有能量，每花费一点能量，使所有队友获得 {} 护甲	Spend all remaining energy. For each point, every ally gains {} Block
+完成选择	Done
+{}：选择取回的卡牌（还可选{}张，手牌空位{}）	{}: choose cards to recover ({} left, {} free hand slots)
+Boss·骷髅王	Boss · Skeleton King
+Boss·易爆骷髅头	Boss · Explosive Skull
+Boss·幽灵女王	Boss · Ghost Queen
+Boss·典狱长	Boss · Warden
+Boss·囚笼	Boss · Prison Cage
+Boss·黑暗骑士	Boss · Dark Knight
+Boss·腐化海洋女神	Boss · Corrupted Ocean Goddess
+小怪·哥布林	Monster · Goblin
+小怪·史莱姆	Monster · Slime
+小怪·骷髅兵	Monster · Skeleton Soldier
+小怪·骷髅精英	Monster · Elite Skeleton
+小怪·幽灵	Monster · Wraith
+小怪·幽灵精英	Monster · Elite Wraith
+小怪·绿皮巨魔	Monster · Green Troll
+小怪·巨翼蝙蝠	Monster · Giant-Winged Bat
+小怪·鼠人	Monster · Ratman
+小怪·锁链怨灵	Monster · Chain Wraith
+小怪·石像鬼	Monster · Gargoyle
+小怪·蜘蛛贵妇	Monster · Spider Lady
+小怪·石傀儡	Monster · Stone Golem
+小怪·踏潮守卫	Monster · Tidewalker Guard
+小怪·水母海巫	Monster · Jellyfish Sea Witch
+小怪·人鱼战士	Monster · Mermaid Warrior
+小怪·深渊怪物	Monster · Abyss Creature
+小怪·腐蚀蟹	Monster · Corroded Crab
+小怪·鬼灵海盗船长	Monster · Phantom Captain
+其他	Other
+未分类	Uncategorized
+获取	Gain
+取消	Cancel
+{}共 {} 张	{}{} cards in total
+卡牌 {}	Cards {}
+遗物 {}	Relics {}
+消耗品 {}	Consumables {}
+测试图鉴 — {}　点击后选择等级再获取	Test codex: {}. Click, choose a level, then gain
+卡牌图鉴（测试）— 共 {} 张	Card codex (test): {} cards
+卡牌预制体未就绪，无法展示卡牌。	The card view is not ready.
+遗物（0）	Relics (0)
+暂无遗物数据。	No relic data.
+遗物（{}）— 点击选择成长等级后获取（+0=第1章）	Relics ({}): choose a growth level to gain (+0 = Chapter 1)
+消耗品（0）	Consumables (0)
+暂无消耗品数据。	No consumable data.
+消耗品（{}）— 点击立即获取	Consumables ({}): click to gain
+事件专用	Event only
+史诗	Epic
+稀有	Rare
+卡牌图鉴（测试）	Card Codex (Test)
+关闭	Close
+获取卡牌：{}	Gain card: {}
+获取遗物：{}	Gain relic: {}
+对应远征层 {}-{}　（每{}层成长一次）	Expedition layers {}-{} (grows every {} layers)
+该卡不可升级（仅 +0）	This card cannot be upgraded (+0 only)
+卡牌升级等级　0 ~ {}	Upgrade level 0 ~ {}
+可升级 0~{}（点选后选择等级）	Upgradable 0~{} (click to choose a level)
+不可升级（仅 +0）	Not upgradable (+0 only)
+{}  [{}]  费用 {}	{}  [{}]  cost {}
+卡组已满 — 选择替换	Deck full: choose a card to replace
+卡组替换	Replace a Card
+即将加入	New Card
+选择要替换的卡牌	Choose a card to replace
+放弃新卡牌	Give up the new card
+确认	Confirm
+<color=#{}>永久</color>	<color=#{}>permanent</color>
+{} 回合	{} turns
+选择一张卡牌加入卡组，或放弃本卡包。	Choose a card for your deck, or give up this pack.
+放弃卡包	Give Up Pack
+[污]	[Tainted] 
+[刻]	[Engraved] 
+[再战]	[Encore] 
+黏液再生	Slime Regrowth
+若回合内没受到伤害，在回合开始时回复2HP。	Restores 2 HP at turn start if it took no damage last turn.
+骨盾积蓄	Bone Shield
+每打出3张牌，获得+5护甲。	Gains +5 Block for every 3 cards played.
+精英骨盾	Elite Bone Shield
+每打出3张牌，获得+8护甲和10%增伤（永久）。	Gains +8 Block and 10% DMG Up (permanent) for every 3 cards played.
+低血迅捷	Low-HP Swiftness
+血量低于50%时，获得+2速度。	+2 speed while below 50% HP.
+虚化迅捷	Ethereal Swiftness
+血量低于50%时，获得1回合虚化，并获得+2速度（每场一次）。	Below 50% HP, becomes Ethereal for 1 turn and gains +2 speed (once per battle).
+每受到1次伤害获得1层血怒（最高5层），每层使下张攻击牌增加15%伤害，并消耗所有血怒。	Gains 1 Blood Rage for every 1 hit taken (max 5). Each makes the next Attack card deal 15% more damage; all are then spent.
+首击闪避	First-Hit Dodge
+每回合第一次受到攻击时，有50%概率完全闪避（失败也会消耗）。	50% chance to fully dodge the first hit each turn (used up even if it fails).
+鼠群狂怒	Pack Fury
+本场战斗中每有一只鼠人死亡，获得20%增伤（永久）。	Gains 20% DMG Up for every Ratman that died this battle (permanent).
+怨链共享	Shared Grudge
+自身拥有的负面状态会同样作用于所有敌人。	Its debuffs also apply to all of its enemies.
+石像姿态	Gargoyle Stance
+每回合根据第一张牌类型获得增益：攻击→25%增伤（1回合）；防御/状态→25%强固（1回合）。	Each turn, the first card used gives a buff: Attack → 25% DMG Up (1 turn); Defense/Status → 25% Fortify (1 turn).
+剧毒侵蚀	Creeping Venom
+敌人每有5层中毒，额外视为拥有10%易伤。	Every 5 Poison on an enemy also counts as 10% Vulnerable.
+岩甲残留	Lingering Rock Armor
+若回合结束时仍有护甲，保留一半到下回合。	Keeps half of its Block into the next turn.
+潮速压制	Tidal Speed
+比同位置敌人每多1点速度，获得10%增伤（最多50%）；同位置无敌人则获得50%。	For every 1 speed above the enemy in the same position, gains 10% DMG Up (max 50%); 50% if no enemy is there.
+相位生长	Phase Growth
+每当敌人换位时，自身获得+10最大HP。	Gains +10 max HP whenever an enemy changes position.
+零费潮涌	Zero-Cost Surge
+每使用一张能量消耗为0的卡牌，获得5%增伤（永久）。	Gains 5% DMG Up for each card costing 0 it uses (permanent).
+深渊毒触	Abyssal Venom Touch
+对敌人血量造成伤害时施加中毒×5（永久）；多段攻击会多次施加。	Applies Poison ×5 when its damage reaches HP (permanent); multi-hit attacks apply it each time.
+溃烂反噬	Festering Backlash
+每当受到伤害（包括护甲被打），对随机一个目标施加中毒×5（永久）。	Whenever it is hit (Block included), applies Poison ×5 to a random target (permanent).
+船长狂怒	Captain's Frenzy
+当任意敌人血量低于25%或死亡时，自身获得33%增伤和20%易伤（不叠加）。	While any enemy is dead or below 25% HP, has 33% DMG Up and 20% Vulnerable (does not stack).
+首击护甲	First-Hit Block
+每回合首次受到伤害时获得10点护甲。	Gains 10 Block the first time it is hurt each turn.
+愈战愈坚	Hardening
+每回合开始时永久+1基础防御。	Permanently gains +1 base defense at the start of each turn.
+自爆手牌	Exploding Hand
+存活时每回合开始将自爆牌加入手牌（不占抽牌上限）。	While alive, adds a self-destruct card to its hand at the start of each turn (ignores the draw limit).
+女王之怒	Queen's Wrath
+首次生命低于上限三分之一时虚化，并在下回合获得「幽灵女王之怒」。	Becomes Ethereal the first time HP drops below one third, and gains "Ghost Queen's Wrath" next turn.
+开战召唤囚笼；场上无囚笼时永久获得50%增伤。	Summons Prison Cages at the start; permanently gains 50% DMG Up while none are left.
+回合开始自伤；死亡时召唤精英并清除玩家烙印。	Hurts itself at turn start; on death, summons an elite and clears Brands from the heroes.
+毒雾光环	Toxic Aura
+回合开始全体玩家+1永久中毒；玩家每层中毒视为 1 层易伤。	All heroes gain +1 permanent Poison at turn start; each Poison on them counts as 1 Vulnerable.
+潮汐主宰	Mistress of Tides
+腐化海洋女神：涨潮/退潮机制。	Corrupted Ocean Goddess: Rising and Ebbing Tide.
+生命 {}/{}    速度 {}	HP {}/{}    Speed {}
+<b>天赋</b>	<b>Talents</b>
+<b>特性</b>	<b>Traits</b>
+护甲 -{}	Block -{}
+闪避！	Dodged!
+{} 判定 {}×{}	{} hitbox {}×{}
+消耗品栏已满	Consumable slots full
+空栏	Empty
+获得：{}	Gained: {}
+放弃新物品	Give up the new item
+选择要替换的栏位	Choose a slot to replace
+返回	Back
+移除	Remove
+{} 张	{} cards
+← 返回祭坛	← Back to Altar
+← 返回分配经验	← Back to Spend XP
+← 返回	← Back
+营火休整	Campfire Rest
+免费，全队回复 {}% 最大生命	Free: the team restores {}% of max HP
+每座祭坛一次	Once per altar
+召唤卡牌	Summon a Card
+从收藏取出卡牌，加入或替换卡组	Take a card from your collection to add or replace
+分配经验	Spend XP
+花费经验强化角色与卡牌	Use XP to strengthen heroes and cards
+休息回复	Recover
+花费金币或经验，恢复全队生命	Spend gold or XP to heal the team
+刻印	Engrave
+将局内卡牌带出至军营收藏	Take a card from this run into your camp collection
+选择回复方式，全队恢复 {}% 最大生命	Choose how to recover: the team restores {}% of max HP
+经验回复（{}）	Use XP ({})
+金币回复（{}）	Use Gold ({})
+点击后立即生效，不会离开祭坛	Takes effect at once; you stay at the altar
+当前无需回复	No healing needed
+献祭刻印：再选 {}/{} 张同稀有度卡	Sacrifice engraving: choose {}/{} more cards of the same rarity
+本祭坛仅可刻印一次 · 点击卡牌选择方式	One engraving per altar · Click a card to choose a method
+进行中：	In progress: 
+（完成前不可再刻）	 (no other engraving until done)
+确认献祭刻印	Confirm Sacrifice
+目标	Target
+{}稀有度 · 选择刻印方式	{} · choose an engraving method
+局外金刻印	Camp Gold Engraving
+{} 局外金（现有 {}）	{} camp gold (you have {})
+立刻写入收藏	Goes straight to your collection
+战斗刻印	Battle Engraving
+胜利 {} 场后自动刻印	Engraved after {} victories
+期间该牌无法使用	The card cannot be used meanwhile
+献祭刻印	Sacrifice Engraving
+再选 2 张同为{}的卡摧毁	Destroy 2 more {} cards
+确认刻印	Confirm Engraving
+需选择同为{}的卡作为献祭。	Choose {} cards to sacrifice.
+♥ 当前 HP  {} / {}	♥ HP  {} / {}
+倒下中，回复 +{} → {} / {}	Down, heals +{} → {} / {}
+回复 +{} → {} / {}	Heals +{} → {} / {}
+已满血	Full HP
+选择一项升级服务	Choose an upgrade
+升级血量	Upgrade HP
+选择角色提升最大 HP	Raise a hero's max HP
+升级能量	Upgrade Energy
+提升能量上限（当前 {}）	Raise the energy cap (now {})
+抽牌数量	Cards Drawn
+提升每回合抽牌数（当前 {}）	Draw more cards each turn (now {})
+强化卡牌	Upgrade Cards
+提升卡牌数值	Improve a card's values
+选择角色，消耗经验提升其最大 HP	Choose a hero and spend XP to raise their max HP
+角色已倒下，无法升级	This hero is down and cannot be upgraded
+升级后：{} / {}	After: {} / {}
+升级	Upgrade
+能量上限	Energy Cap
+花费 {} XP 升级	Spend {} XP
+剩余可升级次数：{} / {}	Upgrades left: {} / {}
+选择一张可强化的卡牌查看详情	Choose a card to see its upgrade
+强化	Upgrade
+请选择卡牌	Choose a card
+当前效果	Current Effect
+升级后效果	After Upgrade
+剩余次数: {} / {}	Left: {} / {}
+↑  强化（{} XP）	↑  Upgrade ({} XP)
+卡组已满，请选择要替换的卡牌	Deck full: choose a card to replace
+卡组已满（{}/{}），请选择要替换的卡牌	Deck full ({}/{}): choose a card to replace
+确认取出	Take Card
+攻击	Attack
+防御	Defense
+橙色	Orange
+{}费 · {} · {}	Cost {} · {} · {}
+祭坛操作完成后点击离开	Leave when you are done here
+离开祭坛	Leave Altar
+全队恢复生命	The team recovers HP
+全队受到伤害	The team takes damage
+选择一名队员承受伤害	Choose a hero to take the damage
+特训完成：{} 增伤 +{}	Training done: {} DMG Up +{}
+特训完成：{} 增伤 +2	Training done: {} DMG Up +2
+选择一名队员获得增伤 +{}	Choose a hero to gain DMG Up +{}
+选择一名队员获得增伤 +2	Choose a hero to gain DMG Up +2
+选择一张卡牌移除	Choose a card to remove
+选择一张卡牌强化	Choose a card to upgrade
+该角色没有可升级的卡牌。	This hero has no cards to upgrade.
+选择全部 {} 张可升级卡牌，确认后各升一级	Choose all {} upgradable cards; each gains a level
+选择三张可升级卡牌，确认后各升一级	Choose three cards; each gains a level
+选择两张同稀有度卡牌进行融合（可跨角色）	Choose two cards of the same rarity to fuse (any heroes)
+继续	Continue
+确认融合	Fuse
+选择下一步的去处	Choose where to go next
+当前位置：第 {} 层	You are here: layer {}
+<b>第	<b>Layer 
+层 ·	 · 
+敌人：	Enemies: 
+远征地图	Expedition Map
+远征地图 · {} / {} 层	Expedition Map · layer {} / {}
+第 {} 章 · {}	Chapter {} · {}
+点击空白处关闭	Click outside to close
+特殊事件	Special Event
+事件结果	Outcome
+确定	OK
+洞窟	Cave
+点击领取奖励	Click to Claim Rewards
+经验	XP
+属性强化	Stat Boost
+队伍增益	Team Buff
+全队护甲获取 +{}	Team Block gained +{}
+经验 +{}	XP +{}
+每场战斗开始随机 1 人 -3% HP	A random 1 hero loses -3% HP at the start of each battle
+下场战斗敌人 +20% 增伤（永久）	Enemies in the next battle: +20% DMG Up (permanent)
+属性奖励	Stat Reward
+第 {} 章 · 第 {} / {} 层	Chapter {} · Layer {} / {}
+第 {} 层 / {} 层	Layer {} / {}
+金币	Gold
+放弃剩余奖励	Give Up the Rest
+奖励	Reward
+刷新 免费	Refresh: Free
+刷新  {}	Refresh  {}
+已售出	Sold
+购买后开启三选一，选一张加入卡组或放弃。	Opens at once: choose one of three cards for your deck, or give it up.
+商品信息	Item Details
+将鼠标移至商品上	Hover over an item
+查看详细信息。	to see what it does.
+遗物·{}	Relic · {}
+已移除卡牌	Card Removed
+移除卡牌  {}	Remove Card  {}
+移除一张卡牌	Remove a Card
+花费 {} 金币，永久移出本次远征卡组。每名角色至少保留 {} 张。	Costs {} gold and lasts for this expedition. Each hero keeps at least {} cards.
+移除（{}）	Remove ({})
+战斗开始前，你必须选择其一：	Before the battle you must choose one:
+A · 血祭换能	A · Blood for Energy
+所有我方角色失去 5% HP，本场战斗获得 1 额外能量上限。	All heroes lose 5% HP; gain 1 energy cap this battle.
+B · 抑能增伤	B · Restrained Power
+本场战斗失去 1 点能量上限，所有我方角色获得 10% 增伤（永久）。	Lose 1 energy cap this battle; all heroes gain 10% DMG Up (permanent).
+费用：{}能量＋{}狂怒	Cost: {} energy + {} Rage
+燃尽战旗：供能模式	Burning War Banner: powering cards
+死斗：	Death Duel: 
+鼠群狂怒 +{}% 攻击	Pack Fury +{}% attack
+增伤 +{}%	DMG Up +{}%
+低血迅捷 +{} 速度	Low-HP Swiftness +{} speed
+再出 {} 张牌强化	Stronger in {} cards
+狂怒 +{}% 增伤 /	Frenzy +{}% DMG Up /
++{}% 易伤	+{}% Vulnerable
+下回合保留 {} 护甲	Keeps {} Block next turn
+测试怪物 — 点击加入敌方	Test monsters: click to add an enemy
+弃	Drop
+顶{}	Top {}
+点选弃置（已选{}张，可不选）；用←→调整顺序。未弃置牌从左到右回库顶，最左先抽。	Click cards to discard ({} chosen, optional); use ←→ to reorder. The rest return to the top, leftmost drawn first.
+战士本回合抽到了「防御架势」。【应对攻击】是指应对第一个指向自己的攻击牌；应对失败则无效。请选出这张牌。	The Warrior drew "Defensive Stance". [Counter: Attack] answers the first Attack card aimed at its user; if none comes, it has no effect. Select this card.
+出牌结算	Resolving the Turn
+已选好「防御架势」。请点击「出牌」。防御架势的应对攻击效果应会使敌人造成的伤害减半。	"Defensive Stance" is ready. Click "Play". Its counter should halve the enemy's damage.
+打开背包	Open Your Bag
+请点击左侧背包。	Click the bag on the left.
+使用消耗品	Use a Consumable
+右侧是消耗品栏，上限五个。战斗中使用后会消失，请点击使用。	Consumables are on the right, five at most. They vanish after use. Click one to use it.
+祭坛刻印	Altar Engraving
+请点击「刻印」。	Click "Engrave".
+领取奖励	Claim Rewards
+分别点击金币与卡包领取奖励。	Click the gold and the card pack to claim them.
+新手教程	Tutorial
+这将教会你基础的游戏玩法。	This will teach you the basics.
+打开可获得遗物与消耗品。	Open it for a relic and a consumable.
+按提示做出选择即可。	Make a choice and see what happens.
+商店	Shop
+用金币购买物品，也可直接离开。	Spend gold here, or just leave.
+查看卡组	Your Deck
+打开左侧背包可查看卡牌。每位角色卡组上限十张。	Open the bag on the left to see your cards. Each hero's deck holds up to ten.
+遗物是整局都会生效的特殊道具，被动触发、永久存在，但每种遗物只能获取一个。	Relics work for the whole run: passive, permanent, and only one of each.
+刻印能把局内卡牌写入军营收藏，之后可带入对战。除局外金币外，也可用战斗进度、献祭等同稀有度等方式刻印。	Engraving writes a card from this run into your camp collection, so you can bring it next time. Pay with camp gold, battle victories or by sacrificing cards of the same rarity.
+选择卡牌	Choose a Card
+请选择一张普通牌进行刻印。	Choose a common card to engrave.
+继续探索	Keep Exploring
+刻印完成。祭坛还有其他功能，请自行探索。	Engraving done. The altar offers more; explore it as you like.
+战斗目标	Goal
+本场战斗的目标是干掉所有敌人。	Defeat every enemy to win the battle.
+能量	Energy
+左下角是能量。出牌会消耗；每回合开始时回复四点。	Energy is at the bottom left. Cards cost energy, and you regain four at the start of each turn.
+角色生命	Hero HP
+我方角色下方的红心是生命值。归零则倒下；全队倒下即战败。	The red heart below each hero is their HP. At zero they fall; if all fall, you lose.
+每张牌都属于一名角色，右上角头像和彩色名牌标明由谁打出。鼠标移到卡牌上可查看效果。带有位置词条的卡牌需要选择目标，如【前/中】。	Every card belongs to one hero: the portrait and colored name plate show who plays it. Hover over a card to read it. Cards with a position tag such as [Front/Mid] need a target.
+意图与出招顺序	Intents and Order
+上方是本回合出招顺序，圆框里是出牌的角色。速度越高越先出手。例：战士速度高于敌人时，战士的牌会先结算；反之敌人先打。若同一角色出两张牌，出完第一张后须等其他角色都出完一张（或本回合不出牌）才能出第二张。	The bar on top shows this turn's order, with the acting unit in each frame. Faster units act first: if the Warrior is faster than an enemy, her card resolves first. When one unit plays two cards, everyone else plays one before the second resolves.
+如何出牌	How to Play Cards
+①点选手牌②需要目标时点选敌人③点「出牌」。点「空过」表示本回合不出牌、跳过规划。	① Click a card ② Click an enemy if it needs a target ③ Click "Play". "Skip" ends planning without playing cards.
+护甲与状态	Block and Statuses
+护甲会优先抵消伤害，正常会在本回合结束后消失。红心旁会显示护甲，角色脚边图标是状态效果。	Block absorbs damage first and normally vanishes at the end of the turn. It is shown next to the heart; icons at a unit's feet are statuses.
+敌人意图	Enemy Intent
+看上方意图：骷髅精英这张攻击牌的目标是战士。	Look at the intents on top: the Elite Skeleton's attack is aimed at the Warrior.
+知道了	Got It
+（无关键词说明）	(No keywords)
+出售卡牌	Sell Card
+怪物	Monsters
+远征军	Expedition
+确定出售「{}」？	Sell "{}"?
+将获得 {} 黄金，并从收藏中移除。	You will gain {} gold and lose the card from your collection.
+确认出售	Sell
+费用：{}	Cost: {}
+稀有度：{}	Rarity: {}
+角色：{}	Hero: {}
+筛选	Filter
+全部	All
+超稀有	Super Rare
+未知	Unknown
+槽{}	Slot {}
+图书馆	Library
+收藏	Collection
+设置	Settings
+保存编队	Save Team
+未选择	Empty
+换人	Change
+(互换)	(swap)
+额外	Extra
+携带位	Slot
+选择替换牌	Pick Replacement
+初始牌	Starter
+放弃当前远征？	Abandon this expedition?
+放弃后将按攻略层数结算局外经验，并同步尚未入账的局外金币。	You will receive camp XP for the layers cleared, and any camp gold still owed.
+当前远征进度将丢失，无法继续本局。	Current progress will be lost, and this run cannot be continued.
+确认放弃	Abandon
+已放弃上次远征并完成结算。	The last expedition was abandoned and settled.
+已返回营地。	Back at camp.
+教程完成。可以在军营调整编队，再从传送门出发。	Tutorial complete. Adjust your team in the camp, then set out through the portal.
+已离开训练场。	You left the training ground.
+已放弃远征并完成结算。	The expedition was abandoned and settled.
+返回主菜单	Main Menu
+确定要返回主菜单吗？	Return to the main menu?
+收藏界面未就绪。	The collection is not ready.
+天赋界面未就绪，请重新 Setup Camp UI。	The talent screen is not ready.
+商店界面未就绪，请重新 Setup Camp UI。	The shop is not ready.
+图书馆界面未就绪。	The library is not ready.
+队伍中有尚未解锁的角色，请先调整编队。	Your team has a locked hero. Change your team first.
+请先在军营配置 3 名不同角色。	Choose 3 different heroes in the camp first.
+军营收藏超出上限（{}/{}），请整理后再出发。	Collection over its limit ({}/{}). Make room before setting out.
+{} — 即将开放	{}: coming soon
+进入营地会自动放弃未完成的远征。	Entering the camp abandons your unfinished expedition.
+将按攻略层数结算局外经验，并同步尚未入账的局外金币。	You will receive camp XP for the layers cleared, and any camp gold still owed.
+此操作后将无法继续该局。	That run cannot be continued afterwards.
+音乐	Music
+音效	Sound
+分辨率	Resolution
+全屏	Fullscreen
+玩家角色	Heroes
+敌方角色	Enemies
+敌方卡牌	Enemy Cards
+档案未就绪。	The archive is not ready.
+玩家角色 ({}/{})	Heroes ({}/{})
+暂无敌人图鉴数据。	No enemy data.
+敌方角色 ({}/{})	Enemies ({}/{})
+未遇见	Not Met
+尚未遇见该敌人。	You have not met this enemy yet.
+已遇见该敌人。	You have met this enemy.
+基础HP {}	Base HP {}
+出没：{}	Found in: {}
+卡牌预制体未就绪。	The card view is not ready.
+暂无可展示的玩家卡牌。	No hero cards to show.
+卡牌 ({}/{})	Cards ({}/{})
+暂无可展示的敌方卡牌。	No enemy cards to show.
+敌方卡牌 ({}/{})	Enemy Cards ({}/{})
+遗物 ({}/{})	Relics ({}/{})
+未解锁	Locked
+未拥有	Not Owned
+尚未拥有该遗物。	You do not have this relic yet.
+尚未拥有 / 遇见该卡牌。	You have not owned or met this card yet.
+本次开包获得以下卡牌，确认后将全部加入军营收藏。	This pack contained the following cards. Confirm to add them all to your collection.
+花费金币将军营收藏上限 +5（当前 {}/{}）。	Pay gold to raise your collection limit by +5 (now {}/{}).
+购买	Buy
+请先过目并收下卡牌，才能离开商店。	Look over and collect your cards before leaving.
+离开商店	Leave Shop
+收下全部	Collect All
+第{}章	Chapter {}
+直接从此章出发：队伍携带先遣补给（经验、金币、遗物与卡包）。	Start here directly: the team brings vanguard supplies (XP, gold, relics and packs).
+击败第{}章首领，可解锁从第{}章直接出发。	Defeat the boss of Chapter {} to start directly from Chapter {}.
+三章已全部解锁，可从任意一章出发。	All three chapters are unlocked. Start from any of them.
+开始远征	Set Out
+未配置	Empty
+初始卡组	Starter deck
+自选牌 {} 张	{} chosen cards
+槽位 1	Slot 1
+无可用角色	No hero available
+锁	Lockeded
+槽位 {}：未装备	Slot {}: empty
+槽位 {}：{}  Lv.{}	Slot {}: {}  Lv.{}
+{}（Lv.{} 解锁）	{} (unlocks at Lv.{})
+{}（槽位 {} · Lv.{}）	{} (Slot {} · Lv.{})
+需要局外等级 Lv.{} 才能解锁此天赋。	This talent unlocks at camp level Lv.{}.
+解锁	Unlock
+已装备	Equipped
+重开远征	Restart Expedition
+请选择目标	Choose a target
+选择路线	Choose a Route
+重新开始远征	Restart the Expedition
+路线	Route
+远征完成	Expedition Complete
+箭矢	Arrow
+撕咬	Bite
+邪咒	Hex
+沙暴射线	Sandstorm Ray
+终局一击	The Final Stroke
+锁链怨灵	Chain Wraith
+腐蚀蟹	Corroded Crab
+石像鬼	Gargoyle
+哥布林	Goblin
+水母海巫	Jellyfish Sea Witch
+人鱼战士	Mermaid Warrior
+绿皮巨魔	Green Troll
+踏潮守卫	Tidewalker Guard
+史莱姆	Slime
+幽灵	Wraith
+# 通用片段
+敌人	Enemy
+玩家	Player
+我方	Allies
+友方	Ally
+队友	Ally
+目标	Target
+格挡 {}	blocked {}
+格挡	Blocked
+生命	HP
+速度	Speed
+经验	XP
+等级	Level
+回合	turn
+{}回合	{} turns
+{} 回合	{} turns
+{}层	{} stacks
+第{}层	Layer {}
+第 {} 层	Layer {}
+第{}层 · {}	Layer {} · {}
+第 {} 层 · {}	Layer {} · {}
+第{}回合	Turn {}
+第 {} 回合	Turn {}
+第 {} 章	Chapter {}
+敌人：{}	Enemies: {}
+造成{}伤害	Deal {} damage
+造成 {} 伤害	Deal {} damage
+对{}造成{}伤害	Deal {1} damage to {0}
+对{} 造成 {} 伤害	Deal {1} damage to {0}
+获得{}护甲	Gain {} Block
+获得 {} 护甲	Gain {} Block
+获得{}%增伤	Gain {}% DMG Up
+获得{}%减伤	Gain {}% damage reduction
+获得{}%强固	Gain {}% Fortify
+获得{}%易伤	Gain {}% Vulnerable
+获得{}%闪避率	Gain {}% Dodge
+施加{}%虚弱	Apply {}% Weak
+施加{}%易伤	Apply {}% Vulnerable
+施加{}%破损	Apply {}% Frail
+施加{}层中毒	Apply {} Poison
+施加{}层减速	Apply {} Slow
+施加{}层灼烧	Apply {} Burn
+回复{}HP	Restore {} HP
+抽{}张牌	Draw {} cards
+获得{}	Gain {}
+获得 {}	Gain {}
+获得	Gain
+使用	Use
+永久	permanent
+本回合	this turn
+下回合	next turn
+解锁	Unlock
+未解锁	Locked
+已解锁	Unlocked
+训练场	Training Ground
+军营	Camp
+远征军营地	Expedition Camp
+远征军军营	Expedition Barracks
+配置队伍	Set Up Team
+管理卡牌	Manage Cards
+天赋祭坛	Talent Altar
+天赋	Talent
+传送门	Portal
+商人	Merchant
+营地商店	Camp Shop
+图书馆图鉴	Library Codex
+语言	Language
+开始冒险	Start
+继续远征	Continue
+退出游戏	Quit Game
+返回游戏	Return to Game
+放弃远征	Abandon Run
+污	Tainted
+升级后效果	After upgrade
+当前预估	Current estimate
+A / {}：{}	A / {}: {}
+B / {}：{}	B / {}: {}
+C / {}：{}	C / {}: {}
+自身附加中毒 {} 层{}	Apply {} Poison to yourself{}
+自身附加{}	Apply {} to yourself
+自身获得 {} 点护甲	Gain {} Block
+获得{}金币	Gain {} gold
+下场战斗敌人获得{}%增伤（永久）	enemies gain {}% DMG Up next battle (permanent)
+移除 {} 张卡牌	Remove {} cards
+获得稀有遗物	gain a rare relic
+1伤	1 dmg
+{}并{}	{} and {}
+造成 {} 点伤害并{}	Deal {} damage and {}
+选择一名敌人，{}	Choose an enemy: {}
+造成 {} 点伤害；本回合若回复过生命，改为 {} 点伤害	Deal {} damage, or {} if you restored HP this turn
+{}施加 {}% 虚弱（造成的伤害减少）{}	{}: apply {}% Weak (deals less damage){}
+{}施加 {}% 易伤{}	{}: apply {}% Vulnerable{}
+自身施加 {} {} 层{}	Gain {1}% {0}{2}
+自身施加{} {} 层{}	Gain {1} {0}{2}
+其他友方施加 {} {} 层{}	Other allies gain {1}% {0}{2}
+所有友方施加 {} {} 层{}	All allies gain {1}% {0}{2}
+下回合开始时，{}	At the start of next turn, {}
+{}造成 {} 点伤害	{}: deal {} damage
+{}造成 {} 点伤害（本场远征每进入过一次虚化 +{}）	{}: deal {} damage (+{} for each time you became Ethereal this expedition)
+{}造成 {} 点伤害，重复 {} 次	{}: deal {} damage, repeated {} times
+{}友方获得 {} 点护甲	{} allies gain {} Block
+所有友方获得 {} 点护甲	All allies gain {} Block
+下回合抽 {} 张牌（费用-{}）	Draw {} cards next turn (cost -{})
+造成 {} 点伤害；目标每有 1 层负面状态额外 +{}	Deal {} damage, +{} per debuff stack on the target
+{}施加缠绕：每回合开始受到 {} 点伤害{}	{}: apply Constrict, taking {} damage at the start of each turn{}
+自身获得 {} 点护甲；自身有中毒时额外 +{}	Gain {} Block, +{} if you are Poisoned
+造成 {} 点伤害；自身生命每低 {}% 最大生命，额外提高 {} 伤害	Deal {} damage, +{2} for every {1}% of max HP you are missing
+自身清除{}	Clear your {}
+消耗全部护甲，造成（护甲量 + {}）点伤害	spend all Block and deal damage equal to it + {}
+施加 {}% 虚弱（造成的伤害减少）{}	apply {}% Weak (deals less damage){}
+施加 {}% 易伤{}	apply {}% Vulnerable{}
+施加 {} {} 层{}	apply {1}% {0}{2}
+施加 减速 {} 层{}	apply {} Slow{}
+施加 灼烧 {} 层{}	apply {} Burn{}
+施加 中毒 {} 层{}	apply {} Poison{}
+虚弱	Weak
+自身施加 虚化 {} 层{}	Gain {} Ethereal{}
+其他友方施加 虚化 {} 层{}	Other allies gain {} Ethereal{}
+所有友方施加 虚化 {} 层{}	All allies gain {} Ethereal{}
+施加 虚化 {} 层{}	apply {} Ethereal{}
+自身施加 状态封印 {} 层{}	Gain {} Status Seal{}
+其他友方施加 状态封印 {} 层{}	Other allies gain {} Status Seal{}
+所有友方施加 状态封印 {} 层{}	All allies gain {} Status Seal{}
+施加 状态封印 {} 层{}	apply {} Status Seal{}
+自身施加 加速 {} 层{}	Gain {} Haste{}
+其他友方施加 加速 {} 层{}	Other allies gain {} Haste{}
+所有友方施加 加速 {} 层{}	All allies gain {} Haste{}
+施加 加速 {} 层{}	apply {} Haste{}
+自身施加 迟缓 {} 层{}	Gain {} Slow{}
+其他友方施加 迟缓 {} 层{}	Other allies gain {} Slow{}
+所有友方施加 迟缓 {} 层{}	All allies gain {} Slow{}
+施加 迟缓 {} 层{}	apply {} Slow{}
+自身施加 减速 {} 层{}	Gain {} Slow{}
+其他友方施加 减速 {} 层{}	Other allies gain {} Slow{}
+所有友方施加 减速 {} 层{}	All allies gain {} Slow{}
+自身施加 灼烧 {} 层{}	Gain {} Burn{}
+其他友方施加 灼烧 {} 层{}	Other allies gain {} Burn{}
+所有友方施加 灼烧 {} 层{}	All allies gain {} Burn{}
+自身施加 中毒 {} 层{}	Gain {} Poison{}
+其他友方施加 中毒 {} 层{}	Other allies gain {} Poison{}
+所有友方施加 中毒 {} 层{}	All allies gain {} Poison{}
+自身施加 眩晕 {} 层{}	Gain {} Stun{}
+其他友方施加 眩晕 {} 层{}	Other allies gain {} Stun{}
+所有友方施加 眩晕 {} 层{}	All allies gain {} Stun{}
+施加 眩晕 {} 层{}	apply {} Stun{}
+自身施加 冰冻 {} 层{}	Gain {} Freeze{}
+其他友方施加 冰冻 {} 层{}	Other allies gain {} Freeze{}
+所有友方施加 冰冻 {} 层{}	All allies gain {} Freeze{}
+施加 冰冻 {} 层{}	apply {} Freeze{}
+自身施加 荆棘 {} 层{}	Gain {} Thorns{}
+其他友方施加 荆棘 {} 层{}	Other allies gain {} Thorns{}
+所有友方施加 荆棘 {} 层{}	All allies gain {} Thorns{}
+施加 荆棘 {} 层{}	apply {} Thorns{}
+自身获得 {}% {}	Gain {}% {}
+其他友方获得 {}% {}	Other allies gain {}% {}
+所有友方获得 {}% {}	All allies gain {}% {}
+获得 {}% {}（{}）	gain {}% {} ({})
+施加 {}% {}（{}）	apply {}% {} ({})
+自身获得 {}% {}（{}）	Gain {}% {} ({})
+伤害翻倍	double damage
+护甲翻倍	double Block
+伤害与中毒翻倍	double damage and Poison
+伤害提高60%	60% more damage
+护甲提高60%	60% more Block
+角色卡牌	Hero Cards

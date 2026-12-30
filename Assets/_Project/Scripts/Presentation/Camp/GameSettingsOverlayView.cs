@@ -15,7 +15,7 @@ namespace Grimhand.Presentation.Camp
         const float PanelHeight = 580f;
         const float ButtonAspect = 512f / 216f;
         const float ButtonHoverScale = 1.06f;
-        const int LayoutVersion = 6;
+        const int LayoutVersion = 7;
 
         static readonly Color TitleColor = new(0.95f, 0.85f, 0.55f, 1f);
         static readonly Color LabelColor = new(0.92f, 0.90f, 0.84f, 1f);
@@ -140,13 +140,13 @@ namespace Grimhand.Presentation.Camp
             title.color = TitleColor;
             title.raycastTarget = false;
 
-            _musicSlider = CreateVolumeRow(panel, "音乐", 0.72f, GameSettings.MusicVolume, v =>
+            _musicSlider = CreateVolumeRow(panel, "音乐", 0.755f, GameSettings.MusicVolume, v =>
             {
                 GameSettings.MusicVolume = v;
                 GameSettings.ApplyAudioVolumes();
                 GameSettings.Save();
             });
-            _sfxSlider = CreateVolumeRow(panel, "音效", 0.58f, GameSettings.SfxVolume, v =>
+            _sfxSlider = CreateVolumeRow(panel, "音效", 0.65f, GameSettings.SfxVolume, v =>
             {
                 GameSettings.SfxVolume = v;
                 GameSettings.ApplyAudioVolumes();
@@ -155,6 +155,7 @@ namespace Grimhand.Presentation.Camp
 
             BuildResolutionRow(panel);
             BuildFullscreenRow(panel);
+            BuildLanguageRow(panel);
             CreateBackButton(panel);
 
             _root.gameObject.SetActive(false);
@@ -203,8 +204,8 @@ namespace Grimhand.Presentation.Camp
         void BuildResolutionRow(RectTransform panel)
         {
             var row = CampUiRuntime.CreateRect("ResolutionRow", panel).GetComponent<RectTransform>();
-            row.anchorMin = new Vector2(0.12f, 0.40f);
-            row.anchorMax = new Vector2(0.88f, 0.52f);
+            row.anchorMin = new Vector2(0.12f, 0.52f);
+            row.anchorMax = new Vector2(0.88f, 0.63f);
             row.offsetMin = Vector2.zero;
             row.offsetMax = Vector2.zero;
 
@@ -257,8 +258,8 @@ namespace Grimhand.Presentation.Camp
         void BuildFullscreenRow(RectTransform panel)
         {
             var row = CampUiRuntime.CreateRect("FullscreenRow", panel).GetComponent<RectTransform>();
-            row.anchorMin = new Vector2(0.12f, 0.26f);
-            row.anchorMax = new Vector2(0.88f, 0.38f);
+            row.anchorMin = new Vector2(0.12f, 0.40f);
+            row.anchorMax = new Vector2(0.88f, 0.51f);
             row.offsetMin = Vector2.zero;
             row.offsetMax = Vector2.zero;
 
@@ -293,6 +294,48 @@ namespace Grimhand.Presentation.Camp
                 GameSettings.ApplyDisplaySettings();
                 GameSettings.Save();
             });
+        }
+
+        void BuildLanguageRow(RectTransform panel)
+        {
+            var row = CampUiRuntime.CreateRect("LanguageRow", panel).GetComponent<RectTransform>();
+            CampUiRuntime.SetAnchored(row, 0.12f, 0.28f, 0.88f, 0.39f);
+
+            var label = CampUiRuntime.CreateText(row, "语言", 18, FontStyle.Normal, TextAnchor.MiddleLeft);
+            CampUiRuntime.SetAnchored(label.rectTransform, 0f, 0f, 0.28f, 1f);
+            label.color = LabelColor;
+            label.raycastTarget = false;
+
+            CreateLanguageButton(row, "简体中文", 0.30f, 0.62f, english: false);
+            CreateLanguageButton(row, "English", 0.66f, 0.98f, english: true);
+        }
+
+        void CreateLanguageButton(RectTransform row, string label, float xMin, float xMax, bool english)
+        {
+            var image = CampUiRuntime.CreateImage("Language_" + label, row, Color.white);
+            CampUiRuntime.SetAnchored(image.rectTransform, xMin, 0.12f, xMax, 0.88f);
+            image.raycastTarget = true;
+            var text = CampUiRuntime.CreateText(image.transform, label, 17, FontStyle.Bold, TextAnchor.MiddleCenter);
+            CampUiRuntime.StretchFull(text.rectTransform);
+            text.raycastTarget = false;
+            text.gameObject.AddComponent<Localization.KeepOriginalText>();
+
+            void Refresh()
+            {
+                if (image == null)
+                    return;
+
+                var active = Localization.GameLanguage.IsEnglish == english;
+                image.color = active ? new Color(0.46f, 0.36f, 0.16f, 1f) : new Color(0.18f, 0.2f, 0.24f, 1f);
+                text.color = active ? new Color(1f, 0.93f, 0.7f, 1f) : LabelColor;
+            }
+
+            var button = image.gameObject.AddComponent<Button>();
+            button.transition = Selectable.Transition.None;
+            button.onClick.AddListener(() => Localization.GameLanguage.Set(english));
+            UiAudioHooks.WireButton(button);
+            Localization.GameLanguage.Changed += Refresh;
+            Refresh();
         }
 
         void RefreshResolutionLabel()

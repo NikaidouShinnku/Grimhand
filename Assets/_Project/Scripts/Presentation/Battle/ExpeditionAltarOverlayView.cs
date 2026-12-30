@@ -357,7 +357,7 @@ namespace Grimhand.Presentation.Battle
                 });
             _campfireGroup = campfire.gameObject.AddComponent<CanvasGroup>();
             CreateHubOptionButton(
-                _hubLayer, "Summon", HubZoneSummon, "◫", "召唤卡牌",
+                _hubLayer, "Summon", HubZoneSummon, "◎", "召唤卡牌",
                 "从收藏取出卡牌，加入或替换卡组",
                 () => { _screen = AltarScreen.SummonCards; Refresh(); });
             CreateHubOptionButton(

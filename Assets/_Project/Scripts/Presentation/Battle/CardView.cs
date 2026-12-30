@@ -571,7 +571,12 @@ namespace Grimhand.Presentation.Battle
             view.EnsureScaleRootForLayout();
             ConfigureScaleRoot(view._scaleRoot);
             if (view._scaleRoot != null)
+            {
                 view._scaleRoot.localScale = Vector3.one;
+                // 手牌贴着屏幕下沿：以底边为轴向上放大
+                view._scaleRoot.pivot = HandHoverPivot;
+                view._inHand = true;
+            }
 
             var le = view.GetComponent<LayoutElement>() ?? view.gameObject.AddComponent<LayoutElement>();
             le.preferredWidth = width;
@@ -638,6 +643,8 @@ namespace Grimhand.Presentation.Battle
         public static void ApplyHandPresentationScaleCentered(CardView view, float scale)
         {
             ApplyHandPresentationScale(view, scale);
+            if (view != null && view._scaleRoot != null)
+                view._scaleRoot.pivot = GridHoverPivot;
             CenterInParent(view);
         }
 
@@ -735,11 +742,79 @@ namespace Grimhand.Presentation.Battle
             transform.localScale = Vector3.one;
         }
 
+        static readonly Vector2 HandHoverPivot = new(0.5f, 0.04f);
+        static readonly Vector2 GridHoverPivot = new(0.5f, 0.5f);
+        static readonly Vector3[] Corners = new Vector3[4];
+        readonly System.Collections.Generic.List<MaskableGraphic> _graphics = new();
+        bool _unclipped;
+
+        const float HandSpread = 24f;
+        const float HandSpreadSpeed = 260f;
+        static CardView _hoveredHandCard;
+        bool _inHand;
+
+        /// <summary>手牌里有一张放大时，两侧的牌向外让开，头像圆盘不会被放大的牌盖住。</summary>
+        void Update()
+        {
+            if (!_inHand || _scaleRoot == null)
+                return;
+
+            if (_hovered)
+                _hoveredHandCard = this;
+            else if (_hoveredHandCard == this)
+                _hoveredHandCard = null;
+
+            var target = 0f;
+            var hovered = _hoveredHandCard;
+            if (hovered != null && hovered != this && hovered.isActiveAndEnabled
+                && hovered.transform.parent == transform.parent)
+            {
+                target = transform.localPosition.x < hovered.transform.localPosition.x ? -HandSpread : HandSpread;
+            }
+
+            var position = _scaleRoot.anchoredPosition;
+            if (Mathf.Approximately(position.x, target))
+                return;
+
+            position.x = Mathf.MoveTowards(position.x, target, HandSpreadSpeed * Time.unscaledDeltaTime);
+            _scaleRoot.anchoredPosition = position;
+        }
+
+        /// <summary>悬停放大时暂时脱离列表裁切，放大的卡牌、头像和名牌都完整可见。</summary>
+        void SetClipping(bool clipped)
+        {
+            var unclip = !clipped && IsCenterInsideMask();
+            if (_unclipped == unclip)
+                return;
+
+            _unclipped = unclip;
+            GetComponentsInChildren(true, _graphics);
+            foreach (var graphic in _graphics)
+            {
+                graphic.maskable = !unclip;
+                graphic.RecalculateClipping();
+            }
+        }
+
+        bool IsCenterInsideMask()
+        {
+            var mask = GetComponentInParent<RectMask2D>();
+            if (mask == null)
+                return true;
+
+            mask.rectTransform.GetWorldCorners(Corners);
+            var min = Corners[0];
+            var max = Corners[2];
+            ((RectTransform)transform).GetWorldCorners(Corners);
+            var center = (Corners[0] + Corners[2]) * 0.5f;
+            return center.x > min.x && center.x < max.x && center.y > min.y && center.y < max.y;
+        }
+
         static void ConfigureScaleRoot(RectTransform rt)
         {
             rt.anchorMin = Vector2.zero;
             rt.anchorMax = Vector2.one;
-            rt.pivot = new Vector2(0.5f, 1f);
+            rt.pivot = GridHoverPivot;
             rt.offsetMin = Vector2.zero;
             rt.offsetMax = Vector2.zero;
             rt.localScale = Vector3.one;
@@ -766,10 +841,7 @@ namespace Grimhand.Presentation.Battle
         /// <summary>短描述用大字，长描述自动缩小到框内。</summary>
         void SetDescriptionFont(int size)
         {
-            statsText.fontSize = size;
-            statsText.resizeTextForBestFit = true;
-            statsText.resizeTextMinSize = Mathf.Max(9, size - 4);
-            statsText.resizeTextMaxSize = size + 2;
+            WrappedTextFitter.Apply(statsText, Mathf.Max(7, size - 5), size + 2);
         }
 
         internal void EnsureDescriptionLayout()
@@ -826,6 +898,7 @@ namespace Grimhand.Presentation.Battle
                 statsText.text = _statsBaseLine;
             }
 
+            SetClipping(!_hovered);
             var targetScale = _hovered ? HoverScale : NormalScale;
             if (_scaleRoutine != null)
             {

@@ -1924,7 +1924,7 @@ namespace Grimhand.Presentation.Battle
 
         void HandleHandCardHoverEnter(CardInstanceState card, RectTransform anchor)
         {
-            ShowKeywordTooltip(card, anchor);
+            ShowHandKeywordTooltip(card, anchor);
             SetOrderPreviewCard(card?.InstanceId ?? 0);
             HighlightCardOwner(card);
         }
@@ -2710,7 +2710,14 @@ namespace Grimhand.Presentation.Battle
                 text.text = label;
         }
 
-        void ShowKeywordTooltip(CardInstanceState card, RectTransform anchor)
+        /// <summary>手牌牌面已写明效果，悬停只补充关键词解释，并放在牌的上方，不遮住旁边的牌。</summary>
+        void ShowHandKeywordTooltip(CardInstanceState card, RectTransform anchor) =>
+            ShowKeywordTooltip(card, anchor, handCard: true);
+
+        void ShowKeywordTooltip(CardInstanceState card, RectTransform anchor) =>
+            ShowKeywordTooltip(card, anchor, handCard: false);
+
+        void ShowKeywordTooltip(CardInstanceState card, RectTransform anchor, bool handCard)
         {
             if (keywordTooltipPanel == null || keywordTooltipText == null || card == null || anchor == null)
             {
@@ -2722,7 +2729,8 @@ namespace Grimhand.Presentation.Battle
             var stats = BattleUiFormatters.BuildCardStatsLine(
                 _session?.Engine?.State, _session?.Engine?.Draft, descCard, definitions: _definitions);
             var keywords = BattleUiFormatters.BuildCardKeywordTooltip(_session?.Engine?.State, descCard, _definitions);
-            var body = string.IsNullOrWhiteSpace(keywords) ? stats : $"{stats}\n\n{keywords}";
+            var body = handCard ? keywords?.Trim()
+                : string.IsNullOrWhiteSpace(keywords) ? stats : $"{stats}\n\n{keywords}";
             if (string.IsNullOrWhiteSpace(body))
             {
                 HideKeywordTooltip();
@@ -2756,7 +2764,10 @@ namespace Grimhand.Presentation.Battle
             panel.sizeDelta = new Vector2(tooltipWidth, Mathf.Max(72f, preferred + UiInfoPlateMetrics.PadY * 2f));
             UiInfoPlateMetrics.ApplyTextInsets(keywordTooltipText.rectTransform);
             LayoutRebuilder.ForceRebuildLayoutImmediate(panel);
-            PositionTooltipBesideCard(panel, anchor);
+            if (handCard)
+                PositionTooltipAboveCard(panel, anchor);
+            else
+                PositionTooltipBesideCard(panel, anchor);
 
             var battleRoot = transform;
             CombatantTooltipLayer.MountToFront(panel, battleRoot);
@@ -2829,11 +2840,9 @@ namespace Grimhand.Presentation.Battle
             var canvasLeft = canvasCorners[0].x;
             var canvasRight = canvasCorners[2].x;
             var canvasTop = canvasCorners[1].y;
-            var canvasBottom = canvasCorners[0].y;
-            const float handReserved = 300f;
 
             panel.pivot = new Vector2(0.5f, 0f);
-            panel.position = new Vector3(anchorCenterX, anchorTopY + 14f, panel.position.z);
+            panel.position = new Vector3(anchorCenterX, anchorTopY + 40f * canvasRt.lossyScale.y, panel.position.z);
             LayoutRebuilder.ForceRebuildLayoutImmediate(panel);
             ClampTooltipX(panel, canvasLeft, canvasRight);
 
@@ -2846,13 +2855,6 @@ namespace Grimhand.Presentation.Battle
                 panel.position = new Vector3(panel.position.x, anchorBottomY - 14f, panel.position.z);
                 LayoutRebuilder.ForceRebuildLayoutImmediate(panel);
                 panel.GetWorldCorners(panelCorners);
-            }
-
-            if (panelCorners[0].y < canvasBottom + handReserved)
-            {
-                panel.pivot = new Vector2(0.5f, 0f);
-                panel.position = new Vector3(panel.position.x, canvasBottom + handReserved + 8f, panel.position.z);
-                ClampTooltipX(panel, canvasLeft, canvasRight);
             }
         }
 

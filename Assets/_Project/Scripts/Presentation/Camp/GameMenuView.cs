@@ -127,8 +127,42 @@ namespace Grimhand.Presentation.Camp
             LayoutRebuilder.ForceRebuildLayoutImmediate(buttonColumn);
             buttonColumn.sizeDelta = new Vector2(buttonColumn.sizeDelta.x, layout.preferredHeight);
 
+            BuildLanguageSwitch();
             BuildAbandonConfirm();
             _root.gameObject.SetActive(false);
+        }
+
+        /// <summary>右上角直接切换语言，看不懂当前语言的玩家也能找到。</summary>
+        void BuildLanguageSwitch()
+        {
+            var image = CampUiRuntime.CreateImage("LanguageSwitch", _root, Color.white);
+            var plate = uiIcons != null ? uiIcons.UiButton6 : null;
+            image.sprite = plate;
+            if (plate == null)
+                image.color = new Color(0.16f, 0.15f, 0.2f, 0.92f);
+            image.raycastTarget = true;
+            var rt = image.rectTransform;
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1f, 1f);
+            rt.anchoredPosition = new Vector2(-28f, -24f);
+            rt.sizeDelta = new Vector2(236f, 92f);
+
+            var label = CampUiRuntime.CreateText(rt, "", 20, FontStyle.Bold, TextAnchor.MiddleCenter);
+            CampUiRuntime.StretchFull(label.rectTransform);
+            label.color = new Color(0.96f, 0.92f, 0.78f, 1f);
+            label.raycastTarget = false;
+            label.gameObject.AddComponent<Localization.KeepOriginalText>();
+            void Refresh()
+            {
+                if (label != null)
+                    label.text = Localization.GameLanguage.IsEnglish ? "简体中文" : "English";
+            }
+
+            var button = image.gameObject.AddComponent<Button>();
+            button.transition = Selectable.Transition.None;
+            button.onClick.AddListener(() => Localization.GameLanguage.Set(!Localization.GameLanguage.IsEnglish));
+            UiAudioHooks.WireButton(button, menuStyle: true);
+            Localization.GameLanguage.Changed += Refresh;
+            Refresh();
         }
 
         void OnStartClicked()

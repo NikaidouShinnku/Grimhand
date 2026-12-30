@@ -41,6 +41,9 @@ namespace Grimhand.Battle.Tests
             ExpeditionRegionRules.ApplyMapStartLayer(config, floor);
             var engine = new ExpeditionEngine(config);
             engine.StartRun();
+            // 第二、三章出发会先发先遣补给
+            engine.Run.PendingRewardPickup = null;
+            engine.Run.Phase = ExpeditionPhase.RouteSelect;
             engine.Run.PendingRoutes.Clear();
             engine.Run.PendingRoutes.Add(new ExpeditionRouteOption
             {
@@ -142,9 +145,9 @@ namespace Grimhand.Battle.Tests
             Assert.IsNull(run.PendingCardPackOffer);
         }
 
-        [TestCase(20)]
-        [TestCase(40)]
-        [TestCase(60)]
+        [TestCase(ExpeditionRegionRules.CaveBossLayer)]
+        [TestCase(ExpeditionRegionRules.DungeonBossLayer)]
+        [TestCase(ExpeditionRegionRules.AbyssBossLayer)]
         public void BossCheckpoint_ResumePreservesEnemyAndDoesNotAdvanceRandomState(int floor)
         {
             var config = Config();

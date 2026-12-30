@@ -70,7 +70,7 @@ namespace Grimhand.Presentation.Camp
         static readonly string[] TabLabels =
         {
             "玩家角色",
-            "卡牌",
+            "角色卡牌",
             "敌方角色",
             "敌方卡牌",
             "遗物"

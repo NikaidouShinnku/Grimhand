@@ -50,6 +50,7 @@ namespace Grimhand.Presentation.Camp
         [SerializeField] BattleUiIconCatalogSO uiIcons;
 
         bool _built;
+        CampAmbienceView _ambience;
         GameObject _toastPanel;
         Text _toastText;
         Text _accountGoldText;
@@ -108,6 +109,13 @@ namespace Grimhand.Presentation.Camp
                 gameObject.SetActive(false);
         }
 
+        public void SetHeroes(
+            Grimhand.Expedition.Model.CampRosterState roster, CharacterVisualCatalogSO visuals)
+        {
+            EnsureBuilt();
+            _ambience?.SetHeroes(roster, visuals);
+        }
+
         public void RefreshAccountGold(int accountGold)
         {
             if (_accountGoldText != null)
@@ -138,6 +146,7 @@ namespace Grimhand.Presentation.Camp
             if (bg.sprite == null)
                 bg.color = new Color(0.05f, 0.07f, 0.12f, 1f);
 
+            _ambience = CampAmbienceView.Create(transform);
             BuildTopBar(transform);
             BuildBuildingHotZones(transform);
             BuildCornerHotZones(transform);

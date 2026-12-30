@@ -83,7 +83,7 @@ namespace Grimhand.Battle.Tests
             Assert.AreEqual(version < 7, restored.Meta.BerserkerUnlocked);
             Assert.AreEqual(version < 7, restored.Meta.LichUnlocked);
             var upgraded = SaveDataMapper.ToDto(restored);
-            Assert.AreEqual(8, upgraded.saveVersion);
+            Assert.AreEqual(PlayerProfileState.CurrentSaveVersion, upgraded.saveVersion);
             Assert.AreEqual(dto.accountGold, upgraded.accountGold);
             Assert.AreEqual(dto.activeRunVersion, upgraded.activeRunVersion);
             Assert.AreEqual(dto.activeRunMapStartLayer, upgraded.activeRunMapStartLayer);

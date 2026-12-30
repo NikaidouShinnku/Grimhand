@@ -376,6 +376,15 @@ namespace Grimhand.Presentation.Battle
             if (card.DefinitionId == PassiveCardMechanicsRules.EndlessBladeCardId)
                 lines.Add("使用后此牌伤害在本场战斗中翻倍");
 
+            // 升级后的顺序牌仍要写明满足行动条件时的加成。
+            if (OrderCardRules.IsOrderCard(card.DefinitionId)
+                && CardDescriptionCatalog.TryGetByCardId(card.DefinitionId, out var orderText))
+            {
+                var bonusStart = orderText.LastIndexOf('。') + 1;
+                if (bonusStart > 0 && bonusStart < orderText.Length)
+                    lines.Add(orderText.Substring(bonusStart));
+            }
+
             if (card.DefinitionId == PassiveCardMechanicsRules.SandSpearReforgeCardId)
             {
                 var hits = PassiveCardMechanicsRules.GetSandSpearExhaustCount(state);
@@ -1195,7 +1204,13 @@ namespace Grimhand.Presentation.Battle
                 {
                     var def = StatusCatalog.Get(action.StatusId);
                     var name = def?.DisplayName ?? action.StatusId;
-                    return PrefixTarget(usesPick ? "" : target, $"施加 {name} {stacksText} 层{dur}");
+                    var clause = name switch
+                    {
+                        "增伤" or "减伤" or "强固" => $"获得 {stacksText}% {name}{dur}",
+                        "破损" => $"施加 {stacksText}% {name}{dur}",
+                        _ => $"施加 {name} {stacksText} 层{dur}"
+                    };
+                    return PrefixTarget(usesPick ? "" : target, clause);
                 }
             }
         }

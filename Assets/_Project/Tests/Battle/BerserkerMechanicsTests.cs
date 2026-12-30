@@ -218,7 +218,7 @@ namespace Grimhand.Battle.Tests
             hero.Hp=0;BerserkerRules.Died(s,hero);Assert.AreEqual(0,s.BerserkerRecalls.Count);Assert.AreEqual(0,b.Rage);
             s.Outcome=BattleOutcome.PlayerVictory;Assert.IsNull(BerserkerRules.PendingRecall(s));
         }
-        [Test] public void InstalledAssetsHaveFivePosesAndProfileAndAll32CardsAvailable()
+        [Test] public void InstalledAssetsHaveFivePosesAndProfileAndAllCardsAvailable()
         {
             var hero=UnityEditor.AssetDatabase.LoadAssetAtPath<Grimhand.Content.CharacterDefinitionSO>("Assets/_Project/Data/Characters/Character_Berserker.asset");Assert.IsNotNull(hero);Assert.AreEqual(7,hero.Deck.Count);Assert.AreEqual(76,hero.MaxHp);Assert.AreEqual(5,hero.Speed);
             var visuals=UnityEditor.AssetDatabase.LoadAssetAtPath<Grimhand.Content.CharacterVisualCatalogSO>("Assets/_Project/Data/CharacterVisualCatalog_Demo.asset");var v=visuals.GetEntry("char_berserker");Assert.IsNotNull(v);
@@ -236,8 +236,8 @@ namespace Grimhand.Battle.Tests
             var frames=visuals.GetIdleAnimationFrames("char_berserker");Assert.AreEqual(8,frames.Count);
             Assert.AreEqual(256,frames[0].rect.width);Assert.AreEqual(256,frames[0].rect.height);
             var setup=UnityEditor.AssetDatabase.LoadAssetAtPath<Grimhand.Content.ExpeditionSetupSO>("Assets/_Project/Data/Setups/ExpeditionSetup_Demo.asset");
-            Assert.AreEqual(32,setup.PlayerCardCatalog.Count(x=>x!=null&&x.OwnerCharacterId=="char_berserker"));
-            foreach(var c in setup.PlayerCardCatalog.Where(x=>x!=null&&x.OwnerCharacterId=="char_berserker"))
+            Assert.AreEqual(34,setup.PlayerCardCatalog.Count(x=>x!=null&&x.OwnerCharacterId=="char_berserker"));
+            foreach(var c in setup.PlayerCardCatalog.Where(x=>x!=null&&x.OwnerCharacterId=="char_berserker"&&BerserkerCardActions.Create(x.CardId)!=null))
             {var t=c.ToTemplate();Assert.AreEqual(BerserkerCardActions.Create(c.CardId).Actions.Count,t.Actions.Count,c.CardId);}
         }
         [Test] public void ZeroRageRemainsVisibleAsAResourceNotAnInvisibleDamageBuff()

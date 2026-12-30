@@ -73,13 +73,14 @@ namespace Grimhand.Battle.Tests
             var config=UnityEditor.AssetDatabase.LoadAssetAtPath<Grimhand.Content.ExpeditionSetupSO>("Assets/_Project/Data/Setups/ExpeditionSetup_Demo.asset").ToExpeditionConfig();
             var profile=new PlayerProfileState{Meta=CampMetaState.CreateNewProfile()};
             var engine=new ExpeditionEngine(config){MetaProfile=profile};engine.StartRun();
-            engine.Run.LastBattleFloor=20;engine.Run.LastBattleWasBoss=true;
+            engine.Run.LastBattleFloor=ExpeditionRegionRules.CaveBossLayer;engine.Run.LastBattleWasBoss=true;
             var state=new BattleState{Outcome=won?BattleOutcome.PlayerVictory:BattleOutcome.PlayerDefeat};
             state.Combatants.Add(new CombatantState{Id="p1",Team=TeamSide.Player,CharacterDefinitionId=TalentCatalog.KnightId,Hp=30,MaxHp=40});
             state.Combatants.Add(new CombatantState{Id="boss",Team=TeamSide.Enemy,CharacterDefinitionId=bossId,Hp=won?0:100,MaxHp=100});
             engine.OnBattleFinished(state);
-            Assert.AreEqual(won&&bossId=="char_skeleton_king",profile.Meta.BerserkerUnlocked);
-            Assert.AreEqual(won&&bossId=="char_ghost_queen",profile.Meta.LichUnlocked);
+            Assert.AreEqual(won,profile.Meta.BerserkerUnlocked);
+            Assert.AreEqual(won,profile.Meta.LichUnlocked);
+            Assert.AreEqual(won?2:1,ChapterStartRules.HighestUnlockedChapter(profile.Meta));
         }
         [Test] public void BlockFaceHasOneNumberAndColorsChangesWithoutDesignTooltip()
         {

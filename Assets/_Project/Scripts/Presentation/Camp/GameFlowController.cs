@@ -254,6 +254,7 @@ namespace Grimhand.Presentation.Camp
         {
             escMenu?.Hide();
             campScreen?.Show(_profile.AccountGold);
+            campScreen?.SetHeroes(_roster, battleController.CharacterVisualCatalog);
             championCamp?.Hide();
             talentCamp?.Hide();
             portalOverlay?.Hide();

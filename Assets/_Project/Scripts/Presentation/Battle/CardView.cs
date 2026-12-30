@@ -78,6 +78,7 @@ namespace Grimhand.Presentation.Battle
         Text _ownerRibbonText;
         Image _compactSkill;
         Sprite _ownerPortrait;
+        Material _ownerMaterial;
         Sprite _skillArt;
         string _statsBaseLine = "";
         bool _isQuickStart;
@@ -199,7 +200,8 @@ namespace Grimhand.Presentation.Battle
                 artImage.sprite = art;
                 artImage.color = art != null ? Color.white : new Color(0.25f, 0.27f, 0.35f, 1f);
                 ApplyPortraitPresentation();
-                ApplyOwner(CardRules.IsCurseCard(card) ? null : card.OwnerCharacterId, ownerPortrait, ownArt);
+                ApplyOwner(
+                    CardRules.IsCurseCard(card) ? null : card.OwnerCharacterId, ownerPortrait, ownArt, card.OwnerVariant);
             }
 
             if (iconImage != null)
@@ -318,9 +320,13 @@ namespace Grimhand.Presentation.Battle
         /// 牌的归属：右上角大头像（角色色底盘）+ 卡图下沿的角色色名牌。
         /// 玩家先看“谁的牌”，再看是什么牌。
         /// </summary>
-        void ApplyOwner(string characterId, Sprite portrait, Sprite skillArt)
+        void ApplyOwner(string characterId, Sprite portrait, Sprite skillArt, MonsterVariant variant)
         {
             EnsureOwnerWidgets();
+            _ownerMaterial = MonsterVariantMaterials.Get(variant);
+            _ownerBadge.material = _ownerMaterial;
+            if (artImage != null)
+                artImage.material = skillArt == null ? _ownerMaterial : null;
             _ownerPortrait = portrait;
             _skillArt = skillArt;
             var color = CharacterIdentity.ColorOf(characterId);
@@ -785,6 +791,7 @@ namespace Grimhand.Presentation.Battle
             if (artImage != null && _ownerPortrait != null)
             {
                 artImage.sprite = _ownerPortrait;
+                artImage.material = _ownerMaterial;
                 _ownerDisc.gameObject.SetActive(false);
                 _compactSkill.sprite = _skillArt;
                 _compactSkill.gameObject.SetActive(_skillArt != null && !hiddenIntent);

@@ -59,7 +59,8 @@ namespace Grimhand.Persistence
                 MapStartLayer = mapStartLayer,
                 RunSeed = engine.Config.RunSeed,
                 RngState = engine.RngState,
-                MetaGoldSyncedRunGold = engine.Run.TotalGoldGained,
+                MetaGoldSyncedRunGold =
+                    DifficultyRules.ScaleCarriedGold(engine.Run.TotalGoldGained, engine.Run.Difficulty),
                 RunJson = ExpeditionRunSaveCodec.Serialize(engine.Run, engine.RngState)
             };
     }

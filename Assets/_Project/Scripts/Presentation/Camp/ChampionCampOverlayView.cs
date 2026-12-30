@@ -121,6 +121,7 @@ namespace Grimhand.Presentation.Camp
 
         RectTransform _overlayRoot;
         RectTransform _hubPanel;
+        BarracksDioramaView _diorama;
         RectTransform _body;
         CampCollectionManageView _collectionManageView;
         RectTransform _memberRow;
@@ -283,6 +284,7 @@ namespace Grimhand.Presentation.Camp
         {
             _tooltip?.Hide();
             _hubPanel.gameObject.SetActive(true);
+            _diorama.Refresh(_roster, _meta, _characterVisuals);
             _body.gameObject.SetActive(false);
             _collectionManageView?.Hide();
         }
@@ -598,6 +600,8 @@ namespace Grimhand.Presentation.Camp
                 bg.color = new Color(0.07f, 0.08f, 0.11f, 0.98f);
                 Debug.LogWarning("[ChampionCamp] 缺少 ChampionCampHubBackground，请执行 Grimhand → Content → Refresh UI Visual Catalogs。");
             }
+
+            _diorama = BarracksDioramaView.Create(_hubPanel);
 
             var zones = CampUiRuntime.CreateRect("HubHotZones", _hubPanel);
             CampUiRuntime.StretchFull(zones.GetComponent<RectTransform>());

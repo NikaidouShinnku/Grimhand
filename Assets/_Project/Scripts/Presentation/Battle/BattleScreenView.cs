@@ -2368,7 +2368,8 @@ namespace Grimhand.Presentation.Battle
                 if (!_battleBgmActive)
                 {
                     audio.PlayBattleBgm(reselect: true);
-                    if (Grimhand.Expedition.ExpeditionRegionRules.IsMandatoryBossLayer(layer))
+                    if (Grimhand.Expedition.ExpeditionRegionRules.IsMandatoryBossLayer(layer)
+                        || _session.Expedition?.Run.LastBattleWasBoss == true)
                         audio.PlayBattleBossIntro();
                 }
                 else
@@ -2407,14 +2408,9 @@ namespace Grimhand.Presentation.Battle
                     {
                         var run = _session.Expedition.Run;
                         runEndTitleText.text = run.WasExtracted ? "成功撤离" : "远征胜利";
-                        if (runEndBodyText != null)
-                        {
-                            runEndBodyText.text = "";
-                            runEndBodyText.gameObject.SetActive(false);
-                        }
-
+                        ShowRunEndUnlock(run.NewlyUnlockedDifficulty);
                         SetRunEndStatsVisible(true);
-                        SetRunEndStatValues(run.TotalXpGained, run.TotalGoldGained);
+                        SetRunEndStatValues(run.TotalXpGained, CarriedGold(run));
                         SetRunEndButtonLabel("返回营地");
                     }
                     else if (phase == ExpeditionPhase.RunFailed)
@@ -2441,11 +2437,37 @@ namespace Grimhand.Presentation.Battle
                         }
 
                         SetRunEndStatsVisible(true);
-                        SetRunEndStatValues(run.TotalXpGained, run.TotalGoldGained);
+                        SetRunEndStatValues(run.TotalXpGained, CarriedGold(run));
                         SetRunEndButtonLabel("返回营地");
                     }
                 }
             }
+        }
+
+        static int CarriedGold(ExpeditionRunState run) =>
+            DifficultyRules.ScaleCarriedGold(run.TotalGoldGained, run.Difficulty);
+
+        /// <summary>通关后提示新解锁的深渊契约；放在标题和收益之间。</summary>
+        void ShowRunEndUnlock(int level)
+        {
+            if (runEndBodyText == null)
+                return;
+
+            runEndBodyText.gameObject.SetActive(level > 0);
+            if (level <= 0)
+            {
+                runEndBodyText.text = "";
+                return;
+            }
+
+            var entry = DifficultyRules.All[level - 1];
+            var rt = runEndBodyText.rectTransform;
+            rt.anchorMin = new Vector2(0.12f, 0.56f);
+            rt.anchorMax = new Vector2(0.88f, 0.74f);
+            rt.offsetMin = rt.offsetMax = Vector2.zero;
+            runEndBodyText.fontSize = 24;
+            runEndBodyText.color = new Color(0.98f, 0.84f, 0.50f, 1f);
+            runEndBodyText.text = $"深渊契约 {level} 已解锁：{entry.Title}\n{entry.Description}";
         }
 
         void EnsureRunEndChrome()
@@ -2491,8 +2513,8 @@ namespace Grimhand.Presentation.Battle
             if (runEndBodyText != null)
             {
                 var bodyRt = runEndBodyText.rectTransform;
-                bodyRt.anchorMin = new Vector2(0.1f, 0.42f);
-                bodyRt.anchorMax = new Vector2(0.9f, 0.68f);
+                bodyRt.anchorMin = new Vector2(0.1f, 0.55f);
+                bodyRt.anchorMax = new Vector2(0.9f, 0.72f);
                 bodyRt.offsetMin = Vector2.zero;
                 bodyRt.offsetMax = Vector2.zero;
                 runEndBodyText.alignment = TextAnchor.MiddleCenter;

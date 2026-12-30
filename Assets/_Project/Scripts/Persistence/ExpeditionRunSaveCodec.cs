@@ -92,6 +92,7 @@ namespace Grimhand.Persistence
                 achievementsDisabled = run.AchievementsDisabled,
                 achievementRelicEvolved = run.AchievementRelicEvolved,
                 isTrainingGround = run.IsTrainingGround,
+                difficulty = run.Difficulty,
                 achievementBattleStartConsumableCount = run.AchievementBattleStartConsumableCount,
                 modifiers = ToModifiersDto(run.Modifiers),
                 map = ToMapDto(run.Map),
@@ -141,6 +142,7 @@ namespace Grimhand.Persistence
                 LastXpReward = dto.lastXpReward,
                 TotalGoldGained = dto.totalGoldGained,
                 MapStartLayer = System.Math.Max(1, dto.mapStartLayer),
+                Difficulty = DifficultyRules.Clamp(dto.difficulty),
                 ShopCardRemovals = System.Math.Max(0, dto.shopCardRemovals),
                 TotalXpGained = dto.totalXpGained,
                 SharedXpPool = dto.sharedXpPool,
@@ -883,7 +885,8 @@ namespace Grimhand.Persistence
             {
                 sourceLayer = altar.SourceLayer,
                 engraveSlotUsed = altar.EngraveSlotUsed,
-                campfireUsed = altar.CampfireUsed
+                campfireUsed = altar.CampfireUsed,
+                usedServices = (int)altar.UsedServices
             };
             if (altar.Drafts.Count == 0)
                 return dto;
@@ -915,7 +918,8 @@ namespace Grimhand.Persistence
             {
                 SourceLayer = dto.sourceLayer,
                 EngraveSlotUsed = dto.engraveSlotUsed,
-                CampfireUsed = dto.campfireUsed
+                CampfireUsed = dto.campfireUsed,
+                UsedServices = (AltarService)dto.usedServices
             };
             if (dto.drafts == null)
                 return altar;

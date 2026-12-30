@@ -82,6 +82,8 @@ namespace Grimhand.Persistence
             dto.hasCompletedTutorial = profile.HasCompletedTutorial;
             dto.berserkerUnlocked = profile.Meta?.BerserkerUnlocked == true;
             dto.lichUnlocked = profile.Meta?.LichUnlocked == true;
+            dto.difficultyUnlocked = profile.Meta?.DifficultyUnlocked ?? 0;
+            dto.difficultySelected = profile.Meta?.DifficultySelected ?? 0;
             dto.achievementIds = ToIdArray(profile.Achievements?.Unlocked);
             dto.completedEngravings = profile.Achievements?.CompletedEngravings ?? 0;
             dto.achievementSteamAccountId = profile.Achievements?.SteamAccountId ?? "";
@@ -233,6 +235,9 @@ namespace Grimhand.Persistence
             // collection, currencies, party, progress and active run stay intact.
             profile.Meta.BerserkerUnlocked = dto.saveVersion < 7 || dto.berserkerUnlocked;
             profile.Meta.LichUnlocked = dto.saveVersion < 7 || dto.lichUnlocked;
+            profile.Meta.DifficultyUnlocked = dto.saveVersion < 10 ? 0 : DifficultyRules.Clamp(dto.difficultyUnlocked);
+            profile.Meta.DifficultySelected = System.Math.Min(
+                profile.Meta.DifficultyUnlocked, DifficultyRules.Clamp(dto.difficultySelected));
             if(dto.saveVersion<7)
             {
                 profile.Meta.GetOrCreate(TalentCatalog.BerserkerId);

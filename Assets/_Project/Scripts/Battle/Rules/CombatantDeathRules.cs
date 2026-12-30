@@ -22,6 +22,7 @@ namespace Grimhand.Battle.Rules
             BerserkerRules.Died(state, combatant);
 
             MinionTraitRules.OnCharacterDied(state, combatant, events);
+            MonsterVariantRules.OnCharacterDied(state, combatant, events);
             V09BossMechanicsRules.OnCharacterDied(state, combatant, events, rng);
             TalentBattleRules.OnCharacterDied(state, combatant, events);
             V09NewMechanicsRules.OnConstrictTargetDied(state, combatant, events);

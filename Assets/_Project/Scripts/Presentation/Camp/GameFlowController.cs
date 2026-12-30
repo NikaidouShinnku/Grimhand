@@ -158,7 +158,8 @@ namespace Grimhand.Presentation.Camp
                 OnMetaSaved,
                 OnOverlayClosed);
             portalOverlay?.Initialize(
-                charCatalog, uiIcons, cardPrefab, cardCatalog, _definitions, BeginExpedition, OnOverlayClosed);
+                charCatalog, uiIcons, cardPrefab, cardCatalog, _definitions, BeginExpedition, OnOverlayClosed,
+                OnMetaSaved);
             metaShop?.Initialize(
                 expeditionSetup,
                 battleSetup,

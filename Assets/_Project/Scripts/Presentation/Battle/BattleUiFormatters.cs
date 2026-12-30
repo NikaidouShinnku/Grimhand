@@ -29,6 +29,7 @@ namespace Grimhand.Presentation.Battle
         public string Name;
         public string CharacterDefinitionId;
         public bool IsEnemyUnit;
+        public MonsterVariant Variant;
     }
 
     public struct ActionOrderVisualEntry
@@ -181,7 +182,8 @@ namespace Grimhand.Presentation.Battle
                 Kind = self ? ActionOrderTargetKind.Self : ActionOrderTargetKind.Unit,
                 Name = self ? "自己" : FormatCombatantDisambiguatedName(state, target),
                 CharacterDefinitionId = target.CharacterDefinitionId,
-                IsEnemyUnit = target.Team == TeamSide.Enemy
+                IsEnemyUnit = target.Team == TeamSide.Enemy,
+                Variant = MonsterVariantCatalog.Of(target)
             };
         }
 

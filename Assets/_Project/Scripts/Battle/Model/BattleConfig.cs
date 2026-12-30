@@ -47,6 +47,8 @@ namespace Grimhand.Battle.Model
         public string VictoryOnCharacterDeathId { get; set; } = "";
         /// <summary>为 true 时敌方不自动规划意图，仅允许外部手动排队（训练场）。</summary>
         public bool ManualEnemyIntentsOnly { get; set; }
+        /// <summary>敌人每回合多隐藏一个意图。</summary>
+        public bool ExtraHiddenIntents { get; set; }
         public List<CombatantConfig> Combatants { get; } = new();
         public Dictionary<string, CombatantConfig> SummonTemplates { get; } = new();
         public Dictionary<string, CardTemplate> CardCatalog { get; } = new();

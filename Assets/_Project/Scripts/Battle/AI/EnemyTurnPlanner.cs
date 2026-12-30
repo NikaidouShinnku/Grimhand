@@ -82,7 +82,8 @@ namespace Grimhand.Battle.AI
                     continue;
 
                 var ownerId = PositionRules.GetOwnerCombatantId(state, card);
-                var hidden = ShouldHideIntent(result.Plan.PlayQueue.Count, i, rng);
+                var hidden = ShouldHideIntent(
+                    result.Plan.PlayQueue.Count, i, rng, state.Config?.ExtraHiddenIntents == true);
 
                 result.Intents.Add(new EnemyIntentSlot
                 {
@@ -140,8 +141,11 @@ namespace Grimhand.Battle.AI
             return System.Math.Max(0, budget - penalty);
         }
 
-        static bool ShouldHideIntent(int totalCards, int index, BattleRng rng)
+        static bool ShouldHideIntent(int totalCards, int index, BattleRng rng, bool extra)
         {
+            if (extra)
+                return totalCards >= 2 && index == 1 || totalCards >= 3 && index == 2;
+
             if (totalCards < 3)
                 return false;
 

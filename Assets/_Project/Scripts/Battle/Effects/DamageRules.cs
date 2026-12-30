@@ -111,6 +111,9 @@ namespace Grimhand.Battle.Effects
             raw = RelicBattleRules.ApplyTeamFirstAttackDamageReduction(
                 state, actor, recipient, cardType, isSacrificeDamage, raw);
 
+            if (!isSacrificeDamage)
+                raw = MonsterVariantRules.ReduceFirstHit(recipient, raw);
+
             var blockBeforeHit = recipient.Block;
             var effectiveBlock = CombatModifierRules.ComputeEffectiveBlock(recipient, ignoreDefPercent);
             var blocked = Math.Min(effectiveBlock, raw);

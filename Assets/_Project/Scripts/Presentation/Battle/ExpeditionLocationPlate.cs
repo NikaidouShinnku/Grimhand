@@ -40,7 +40,9 @@ namespace Grimhand.Presentation.Battle
             var layer = ExpeditionPathArt.ResolvePresentationLayer(run);
             var total = run?.Map?.ChapterLayerCount ?? run?.TargetBattleCount ?? layer;
             _title.text = ExpeditionPathArt.ResolveRegionDisplayName(layer);
-            _floor.text = $"第 {layer} / {total} 层";
+            _floor.text = run is { Difficulty: > 0 }
+                ? $"第 {layer} / {total} 层 · 契约 {run.Difficulty}"
+                : $"第 {layer} / {total} 层";
         }
 
         Text CreateText(string name, int size, FontStyle style, Color color, Vector2 min, Vector2 max)

@@ -398,8 +398,12 @@ namespace Grimhand.Expedition
             _run.IsTutorialRun = false;
             _run.ShopCardRemovals = 0;
             _run.MapStartLayer = System.Math.Max(1, _config.MapStartLayer);
+            _run.Difficulty = DifficultyRules.ResolveSelected(campMeta);
+            _run.NewlyUnlockedDifficulty = 0;
 
             _run.Map = ExpeditionMapGenerator.Generate(_config, _run, _rng);
+            if (DifficultyRules.Has(_run.Difficulty, DifficultyRules.ReturningBoss))
+                ExpeditionMapGenerator.ForceBossGate(_run.Map, DifficultyRules.ReturningBossLayer);
             if (_config.MapStartLayer > 1 && _run.Map != null)
                 _run.Map.NodesCompleted = _config.MapStartLayer - 1;
 
@@ -419,6 +423,8 @@ namespace Grimhand.Expedition
             _run.TalentRun.Reset();
             TalentDatabase.ApplyRunStartEffects(_run, _config);
             ExpeditionPartyStatsRules.SyncPartyEffectiveMaxHp(_run.Party, _run.Relics, _run.RelicGrowthTiers);
+            if (DifficultyRules.Has(_run.Difficulty, DifficultyRules.StartingCurse))
+                AddChaosTouchCurse();
             LoadRoutesForNextLayer();
             TryBeginBossTestJump();
         }
@@ -428,6 +434,8 @@ namespace Grimhand.Expedition
         {
             StartRun(campRoster, campMeta);
             _run.IsTutorialRun = true;
+            _run.Difficulty = 0;
+            _run.RunWideBonusCards.Clear();
             foreach (var member in _run.Party)
                 member.UsesCampDeckAsBattleBase = false;
             _run.AchievementsDisabled = true;
@@ -552,6 +560,7 @@ namespace Grimhand.Expedition
         void ResetRunState(bool skipMap)
         {
             ResetAchievementProgress();
+            _run.Difficulty = 0;
             _run.BattlesWon = 0;
             _run.Gold = 0;
             _run.LastGoldReward = 0;
@@ -779,6 +788,8 @@ namespace Grimhand.Expedition
 
             if (state.Outcome == BattleOutcome.PlayerVictory)
             {
+                DifficultyRules.ApplyWounds(_run);
+                ExpeditionPartyStatsRules.SyncPartyEffectiveMaxHp(_run.Party, _run.Relics, _run.RelicGrowthTiers);
                 ApplyPostBattleRelicHeals(_run);
                 ExpeditionRecoveryRules.ApplyVictoryRecovery(_run, _run.LastBattleWasBoss);
             }
@@ -802,6 +813,7 @@ namespace Grimhand.Expedition
             {
                 CharacterUnlockRules.RecordFloorReached(
                     unlockProfile.Meta, _run.LastBattleFloor, _run.IsTrainingGround, _run.IsTutorialRun);
+                DifficultyRules.RecordClear(_run, unlockProfile.Meta);
             }
 
             ClearCurrentBattleIdentity();
@@ -861,6 +873,10 @@ namespace Grimhand.Expedition
                 _run.LastBattleFloor,
                 _run.LastBattleWasElite,
                 _run.LastBattleWasBoss);
+            if (_run.LastBattleWasElite && DifficultyRules.Has(_run.Difficulty, DifficultyRules.EliteVariants))
+                _run.PendingRewardPickup.Gold =
+                    _run.PendingRewardPickup.Gold * DifficultyRules.EliteGoldPercent / 100;
+            _run.PendingRewardPickup.Gold += state.VariantGoldEarned;
 
             if (_run.IsTutorialRun)
             {
@@ -1617,9 +1633,11 @@ namespace Grimhand.Expedition
             if (member == null)
                 return false;
 
-            if (!ExpeditionAltarUpgradeRules.TryUpgradeMemberHp(_run, member))
+            if (!CanUseAltarService(AltarService.Upgrade)
+                || !ExpeditionAltarUpgradeRules.TryUpgradeMemberHp(_run, member))
                 return false;
 
+            MarkAltarService(AltarService.Upgrade);
             _run.LastEventMessage = $"{member.DisplayName} 最大 HP +{ExpeditionAltarUpgradeRules.HpPlus5Amount}";
             return true;
         }
@@ -1629,9 +1647,11 @@ namespace Grimhand.Expedition
             if (_run.Phase != ExpeditionPhase.ShrineChoice || _run.CardAltar == null)
                 return false;
 
-            if (!ExpeditionAltarUpgradeRules.TryUpgradeEnergyCap(_run))
+            if (!CanUseAltarService(AltarService.Upgrade)
+                || !ExpeditionAltarUpgradeRules.TryUpgradeEnergyCap(_run))
                 return false;
 
+            MarkAltarService(AltarService.Upgrade);
             _run.LastEventMessage = "能量上限 +1";
             return true;
         }
@@ -1641,9 +1661,11 @@ namespace Grimhand.Expedition
             if (_run.Phase != ExpeditionPhase.ShrineChoice || _run.CardAltar == null)
                 return false;
 
-            if (!ExpeditionAltarUpgradeRules.TryUpgradeHandLimit(_run))
+            if (!CanUseAltarService(AltarService.Upgrade)
+                || !ExpeditionAltarUpgradeRules.TryUpgradeHandLimit(_run))
                 return false;
 
+            MarkAltarService(AltarService.Upgrade);
             _run.LastEventMessage = "抽牌数量 +1";
             return true;
         }
@@ -1657,17 +1679,24 @@ namespace Grimhand.Expedition
             if (member == null)
                 return false;
 
-            if (!ExpeditionAltarUpgradeRules.TryUpgradeMemberCard(_run, member, deckInstanceId, displayName))
+            if (!CanUseAltarService(AltarService.Upgrade)
+                || !ExpeditionAltarUpgradeRules.TryUpgradeMemberCard(_run, member, deckInstanceId, displayName))
                 return false;
 
+            MarkAltarService(AltarService.Upgrade);
             _run.LastEventMessage = $"{displayName} 已强化";
             return true;
         }
+
+        public bool CanUseAltarService(AltarService service) => DifficultyRules.CanUseAltarService(_run, service);
+
+        void MarkAltarService(AltarService service) => DifficultyRules.MarkAltarService(_run, service);
 
         /// <summary>祭坛营火：每座祭坛免费休整一次。</summary>
         public bool CanUseAltarCampfire() =>
             _run.Phase == ExpeditionPhase.ShrineChoice
             && _run.CardAltar is { CampfireUsed: false }
+            && CanUseAltarService(AltarService.Campfire)
             && ExpeditionAltarUpgradeRules.PartyHasRestHealableMember(_run);
 
         public bool TryUseAltarCampfire()
@@ -1676,6 +1705,7 @@ namespace Grimhand.Expedition
                 return false;
 
             _run.CardAltar.CampfireUsed = true;
+            MarkAltarService(AltarService.Campfire);
             foreach (var member in _run.Party)
                 ExpeditionRecoveryRules.Heal(member, ExpeditionRecoveryRules.CampfireHealPercent);
             _run.LastEventMessage = $"队伍围着营火休整，全队回复 {ExpeditionRecoveryRules.CampfireHealPercent}% 生命";
@@ -1687,9 +1717,11 @@ namespace Grimhand.Expedition
             if (_run.Phase != ExpeditionPhase.ShrineChoice || _run.CardAltar == null)
                 return false;
 
-            if (!ExpeditionAltarUpgradeRules.TryRestHealWithGold(_run))
+            if (!CanUseAltarService(AltarService.Rest)
+                || !ExpeditionAltarUpgradeRules.TryRestHealWithGold(_run))
                 return false;
 
+            MarkAltarService(AltarService.Rest);
             _run.LastEventMessage = $"花费 {ExpeditionAltarUpgradeRules.RestHealGoldCost} 金币，全队回复 {ExpeditionAltarUpgradeRules.RestHealPercent}% 生命";
             return true;
         }
@@ -1699,9 +1731,11 @@ namespace Grimhand.Expedition
             if (_run.Phase != ExpeditionPhase.ShrineChoice || _run.CardAltar == null)
                 return false;
 
-            if (!ExpeditionAltarUpgradeRules.TryRestHealWithXp(_run))
+            if (!CanUseAltarService(AltarService.Rest)
+                || !ExpeditionAltarUpgradeRules.TryRestHealWithXp(_run))
                 return false;
 
+            MarkAltarService(AltarService.Rest);
             _run.LastEventMessage = $"花费 {ExpeditionAltarUpgradeRules.RestHealXpCost} 经验，全队回复 {ExpeditionAltarUpgradeRules.RestHealPercent}% 生命";
             return true;
         }
@@ -1959,6 +1993,12 @@ namespace Grimhand.Expedition
             if (_run.Phase != ExpeditionPhase.ShrineChoice || _run.CardAltar == null)
                 return false;
 
+            if (!CanUseAltarService(AltarService.Summon))
+            {
+                _run.LastEventMessage = "这座祭坛的力量已经耗尽。";
+                return false;
+            }
+
             PartyMemberSnapshot member;
             if (!string.IsNullOrEmpty(memberId))
             {
@@ -2019,6 +2059,7 @@ namespace Grimhand.Expedition
                 _config, _run, member, draft.CollectionCardIndex);
             ApplyCardAltarExtraction(member, draft);
             draft.Confirmed = true;
+            MarkAltarService(AltarService.Summon);
             draft.CollectionCardIndex = -1;
             draft.ReplaceDeckCardKey = "";
             _run.LastEventMessage = template != null
@@ -2904,6 +2945,9 @@ namespace Grimhand.Expedition
                 isBossBattle: false,
                 _run.RelicGrowthTiers,
                 _run.RunWideBonusCards);
+            if (!_run.IsTutorialRun && string.IsNullOrEmpty(_run.PendingEventBattleKey))
+                MonsterVariantAssigner.Apply(config, floor, isElite, seed, _run.Difficulty);
+            DifficultyRules.ApplyToBattle(config, _run.Difficulty, isElite, isBoss: false);
 
             if (applyDivinePunishment && config.RunModifiers != null)
                 config.RunModifiers.EnemyOutgoingDamagePercentBonus = 20;
@@ -3042,6 +3086,7 @@ namespace Grimhand.Expedition
                 isBossBattle: true,
                 _run.RelicGrowthTiers,
                 _run.RunWideBonusCards);
+            DifficultyRules.ApplyToBattle(config, _run.Difficulty, isElite: false, isBoss: true);
 
             if (applyDivinePunishment && config.RunModifiers != null)
                 config.RunModifiers.EnemyOutgoingDamagePercentBonus = 20;
@@ -3580,7 +3625,11 @@ namespace Grimhand.Expedition
                 return;
 
             _run.PendingTravelerGiftCurseOwnerId = "";
+            AddChaosTouchCurse();
+        }
 
+        void AddChaosTouchCurse()
+        {
             // 已在 RunWideBonusCards 中则不再重复塞入（Continue / 重入保护）。
             for (var i = 0; i < _run.RunWideBonusCards.Count; i++)
             {

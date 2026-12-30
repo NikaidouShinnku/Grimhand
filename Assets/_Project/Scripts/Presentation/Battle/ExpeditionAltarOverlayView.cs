@@ -119,7 +119,8 @@ namespace Grimhand.Presentation.Battle
         Button _backButton;
         Text _footerHintText;
         Button _leaveButton;
-        CanvasGroup _campfireGroup;
+        readonly System.Collections.Generic.Dictionary<AltarService, CanvasGroup> _serviceGroups = new();
+        Text _serviceLimitText;
         Image _panelImage;
         RectTransform _panelRt;
         RectTransform _hubLayer;
@@ -305,13 +306,20 @@ namespace Grimhand.Presentation.Battle
             {
                 case AltarScreen.Hub:
                     // 一级热区在 _hubLayer，模板已含标题文案
-                    if (_campfireGroup != null)
+                    foreach (var pair in _serviceGroups)
                     {
-                        var usable = _session.Expedition.CanUseAltarCampfire();
-                        _campfireGroup.alpha = usable ? 1f : 0.45f;
-                        _campfireGroup.interactable = usable;
+                        var usable = pair.Key == AltarService.Campfire
+                            ? _session.Expedition.CanUseAltarCampfire()
+                            : _session.Expedition.CanUseAltarService(pair.Key);
+                        pair.Value.alpha = usable ? 1f : 0.45f;
+                        pair.Value.interactable = usable;
                     }
 
+                    var remaining = DifficultyRules.RemainingAltarServices(run);
+                    _serviceLimitText.gameObject.SetActive(remaining >= 0);
+                    _serviceLimitText.text = remaining > 0
+                        ? $"残破祭坛：还能使用 {remaining} 种服务"
+                        : "残破祭坛：力量已经耗尽";
                     break;
                 case AltarScreen.SummonCards:
                     BuildSummonScreen(_contentHost, run);
@@ -355,19 +363,19 @@ namespace Grimhand.Presentation.Battle
                     if (_session.UseAltarCampfire())
                         Refresh();
                 });
-            _campfireGroup = campfire.gameObject.AddComponent<CanvasGroup>();
-            CreateHubOptionButton(
+            LimitService(campfire, AltarService.Campfire);
+            LimitService(CreateHubOptionButton(
                 _hubLayer, "Summon", HubZoneSummon, "◎", "召唤卡牌",
                 "从收藏取出卡牌，加入或替换卡组",
-                () => { _screen = AltarScreen.SummonCards; Refresh(); });
-            CreateHubOptionButton(
+                () => { _screen = AltarScreen.SummonCards; Refresh(); }), AltarService.Summon);
+            LimitService(CreateHubOptionButton(
                 _hubLayer, "Distribute", HubZoneDistribute, "★", "分配经验",
                 "花费经验强化角色与卡牌",
-                () => { _screen = AltarScreen.DistributeXp; Refresh(); });
-            CreateHubOptionButton(
+                () => { _screen = AltarScreen.DistributeXp; Refresh(); }), AltarService.Upgrade);
+            LimitService(CreateHubOptionButton(
                 _hubLayer, "Rest", HubZoneRest, "♥", "休息回复",
                 "花费金币或经验，恢复全队生命",
-                () => { _screen = AltarScreen.RestRecovery; Refresh(); });
+                () => { _screen = AltarScreen.RestRecovery; Refresh(); }), AltarService.Rest);
             _engravingHubButton = CreateHubOptionButton(
                 _hubLayer, "Engraving", HubZoneEngraving, "◆", "刻印",
                 "将局内卡牌带出至军营收藏",
@@ -377,7 +385,16 @@ namespace Grimhand.Presentation.Battle
                     _screen = AltarScreen.Engraving;
                     Refresh();
                 });
+            LimitService(_engravingHubButton, AltarService.Engrave);
+
+            _serviceLimitText = CreateStaticText(_hubLayer, "", 22, FontStyle.Bold, TextAnchor.MiddleCenter);
+            ApplyHubNormRect(_serviceLimitText.rectTransform, new HubNormRect(0.25f, 0.095f, 0.75f, 0.14f));
+            _serviceLimitText.color = TitleGold;
+            _serviceLimitText.gameObject.SetActive(false);
         }
+
+        void LimitService(RectTransform option, AltarService service) =>
+            _serviceGroups[service] = option.gameObject.AddComponent<CanvasGroup>();
 
         RectTransform CreateHubOptionButton(
             Transform parent,

@@ -58,6 +58,7 @@ static class P{
   // 收藏：按已玩局数估算开包数量
   {var brng=new BattleRng(seed*31+7);var col=new List<CardPackChoice>();int packs=(int)(runs*double.Parse(Environment.GetEnvironmentVariable("PPR")??"1.6"));for(int i=0;i<packs;i++){var id=i%5==4?CardPackIds.Master:i%2==1?CardPackIds.Advanced:CardPackIds.Common;col.AddRange(CardPackRoller.RollMetaChoices(id,cf,party.Concat(Modes.Base).Distinct().ToList(),brng));}
    foreach(var l in ros.Members){var st=ExpeditionRunDeckCatalog.GetStarterCardIds(cf,l.CharacterDefinitionId);var sv=st.Select((id,i)=>(i,Val(cf.PlayerCardCatalog.First(c=>c.DefinitionId==id)))).OrderBy(q=>q.Item2).ToList();var own=col.Where(c=>c.OwnerCharacterId==l.CharacterDefinitionId).OrderByDescending(c=>Val(c.Template)).Select(c=>c.Template).ToList();int k=0;foreach(var slot in new[]{7,8,9}.Concat(sv.Select(q=>q.i))){if(k>=own.Count)break;double cur=slot<7?sv.First(q=>q.i==slot).Item2:6;if(Val(own[k])<=cur)break;l.DeckCardIds[slot]=own[k].DefinitionId;k++;}res.upg+=k;}}
+  meta.DifficultyUnlocked=meta.DifficultySelected=int.Parse(Environment.GetEnvironmentVariable("DIFF")??"0");
   x.StartRun(ros,meta);
   if(x.Run.Party.Count!=3)throw new Exception("party "+x.Run.Party.Count+" "+string.Join(",",x.Run.Party.Select(p=>p.CharacterDefinitionId)));
   int guard=0;string lastPh="";try{while(guard++<6000){var run=x.Run;lastPh=run.Phase.ToString();if(run.Phase==ExpeditionPhase.RunComplete||run.Phase==ExpeditionPhase.RunFailed)break;

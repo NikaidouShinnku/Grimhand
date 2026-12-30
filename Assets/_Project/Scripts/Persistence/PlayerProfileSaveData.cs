@@ -32,6 +32,9 @@ namespace Grimhand.Persistence
         public string achievementSteamAccountId = "";
         /// <summary>已不使用；仅为兼容 v9 存档的签名格式保留。</summary>
         public int highestChapterUnlocked = 1;
+        // v10：深渊契约。新字段只能继续追加在末尾。
+        public int difficultyUnlocked;
+        public int difficultySelected;
     }
 
     [Serializable]

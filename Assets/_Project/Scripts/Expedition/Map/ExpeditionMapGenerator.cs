@@ -390,6 +390,29 @@ namespace Grimhand.Expedition.Map
             layer.Options.Add(CreateBossOption(layerNumber));
         }
 
+        /// <summary>把中途某层改成唯一的首领房，并接好前后连线。</summary>
+        public static void ForceBossGate(ExpeditionMapState map, int layerNumber)
+        {
+            var layer = map?.GetLayer(layerNumber);
+            if (layer == null)
+                return;
+
+            ForceBossLayer(map, layerNumber);
+            var next = map.GetLayer(layerNumber + 1);
+            for (var i = 0; next != null && i < next.Options.Count; i++)
+                layer.Options[0].NextIndices.Add(i);
+
+            var previous = map.GetLayer(layerNumber - 1);
+            if (previous == null)
+                return;
+
+            foreach (var option in previous.Options)
+            {
+                option.NextIndices.Clear();
+                option.NextIndices.Add(0);
+            }
+        }
+
         static ExpeditionMapOption CreateOption(
             ExpeditionNodeType type,
             int layer,

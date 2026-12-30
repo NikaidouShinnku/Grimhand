@@ -16,7 +16,7 @@ namespace Grimhand.Presentation.Camp
     [DisallowMultipleComponent]
     public sealed class PortalOverlayView : MonoBehaviour
     {
-        const int LayoutVersion = 10;
+        const int LayoutVersion = 11;
         const float ButtonHoverScale = 1.06f;
         const float LoadoutCardScale = 0.5f;
 
@@ -29,6 +29,7 @@ namespace Grimhand.Presentation.Camp
         };
         static readonly Vector4 ZoneLoadout = new(0.252f, 0.118f, 0.748f, 0.268f);
         static readonly Vector4 ZoneBack = new(0.055f, 0.035f, 0.215f, 0.125f);
+        static readonly Vector4 ZonePact = new(0.355f, 0.026f, 0.645f, 0.112f);
         // 开始远征：略左移并略放大
         static readonly Vector4 ZoneStart = new(0.748f, 0.028f, 0.938f, 0.138f);
 
@@ -44,6 +45,8 @@ namespace Grimhand.Presentation.Camp
         CampMetaState _meta;
         Action _onConfirm;
         Action _onClose;
+        Action<CampMetaState> _onMetaChanged;
+        PactSelectorView _pact;
 
         RectTransform _overlayRoot;
         Image _bgImage;
@@ -76,8 +79,10 @@ namespace Grimhand.Presentation.Camp
             CardVisualCatalogSO cardCatalog,
             Dictionary<string, CardDefinitionSO> definitions,
             Action onConfirm,
-            Action onClose)
+            Action onClose,
+            Action<CampMetaState> onMetaChanged)
         {
+            _onMetaChanged = onMetaChanged;
             _characterVisuals = characterVisuals;
             _uiIcons = uiIcons;
             _cardPrefab = cardPrefab;
@@ -104,6 +109,7 @@ namespace Grimhand.Presentation.Camp
             _overlayRoot.SetAsLastSibling();
             RebuildPartySlots();
             RebuildLoadout();
+            _pact.Bind(_meta);
         }
 
         public void Hide()
@@ -162,6 +168,8 @@ namespace Grimhand.Presentation.Camp
             BuildLoadoutArea();
             BuildBackButton();
             BuildStartButton();
+            _pact = PactSelectorView.Create(_overlayRoot, () => _onMetaChanged?.Invoke(_meta));
+            SetZone(_pact.GetComponent<RectTransform>(), ZonePact);
         }
 
         void BuildLoadoutArea()

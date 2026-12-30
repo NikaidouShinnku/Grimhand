@@ -76,7 +76,13 @@ def axe(tag):
         c={'sweep':(255,190,120,210),'aside':(150,190,230,200),'counter':(255,120,90,210),'feint':(200,200,210,150)}[tag]
         q.arc([2,2,29,29],{'sweep':190,'aside':120,'counter':300,'feint':20}[tag],{'sweep':350,'aside':250,'counter':90,'feint':160}[tag],fill=c,width=2);b.alpha_composite(im);im=b
     return im
+def hue(im,deg):
+    a=np.array(im.convert('RGBA'));h=np.array(Image.fromarray(a[...,:3]).convert('HSV')).astype(int)
+    h[...,0]=(h[...,0]+round(deg*256/360))%256
+    a[...,:3]=np.array(Image.fromarray(h.astype('uint8'),'HSV').convert('RGB'));return Image.fromarray(a)
 def icon(v):
+    if v.startswith('hue:'): # hue:<degrees>:<tile>
+        _,deg,v=v.split(':',2);im,f=icon(v);return hue(im,float(deg)),f
     if v.startswith('axe:'): return axe(v[4:]),True
     im=Image.open(RT+v).convert('RGBA')
     if v.startswith('gui/'):

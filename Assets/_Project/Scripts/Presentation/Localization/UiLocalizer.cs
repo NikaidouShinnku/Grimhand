@@ -218,25 +218,9 @@ namespace Grimhand.Presentation.Localization
                 if (sprite == null || sprite.texture == null)
                     continue;
 
-                var textureName = sprite.texture.name;
-                if (textureName is "gamemenu" or "escmenu")
-                    ApplyMenuButton(image, sprite.name);
-                else if (_patches.TryGetValue(textureName, out var patches))
+                if (_patches.TryGetValue(sprite.texture.name, out var patches))
                     ApplyPatches(image, sprite, patches);
             }
-        }
-
-        /// <summary>开始菜单 / 暂停菜单的按钮原图是英文，中文模式换成中文版。</summary>
-        void ApplyMenuButton(Image image, string spriteName)
-        {
-            var underscore = spriteName.LastIndexOf('_');
-            if (underscore < 0)
-                return;
-
-            var prefix = spriteName.StartsWith("esc") ? "esc_zh" : "menu_zh";
-            var chinese = GameLanguage.IsEnglish ? null : LoadArt(prefix + spriteName.Substring(underscore));
-            if (image.overrideSprite != (chinese != null ? chinese : image.sprite))
-                image.overrideSprite = chinese;
         }
 
         void ApplyPatches(Image image, Sprite sprite, List<ArtPatch> patches)

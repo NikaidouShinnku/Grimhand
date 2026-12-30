@@ -1,12 +1,12 @@
 fileFormatVersion: 2
-guid: 82428970f5dc1b53bc9328aff1193168
+guid: 8f7c2a1f37797dc0bb812f745818c4d9
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
     mipMapMode: 0
-    enableMipMap: 1
+    enableMipMap: 0
     sRGBTexture: 1
     linearTexture: 0
     fadeOut: 0
@@ -113,7 +113,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: d49016b6a33437590800000000000000
+    spriteID: 2d146b11e316aa0a0800000000000000
     internalID: 0
     vertices: []
     indices: 

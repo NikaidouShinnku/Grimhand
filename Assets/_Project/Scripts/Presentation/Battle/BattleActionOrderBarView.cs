@@ -561,6 +561,7 @@ namespace Grimhand.Presentation.Battle
             slot.ChipDisc.gameObject.SetActive(portrait != null);
             slot.ChipDisc.color = color;
             slot.ChipPortrait.sprite = portrait;
+            slot.ChipPortrait.material = MonsterVariantMaterials.Get(target.Variant);
             slot.ChipEdge.color = color;
             slot.ChipLabel.text = target.Name ?? "";
             slot.ChipLabel.color = target.Kind == ActionOrderTargetKind.Unknown && isGhost ? TriggerColor : UiSkin.Cream;

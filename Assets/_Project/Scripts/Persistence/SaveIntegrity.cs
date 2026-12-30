@@ -17,6 +17,8 @@ namespace Grimhand.Persistence
             var payload = CloneWithoutHash(dto);
             payload.integrityHash = "";
             var json = JsonUtility.ToJson(payload);
+            if(dto.saveVersion < 10)
+                json = System.Text.RegularExpressions.Regex.Replace(json, ",\"difficultyUnlocked\":-?\\d+,\"difficultySelected\":-?\\d+(?=})", "");
             // v9 追加的字段在最末尾，先去掉它，旧版签名才能对上。
             if(dto.saveVersion < 9)
                 json = System.Text.RegularExpressions.Regex.Replace(json, ",\"highestChapterUnlocked\":-?\\d+(?=})", "");

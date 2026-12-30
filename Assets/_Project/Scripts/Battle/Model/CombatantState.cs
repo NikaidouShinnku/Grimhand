@@ -98,6 +98,18 @@ namespace Grimhand.Battle.Model
         /// <summary>本回合首次受击闪避（巨翼蝙蝠）。</summary>
         public bool FirstHitDodgePending { get; set; } = true;
 
+        /// <summary>怪物变种：每回合一次的效果是否还没用掉。</summary>
+        public bool VariantHitPending { get; set; }
+
+        /// <summary>黄金变种的赏金还剩几回合。</summary>
+        public int BountyTurnsLeft { get; set; }
+
+        /// <summary>暗影变种落单后的强化是否已触发。</summary>
+        public bool VariantEnraged { get; set; }
+
+        /// <summary>深渊契约「首领余烬」是否已触发。</summary>
+        public bool SecondWindUsed { get; set; }
+
         /// <summary>本回合剩余时间无敌（幽灵隐身应对）。</summary>
         public bool InvulnerableRestOfTurn { get; set; }
 

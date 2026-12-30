@@ -53,6 +53,8 @@ namespace Grimhand.Expedition
             target.V09SandSpearExhaustCardsPlayed = source.V09SandSpearExhaustCardsPlayed;
             target.ChestRewardRevealed = source.ChestRewardRevealed;
             target.IsTrainingGround = source.IsTrainingGround;
+            target.Difficulty = source.Difficulty;
+            target.NewlyUnlockedDifficulty = source.NewlyUnlockedDifficulty;
             target.IsTutorialRun = source.IsTutorialRun;
             target.WasAbandoned = source.WasAbandoned;
             target.AchievementsDisabled = source.AchievementsDisabled;
@@ -385,7 +387,8 @@ namespace Grimhand.Expedition
             {
                 SourceLayer = source.SourceLayer,
                 EngraveSlotUsed = source.EngraveSlotUsed,
-                CampfireUsed = source.CampfireUsed
+                CampfireUsed = source.CampfireUsed,
+                UsedServices = source.UsedServices
             };
             foreach (var pair in source.Drafts)
             {

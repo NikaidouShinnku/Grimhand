@@ -372,7 +372,10 @@ namespace Grimhand.Presentation.Battle
                     var routeIndex = _onSelect != null && number == current ? FindRoute(run, i) : -1;
                     var visited = number <= map.NodesCompleted && layer.ChosenOptionIndex == i;
                     var here = _onSelect == null && number == current && reachable.Contains((number, i));
+                    var hidden = IsFogged(run, layer, current);
                     var node = CreateNode(option.NodeType, PositionOf(layer, i), routeIndex >= 0 || here);
+                    if (hidden)
+                        node.Icon.sprite = LoadIcon("node_fog");
                     node.Selectable = routeIndex >= 0;
                     node.Phase = i * 0.9f;
                     node.Icon.color = visited || routeIndex >= 0 || here
@@ -381,7 +384,7 @@ namespace Grimhand.Presentation.Battle
 
                     if (visited)
                         AddVisitedMark(node.Icon.rectTransform);
-                    WireNode(node, option, routeIndex);
+                    WireNode(node, hidden ? "迷雾" : BattleUiFormatters.DescribeNodeType(option.NodeType), routeIndex);
                     _nodes.Add(node);
                 }
             }
@@ -445,13 +448,19 @@ namespace Grimhand.Presentation.Battle
             image.raycastTarget = false;
         }
 
-        void WireNode(NodeVisual node, ExpeditionMapOption option, int routeIndex)
+        /// <summary>深渊契约「浓雾」：只看得清接下来两层是什么，首领除外。</summary>
+        static bool IsFogged(ExpeditionRunState run, ExpeditionMapLayer layer, int current) =>
+            DifficultyRules.Has(run.Difficulty, DifficultyRules.MapFog)
+            && !layer.IsBoss
+            && layer.LayerNumber >= current + DifficultyRules.FogVisibleLayers;
+
+        void WireNode(NodeVisual node, string label, int routeIndex)
         {
             var input = node.Icon.gameObject.AddComponent<NodeInput>();
             input.Hover = entered =>
             {
                 node.Hovered = entered;
-                ShowName(entered ? node : null, option.NodeType);
+                ShowName(entered ? node : null, label);
                 if (entered && node.Selectable)
                     GameAudioService.Instance?.PlayUiButtonHover();
             };
@@ -466,13 +475,13 @@ namespace Grimhand.Presentation.Battle
         }
 
         /// <summary>只写关卡类型，不预告里面有什么。</summary>
-        void ShowName(NodeVisual node, ExpeditionNodeType type)
+        void ShowName(NodeVisual node, string label)
         {
             _bubble.gameObject.SetActive(node != null);
             if (node == null)
                 return;
 
-            _bubbleText.text = BattleUiFormatters.DescribeNodeType(type);
+            _bubbleText.text = label;
             var above = node.Rect.sizeDelta.y * 0.62f + 8f;
             var ceiling = (_root.sizeDelta.y - FramePad * 2f) * 0.5f - _bubble.sizeDelta.y - 4f;
             var y = node.Rect.anchoredPosition.y + above;

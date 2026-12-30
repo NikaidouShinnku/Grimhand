@@ -72,6 +72,7 @@ namespace Grimhand.Persistence
         public bool achievementRelicEvolved;
         public bool isTrainingGround;
         public int achievementBattleStartConsumableCount;
+        public int difficulty;
     }
 
     [Serializable]
@@ -315,6 +316,7 @@ namespace Grimhand.Persistence
         public int sourceLayer;
         public bool engraveSlotUsed;
         public bool campfireUsed;
+        public int usedServices;
         public ExpeditionCardAltarMemberDraftSaveData[] drafts = Array.Empty<ExpeditionCardAltarMemberDraftSaveData>();
     }
 

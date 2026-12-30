@@ -89,8 +89,13 @@ namespace Grimhand.Presentation.Battle
                 for (var i = 1; i < Generator.lineCount; i++)
                 {
                     var start = Generator.lines[i].startCharIdx;
-                    if (start < 2 || start >= value.Length || closing.IndexOf(value[start]) < 0
+                    if (start < 2 || start >= value.Length
                         || value[start - 1] is '\n' or '>' || value[start - 2] == '\n')
+                        continue;
+
+                    // “10HP” 这类连写也不能被换行拆成两截
+                    var splitsWord = IsWordChar(value[start]) && IsWordChar(value[start - 1]);
+                    if (!splitsWord && closing.IndexOf(value[start]) < 0)
                         continue;
 
                     at = start - 1;

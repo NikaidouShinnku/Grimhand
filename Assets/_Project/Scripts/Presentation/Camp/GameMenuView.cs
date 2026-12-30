@@ -10,15 +10,12 @@ namespace Grimhand.Presentation.Camp
     [DisallowMultipleComponent]
     public sealed class GameMenuView : MonoBehaviour
     {
-        const float StartButtonTargetWidth = 420f;
-        const float ButtonSpacing = 10f;
-
         [SerializeField] BattleUiIconCatalogSO uiIcons;
 
         bool _built;
         RectTransform _root;
         CampConfirmPromptView _abandonConfirm;
-        Button _continueButton;
+        MenuPlateButton _continueButton;
         Action _onStart;
         Action _onAbandonAndStart;
         Action _onContinue;
@@ -53,7 +50,7 @@ namespace Grimhand.Presentation.Camp
             _root.gameObject.SetActive(true);
             transform.SetAsLastSibling();
             if (_continueButton != null)
-                _continueButton.interactable = canContinue;
+                _continueButton.Interactable = canContinue;
         }
 
         public bool IsOpen => _root != null && _root.gameObject.activeSelf;
@@ -97,35 +94,16 @@ namespace Grimhand.Presentation.Camp
             if (bg.sprite == null)
                 bg.color = new Color(0.04f, 0.05f, 0.08f, 1f);
 
-            var sprites = ResolveMenuSprites();
-            var startWidth = sprites[0] != null ? sprites[0].rect.width : 179f;
-
             // 右侧留白竖排，避免挡住左侧角色与 Logo
-            var buttonColumn = CampUiRuntime.CreateRect("MenuButtons", _root).GetComponent<RectTransform>();
-            buttonColumn.anchorMin = new Vector2(0.78f, 0.42f);
-            buttonColumn.anchorMax = new Vector2(0.78f, 0.42f);
-            buttonColumn.pivot = new Vector2(0.5f, 0.5f);
-            buttonColumn.anchoredPosition = Vector2.zero;
-
-            var layout = buttonColumn.gameObject.AddComponent<VerticalLayoutGroup>();
-            layout.spacing = ButtonSpacing;
-            layout.childAlignment = TextAnchor.MiddleCenter;
-            layout.childControlWidth = false;
-            layout.childControlHeight = false;
-            layout.childForceExpandWidth = false;
-            layout.childForceExpandHeight = false;
-
-            CreateSpriteButton(buttonColumn, sprites[0], startWidth, OnStartClicked);
-            _continueButton = CreateSpriteButton(buttonColumn, sprites[1], startWidth, () =>
+            var column = MenuPlateButton.CreateColumn(_root, new Vector2(0.78f, 0.42f), 4);
+            MenuPlateButton.Create(column, "btn_gold_wide", "开始冒险", OnStartClicked);
+            _continueButton = MenuPlateButton.Create(column, "btn_steel_wide", "继续远征", () =>
             {
                 Hide();
                 _onContinue?.Invoke();
             });
-            CreateSpriteButton(buttonColumn, sprites[2], startWidth, () => _onSettings?.Invoke());
-            CreateSpriteButton(buttonColumn, sprites[3], startWidth, () => _onQuit?.Invoke());
-
-            LayoutRebuilder.ForceRebuildLayoutImmediate(buttonColumn);
-            buttonColumn.sizeDelta = new Vector2(buttonColumn.sizeDelta.x, layout.preferredHeight);
+            MenuPlateButton.Create(column, "btn_steel_wide", "设置", () => _onSettings?.Invoke());
+            MenuPlateButton.Create(column, "btn_ember_wide", "退出游戏", () => _onQuit?.Invoke());
 
             BuildLanguageSwitch();
             BuildAbandonConfirm();
@@ -167,7 +145,7 @@ namespace Grimhand.Presentation.Camp
 
         void OnStartClicked()
         {
-            if (_continueButton != null && _continueButton.interactable)
+            if (_continueButton != null && _continueButton.Interactable)
             {
                 ShowAbandonConfirm();
                 return;
@@ -203,50 +181,6 @@ namespace Grimhand.Presentation.Camp
         void HideAbandonConfirm()
         {
             _abandonConfirm?.Hide();
-        }
-
-        Sprite[] ResolveMenuSprites()
-        {
-            if (uiIcons?.GameMenuButtons != null && uiIcons.GameMenuButtons.Length >= 4)
-                return uiIcons.GameMenuButtons;
-
-            Debug.LogWarning("[GameMenu] 未绑定 GameMenuButtons。请执行 Grimhand → Content → Refresh UI Visual Catalogs。");
-            return new Sprite[4];
-        }
-
-        static Button CreateSpriteButton(Transform parent, Sprite sprite, float startSpriteWidth, Action onClick)
-        {
-            var img = CampUiRuntime.CreateImage(sprite != null ? sprite.name : "MenuButton", parent, Color.white);
-            img.sprite = sprite;
-            img.preserveAspect = true;
-            img.type = Image.Type.Simple;
-            img.raycastTarget = true;
-
-            var width = sprite != null
-                ? StartButtonTargetWidth * (sprite.rect.width / startSpriteWidth)
-                : StartButtonTargetWidth;
-            var height = sprite != null
-                ? width * (sprite.rect.height / sprite.rect.width)
-                : 52f;
-
-            var rt = img.rectTransform;
-            rt.sizeDelta = new Vector2(width, height);
-
-            var layoutElement = img.gameObject.AddComponent<LayoutElement>();
-            layoutElement.preferredWidth = width;
-            layoutElement.preferredHeight = height;
-
-            var btn = img.gameObject.AddComponent<Button>();
-            btn.targetGraphic = img;
-            var colors = btn.colors;
-            colors.normalColor = Color.white;
-            colors.highlightedColor = new Color(1.08f, 1.08f, 1.08f, 1f);
-            colors.pressedColor = new Color(0.82f, 0.82f, 0.82f, 1f);
-            colors.disabledColor = new Color(0.42f, 0.42f, 0.42f, 0.65f);
-            btn.colors = colors;
-            btn.onClick.AddListener(() => onClick?.Invoke());
-            UiAudioHooks.WireButton(btn, menuStyle: true);
-            return btn;
         }
     }
 }

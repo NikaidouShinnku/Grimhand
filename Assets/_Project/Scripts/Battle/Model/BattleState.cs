@@ -93,6 +93,9 @@ namespace Grimhand.Battle.Model
         /// <summary>本场战斗中已死亡的鼠人数量（含召唤鼠）；用于鼠群狂怒全局叠层。</summary>
         public int RatDeathsThisBattle { get; set; }
 
+        /// <summary>及时击杀黄金变种得到的额外金币，胜利后并入奖励。</summary>
+        public int VariantGoldEarned { get; set; }
+
         public int MiracleLeafRevivesRemaining { get; set; }
         public bool JadeDaggerFirstKillConsumed { get; set; }
         public bool TeamFirstHitReductionPending { get; set; } = true;

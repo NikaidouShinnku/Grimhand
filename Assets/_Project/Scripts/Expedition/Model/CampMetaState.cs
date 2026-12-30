@@ -9,6 +9,9 @@ namespace Grimhand.Expedition.Model
         public Dictionary<string, CharacterMetaProgress> Characters { get; } = new();
         public bool BerserkerUnlocked { get; set; }
         public bool LichUnlocked { get; set; }
+        /// <summary>已解锁的最高深渊契约等级；0 表示还没打通过全程。</summary>
+        public int DifficultyUnlocked { get; set; }
+        public int DifficultySelected { get; set; }
 
         public CharacterMetaProgress GetOrCreate(string characterId)
         {

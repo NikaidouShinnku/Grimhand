@@ -37,6 +37,7 @@ P['h']=(176,58,44);P['y']=(250,204,84);P['o']=(206,140,40)
 crown=["y..y...y...y..y","yy.yy.yyy.yy.yy","yyyyyyyyyyyyyyy","yryyyryyyryyyry","ooooooooooooooo"]
 Q=["..yyyyy..",".yyyyyyy.","yyy...yyy","yy.....yy","......yyy",".....yyy.","....yyy..","...yyy...","...yy....",".........","...yy....","...yy...."]
 F=[".......f.......","......ff.......","...f..fff..f...","..ff.ffff.ff...","..fffeeefffff..",".fffeeeeeefff..",".ffeeeeeeeeff..",".ffeewwwweeff..",".ffeewwwweeff..","..ffewwwweff...","l..ffeeeeff..l.","lll.ffffff.lll.","..llllllllll...",".lll.llll.lll..","ll....ll....ll."]
+FOG=[".www....www...","wwwww..wwwww..","g..wwwwww..www","....wwww....ww","..............",".ggg....ggg...","ggggg..ggggg..","d..gggggg..ggg","....gggg....gg","..............","..dd....dd....",".dddddddddddd.","....dd...dd..."]
 FP={'f':(226,76,34),'e':(250,164,52),'w':(255,238,170),'l':(118,74,44)}
 ch=Image.open('/home/claude/w/art/Assets/The Grimhands Asset/icon/treasure_chest_closed.png').convert('RGBA')
 co=Image.open('/home/claude/w/art/Assets/The Grimhands Asset/icon/coin.png').convert('RGBA')
@@ -47,6 +48,7 @@ S={'combat':(fit(x,28),(168,158,150),(110,44,40)),
 'event':(bmp(Q,P,2),(214,168,72),(96,74,150)),
 'shop':(native(co,26),(224,178,70),(120,92,40)),
 'shrine':(bmp(F,FP,1).resize((22,22),Image.NEAREST),(226,120,60),(120,60,34)),
+'fog':(bmp(FOG,{'w':(176,178,196),'g':(120,122,146),'d':(82,82,106)},2),(112,110,126),(52,54,74)),
 'treasure':(native(ch,28),(120,190,190),(40,96,100))}
 for k,(sy,r,b) in S.items(): (medal(sy,r,b,size=31,scale=6) if k=='elite' else medal(sy,r,b)).save(D+f'node_{k}.png')
 b=bmp(crown+SK,P,2);medal(b,(214,54,44),(130,20,26),size=62,scale=4).save(D+'node_boss.png')

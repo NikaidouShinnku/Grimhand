@@ -1265,6 +1265,8 @@ namespace Grimhand.Battle
                 MinionTraitRules.RefreshLowHpSpeed(_state, combatant);
 
             ApplyBattleStartRelicEffects(config.RunModifiers);
+            MonsterVariantRules.ProcessTurnStart(_state);
+            DifficultyTraitRules.OnBattleStart(_state, _events);
 
             foreach (var combatant in _state.Combatants)
             {
@@ -1388,6 +1390,7 @@ namespace Grimhand.Battle
                 CardType = template.CardType,
                 DisplayName = template.DisplayName,
                 UpgradeLevel = template.UpgradeLevel,
+                OwnerVariant = MonsterVariantCatalog.Of(_state.GetCombatant(ownerCombatantId ?? "")),
                 IsUsable = true
             };
             foreach (var action in template.Actions)

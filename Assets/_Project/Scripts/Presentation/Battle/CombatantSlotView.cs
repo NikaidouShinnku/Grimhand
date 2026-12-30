@@ -61,6 +61,7 @@ namespace Grimhand.Presentation.Battle
         [SerializeField] Text slotLabel;
         [SerializeField] Text bodyText;
         [SerializeField] Text nameText;
+        Color? _nameColor;
         [SerializeField] UnitStatsRowView statsRow;
         [SerializeField] Button selectButton;
         [SerializeField] TeamSide team;
@@ -961,6 +962,7 @@ namespace Grimhand.Presentation.Battle
                 {
                     _portraitView?.Bind(visuals, portraitImage, portraitRoot, transform as RectTransform, team);
                     _portraitView?.SetIdentity(unit.Id, unit.CharacterDefinitionId, displayAlive, team);
+                    _portraitView?.SetVariant(MonsterVariantCatalog.Of(unit));
                     if (_portraitView == null || (!_portraitView.IsIdleLoopActive && !_portraitView.IsAwayFromHome))
                         _portraitView?.RecaptureHomeIfIdle();
 
@@ -1023,7 +1025,14 @@ namespace Grimhand.Presentation.Battle
             }
 
             if (nameText != null)
+            {
                 nameText.text = unit == null ? "" : BattleUiFormatters.FormatCombatantDisambiguatedName(state, unit);
+                _nameColor ??= nameText.color;
+                var variant = MonsterVariantCatalog.Of(unit);
+                nameText.color = variant == MonsterVariant.None
+                    ? _nameColor.Value
+                    : MonsterVariantMaterials.NameColor(variant);
+            }
 
             if (statsRow == null)
                 statsRow = GetComponentInChildren<UnitStatsRowView>(true);

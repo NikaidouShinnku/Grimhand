@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using Grimhand.Battle.Model;
+using Grimhand.Battle.Rules;
 using Grimhand.Content;
 using UnityEngine;
 using UnityEngine.UI;
@@ -52,6 +53,7 @@ namespace Grimhand.Presentation.Battle
         Text _damageFloater;
         PortraitImpactEffect _impact;
         static Material _whiteFlashMaterial;
+        Material _variantMaterial;
         float _floaterPunch = 1f;
 
         public bool IsAnimating => _isAnimating;
@@ -174,6 +176,18 @@ namespace Grimhand.Presentation.Battle
             }
         }
 
+        /// <summary>怪物变种的上色；普通单位传 None 恢复原色。</summary>
+        public void SetVariant(MonsterVariant variant)
+        {
+            var material = MonsterVariantMaterials.Get(variant);
+            if (_variantMaterial == material)
+                return;
+
+            _variantMaterial = material;
+            if (portraitImage != null)
+                portraitImage.material = material;
+        }
+
         /// <summary>
         /// 放弃远征 / 隐藏战斗 UI 时协程会被掐断，必须同步清掉演出 flag，
         /// 否则 IsAnimating/IsAwayFromHome 会永久为 true，立绘与 idle 卡死在旧角色。
@@ -182,7 +196,7 @@ namespace Grimhand.Presentation.Battle
         {
             _impact?.ResetMotion();
             if (portraitImage != null)
-                portraitImage.material = null;
+                portraitImage.material = _variantMaterial;
             if (_idleRoutine != null)
             {
                 StopCoroutine(_idleRoutine);
@@ -625,7 +639,7 @@ namespace Grimhand.Presentation.Battle
             portraitImage.material = _whiteFlashMaterial;
             yield return BattlePresentationSpeed.Wait(WhiteFlashDuration);
             if (portraitImage != null && portraitImage.material == _whiteFlashMaterial)
-                portraitImage.material = null;
+                portraitImage.material = _variantMaterial;
         }
 
         void ShowDeathPoseImmediate()

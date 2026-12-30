@@ -23,6 +23,10 @@ namespace Grimhand.Expedition
 
         public const int GhostQueenPercent = 82;
 
+        /// <summary>深渊契约「宿敌」：在海渊半路再次出现的旧首领。</summary>
+        public const int ReturningBossHpPercent = 190;
+        public const int ReturningBossDamagePercent = 128;
+
         public static void Apply(CombatantConfig combatant, int floor, BattleRng rng, bool isBossBattle = false,
             bool linearGrowth = true)
         {
@@ -32,6 +36,12 @@ namespace Grimhand.Expedition
             var chapter = ExpeditionRegionRules.ChapterOf(floor) - 1;
             var hpPercent = (isBossBattle ? BossHpPercent : ChapterHpPercent)[chapter];
             var damagePercent = (isBossBattle ? BossDamagePercent : ChapterDamagePercent)[chapter];
+
+            if (isBossBattle && ExpeditionRegionRules.IsAbyssLayer(floor) && floor < ExpeditionRegionRules.AbyssBossLayer)
+            {
+                hpPercent = ReturningBossHpPercent;
+                damagePercent = ReturningBossDamagePercent;
+            }
 
             // 幽灵女王自带召唤与激怒，同样系数下明显强于骷髅王，单独压低。
             if (isBossBattle && combatant.CharacterDefinitionId == GhostQueenBossEncounterBuilder.CharacterId)

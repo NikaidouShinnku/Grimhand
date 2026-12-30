@@ -2675,3 +2675,66 @@ HP归零时恢复25%HP，每场限1次	Restores 25% HP on reaching 0 HP. Once pe
 还有一场远征没有完成。	You have an unfinished expedition.
 经验按已攻略的层数结算，	XP counts every layer cleared.
 金币全部带回营地。	All gold goes back to camp.
+赤焰{}	Blazing {}
+寒霜{}	Frost {}
+剧毒{}	Venomous {}
+黄金{}	Golden {}
+磐石{}	Stone {}
+暗影{}	Shadow {}
+赤焰变种	Blazing Variant
+每回合第一次打掉英雄生命时，使其获得1层灼烧（2回合）。	Its first hit each turn that costs a hero HP applies 1 Burn (2 turns).
+寒霜变种	Frost Variant
+每回合第一次打掉英雄生命时，使其获得2层减速（2回合）。	Its first hit each turn that costs a hero HP applies 2 Slow (2 turns).
+剧毒变种	Venomous Variant
+死亡时毒雾炸开，所有英雄获得3层中毒（2回合）。	Bursts into toxic mist on death: all heroes gain 3 Poison (2 turns).
+黄金变种	Golden Variant
+前3回合内将其击杀，胜利时额外获得20金币。	Kill it within the first 3 turns to earn 20 extra gold on victory.
+磐石变种	Stone Variant
+每回合第一次受到的伤害减半。	The first damage it takes each turn is halved.
+暗影变种	Shadow Variant
+同伴全部倒下后，获得40%增伤和3层加速。	Once its allies are all dead, it gains 40% damage and 3 Haste.
+伏击	Ambush
+战斗第一回合速度+3。	+3 Speed on the first turn of battle.
+首领余烬	Boss Embers
+生命首次低于一半时，清除自身减益并获得护甲。	The first time it falls below half HP, it clears its debuffs and gains Block.
+首次受伤减半	First hit halved
+落单狂暴	Last one standing
+赏金剩 {} 回合	Bounty: {} turns left
+迷雾	Fog
+第 {} / {} 层 · 契约 {}	Layer {} / {} · Pact {}
+普通远征	Normal Expedition
+不附加任何契约	No pact active
+深渊契约 {}	Abyss Pact {}
+带回营地的金币 +{}%	Gold brought home +{}%
+深渊契约 {} 已解锁：{}	Abyss Pact {} unlocked: {}
+异色遍野	Motley Horde
+从第 2 层起，每场普通战斗至少有一只变种怪物。	From layer 2, every normal battle has at least one variant monster.
+{}. 异色遍野：从第 2 层起，每场普通战斗至少有一只变种怪物。{}	{}. Motley Horde: from layer 2, every normal battle has a variant.{}
+精英战的第一回合，敌人速度 +3。	Enemies have +3 Speed on the first turn of elite fights.
+{}. 伏击：精英战的第一回合，敌人速度 +3。{}	{}. Ambush: enemies have +3 Speed on the first turn of elite fights.{}
+旧日诅咒	Old Curse
+出发时，牌库里混入一张「混沌之触」。	You set out with a Chaos Touch curse in your deck.
+{}. 旧日诅咒：出发时，牌库里混入一张「混沌之触」。{}	{}. Old Curse: you set out with a Chaos Touch curse in your deck.{}
+浓雾	Thick Fog
+地图只显示前方两层的关卡类型，首领除外。	The map only shows room types for the next two layers, bosses aside.
+{}. 浓雾：地图只显示前方两层的关卡类型，首领除外。{}	{}. Thick Fog: room types show only two layers ahead, bosses aside.{}
+精锐异变	Mutated Elites
+精英战必定出现变种，胜利金币增加一半。	Elite fights always have a variant and pay half again as much gold.
+{}. 精锐异变：精英战必定出现变种，胜利金币增加一半。{}	{}. Mutated Elites: elite fights always have a variant; +50% gold.{}
+残破祭坛	Broken Altars
+每座祭坛只能使用两种服务。	Each altar offers only two kinds of service.
+{}. 残破祭坛：每座祭坛只能使用两种服务。{}	{}. Broken Altars: each altar offers only two kinds of service.{}
+首领生命首次低于一半时，清除减益并获得护甲。	Bosses clear their debuffs and gain Block on first falling below half HP.
+{}. 首领余烬：首领生命首次低于一半时，清除减益并获得护甲。{}	{}. Boss Embers: below half HP, bosses clear debuffs and gain Block once.{}
+诡诈	Deceit
+敌人每回合多隐藏一个意图。	Enemies hide one more intent each turn.
+{}. 诡诈：敌人每回合多隐藏一个意图。{}	{}. Deceit: enemies hide one more intent each turn.{}
+旧伤	Old Wounds
+英雄每次倒下，本次远征的最大生命减少 10%。	Each time a hero falls, they lose 10% max HP for this run.
+{}. 旧伤：英雄每次倒下，本次远征的最大生命减少 10%。{}	{}. Old Wounds: a hero who falls loses 10% max HP for this run.{}
+宿敌	Old Foe
+海渊第 38 层，一名旧日首领拦在路上。	On layer 38 of the Abyss, a former boss bars the way.
+{}. 宿敌：海渊第 38 层，一名旧日首领拦在路上。{}	{}. Old Foe: a former boss bars the way on layer 38.{}
+残破祭坛：还能使用 {} 种服务	Broken altar: {} more kinds of service
+残破祭坛：力量已经耗尽	Broken altar: its power is spent
+这座祭坛的力量已经耗尽。	This altar's power is spent.

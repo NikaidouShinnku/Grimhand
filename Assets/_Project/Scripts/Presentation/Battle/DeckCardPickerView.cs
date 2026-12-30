@@ -62,12 +62,12 @@ namespace Grimhand.Presentation.Battle
             _rows = rowsGo.GetComponent<RectTransform>();
             Stretch(_rows, new Vector2(0f, 0.13f), new Vector2(1f, 0.88f));
 
-            CreateButton("返回", -190f, _icons != null ? _icons.UiButton3 : null, () =>
+            CreateButton("返回", -190f, _icons != null ? _icons.UiButton2 : null, () =>
             {
                 Hide();
                 _onCancel?.Invoke();
             }, out _);
-            _confirm = CreateButton("移除", 190f, _icons != null ? _icons.UiButton2 : null, () =>
+            _confirm = CreateButton("移除", 190f, _icons != null ? _icons.UiButton3 : null, () =>
             {
                 if (string.IsNullOrEmpty(_selectedKey))
                     return;

@@ -100,10 +100,18 @@ namespace Grimhand.Presentation.Battle
                 if (at < 0)
                     break;
 
+                // 数字和英文单词不从中间断开
+                while (at > 1 && IsWordChar(value[at]) && IsWordChar(value[at - 1]))
+                    at--;
+                if (value[at - 1] == '\n')
+                    break;
+
                 value = value.Insert(at, "\n");
             }
 
             return value;
         }
+
+        static bool IsWordChar(char c) => c < 128 && (char.IsLetterOrDigit(c) || c is '+' or '-' or '.');
     }
 }

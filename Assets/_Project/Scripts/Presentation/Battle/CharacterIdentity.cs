@@ -17,8 +17,8 @@ namespace Grimhand.Presentation.Battle
             [TalentCatalog.KnightId] = new Color32(46, 104, 188, 255),
             [TalentCatalog.MageId] = new Color32(196, 138, 26, 255),
             [TalentCatalog.RangerId] = new Color32(178, 28, 62, 255),
-            [TalentCatalog.SnakeQueenId] = new Color32(38, 134, 58, 255),
-            [TalentCatalog.LichQueenId] = new Color32(122, 70, 196, 255),
+            [TalentCatalog.SnakeQueenId] = new Color32(124, 62, 190, 255),
+            [TalentCatalog.LichQueenId] = new Color32(18, 146, 130, 255),
             [TalentCatalog.BerserkerId] = new Color32(208, 88, 22, 255)
         };
 

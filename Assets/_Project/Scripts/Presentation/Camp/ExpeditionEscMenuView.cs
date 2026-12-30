@@ -178,7 +178,7 @@ namespace Grimhand.Presentation.Camp
 
             _forfeitConfirm.Show(
                 "放弃当前远征？",
-                "放弃后将按攻略层数结算局外经验，并同步尚未入账的局外金币。\n当前远征进度将丢失，无法继续本局。",
+                "经验按已攻略的层数结算，\n金币全部带回营地。\n本次远征到此结束。",
                 "取消",
                 "确认放弃",
                 onCancel: null,

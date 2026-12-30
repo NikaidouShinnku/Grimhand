@@ -277,7 +277,7 @@ namespace Grimhand.Presentation.Camp
                     $"花费金币将军营收藏上限 +5（当前 {_profile.CollectionCapacity}/{CampCollectionState.MaxCapacity}）。";
             }
 
-            var hint = CampUiRuntime.CreateText(rowGo.transform, hintText, 16, FontStyle.Normal, TextAnchor.UpperLeft);
+            var hint = CampUiRuntime.CreateText(rowGo.transform, hintText, 19, FontStyle.Normal, TextAnchor.UpperLeft);
             SetZone(hint.rectTransform, RowDesc);
             hint.color = BodyText;
             hint.raycastTarget = false;

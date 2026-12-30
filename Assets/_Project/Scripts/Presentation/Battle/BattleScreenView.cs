@@ -2483,7 +2483,7 @@ namespace Grimhand.Presentation.Battle
                 titleRt.offsetMin = Vector2.zero;
                 titleRt.offsetMax = Vector2.zero;
                 runEndTitleText.alignment = TextAnchor.MiddleCenter;
-                runEndTitleText.fontSize = 36;
+                runEndTitleText.fontSize = 44;
                 runEndTitleText.fontStyle = FontStyle.Bold;
                 runEndTitleText.color = new Color(0.96f, 0.92f, 0.78f, 1f);
             }
@@ -2496,7 +2496,7 @@ namespace Grimhand.Presentation.Battle
                 bodyRt.offsetMin = Vector2.zero;
                 bodyRt.offsetMax = Vector2.zero;
                 runEndBodyText.alignment = TextAnchor.MiddleCenter;
-                runEndBodyText.fontSize = 20;
+                runEndBodyText.fontSize = 26;
                 runEndBodyText.color = new Color(0.90f, 0.86f, 0.78f, 1f);
             }
 

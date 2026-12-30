@@ -255,7 +255,7 @@ namespace Grimhand.Presentation.Camp
         {
             escMenu?.Hide();
             campScreen?.Show(_profile.AccountGold);
-            campScreen?.SetHeroes(_roster, battleController.CharacterVisualCatalog);
+            RefreshCampHeroes();
             championCamp?.Hide();
             talentCamp?.Hide();
             portalOverlay?.Hide();
@@ -773,13 +773,19 @@ namespace Grimhand.Presentation.Camp
                 return;
 
             campScreen?.Show(_profile.AccountGold);
+            RefreshCampHeroes();
         }
+
+        /// <summary>营地里站着的就是当前编队。</summary>
+        void RefreshCampHeroes() =>
+            campScreen?.SetHeroes(_roster, battleController.CharacterVisualCatalog);
 
         void OnRosterSaved(CampRosterState roster)
         {
             _roster = roster;
             _profile.Roster = roster;
             battleController.SetCampRoster(_roster);
+            RefreshCampHeroes();
             SaveProfile();
         }
 

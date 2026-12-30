@@ -36,8 +36,8 @@ namespace Grimhand.Presentation.Battle
 
         const float ExpeditionPanelWidth = 320f;
         const float ExpeditionPanelHeight = 84f;
-        const float PlanningActionsWidth = 360f;
-        const float PlanningActionsHeight = 112f;
+        const float PlanningActionsWidth = 404f;
+        const float PlanningActionsHeight = 116f;
         const float PlanningActionButtonWidth = PlanningActionButtonStyle.DefaultWidth;
         const float PlanningActionsAboveIntentGap = 10f;
 

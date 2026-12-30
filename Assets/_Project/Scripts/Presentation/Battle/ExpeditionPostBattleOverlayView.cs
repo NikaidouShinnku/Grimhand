@@ -17,24 +17,24 @@ namespace Grimhand.Presentation.Battle
     [DisallowMultipleComponent]
     public sealed class ExpeditionPostBattleOverlayView : MonoBehaviour
     {
-        const int LayoutVersion = 12;
+        const int LayoutVersion = 13;
         const float DoorWidth = 286f;
         const float DoorHeight = 364f;
         const float DoorLabelHeight = 36f;
         // 门框中心距加大，整组仍居中
         const float DoorSpacing = 400f;
-        const float RewardCardScale = 0.68f;
-        const float RewardCardSpacing = 200f;
-        const float RewardIconSpacing = 200f;
-        const float RewardPlateWidth = 168f;
-        const float RewardPlateHeight = 236f;
+        const float RewardCardScale = 0.92f;
+        const float RewardCardSpacing = 268f;
+        const float RewardIconSpacing = 268f;
+        const float RewardPlateWidth = 228f;
+        const float RewardPlateHeight = 320f;
         const float SkipButtonWidth = 280f;
         // button6 原生 512×216
         const float Button6Aspect = 512f / 216f;
         const float DoorHoverScale = 1.16f;
         const float ChestRevealDelaySeconds = 1f;
-        const float ChestArtWidth = 280f;
-        const float ChestArtHeight = 240f;
+        const float ChestArtWidth = 400f;
+        const float ChestArtHeight = 343f;
         static readonly Color PathTitleColor = new(0.90f, 0.78f, 0.42f, 1f);
         static readonly Color HeaderGold = new(0.95f, 0.85f, 0.55f, 1f);
         static readonly Color ButtonLabel = new(0.96f, 0.92f, 0.78f, 1f);
@@ -263,10 +263,10 @@ namespace Grimhand.Presentation.Battle
             headerRt.anchorMin = new Vector2(0.5f, 1f);
             headerRt.anchorMax = new Vector2(0.5f, 1f);
             headerRt.pivot = new Vector2(0.5f, 1f);
-            headerRt.anchoredPosition = new Vector2(0f, -36f);
+            headerRt.anchoredPosition = new Vector2(0f, -160f);
             headerRt.sizeDelta = new Vector2(900f, 48f);
             _headerText = headerGo.GetComponent<Text>();
-            StyleText(_headerText, 28, TextAnchor.MiddleCenter);
+            StyleText(_headerText, 36, TextAnchor.MiddleCenter);
             _headerText.color = HeaderGold;
 
             _location = new ExpeditionLocationPlate(_root, _icons);
@@ -1095,7 +1095,7 @@ namespace Grimhand.Presentation.Battle
             nameRt.offsetMin = Vector2.zero;
             nameRt.offsetMax = Vector2.zero;
             var nameText = nameGo.GetComponent<Text>();
-            StyleText(nameText, 16, TextAnchor.MiddleCenter);
+            StyleText(nameText, 21, TextAnchor.MiddleCenter);
             nameText.text = relic?.DisplayName ?? relicId ?? "遗物";
 
             var btn = go.GetComponent<Button>();
@@ -1303,7 +1303,7 @@ namespace Grimhand.Presentation.Battle
             }
 
             var text = labelGo.GetComponent<Text>();
-            StyleText(text, icon != null ? 16 : 18, TextAnchor.MiddleCenter);
+            StyleText(text, icon != null ? 21 : 23, TextAnchor.MiddleCenter);
             text.text = label;
 
             var btn = go.GetComponent<Button>();

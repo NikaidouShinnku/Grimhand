@@ -420,7 +420,7 @@ namespace Grimhand.Presentation.Battle
             StretchBand(titleText.rectTransform, 0.42f, 0.62f);
             titleText.color = TextMain;
 
-            var descText = CreateStaticText(visualGo, desc, 14, FontStyle.Normal, TextAnchor.UpperCenter);
+            var descText = CreateStaticText(visualGo, desc, 17, FontStyle.Normal, TextAnchor.UpperCenter);
             StretchBand(descText.rectTransform, 0.06f, 0.40f);
             descText.color = TextMuted;
             descText.horizontalOverflow = HorizontalWrapMode.Wrap;
@@ -922,7 +922,7 @@ namespace Grimhand.Presentation.Battle
             StretchBand(titleText.rectTransform, 0.58f, 0.88f);
             titleText.color = TextMain;
 
-            var descText = CreateStaticText(go, desc, 16, FontStyle.Normal, TextAnchor.UpperCenter);
+            var descText = CreateStaticText(go, desc, 18, FontStyle.Normal, TextAnchor.UpperCenter);
             StretchBand(descText.rectTransform, 0.10f, 0.56f);
             descText.color = TextMuted;
             descText.horizontalOverflow = HorizontalWrapMode.Wrap;

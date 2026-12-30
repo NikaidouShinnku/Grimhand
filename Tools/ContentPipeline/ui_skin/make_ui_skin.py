@@ -133,3 +133,35 @@ dd.arc((4,1,13,14),180,360,fill=(214,196,160,255),width=2);dd.line((4,7,4,10),fi
 dd.rectangle((2,9,15,17),fill=(206,158,78,255));dd.line((2,9,15,9),fill=(250,218,140,255));dd.line((2,17,15,17),fill=(130,84,36,255))
 dd.rectangle((8,11,9,14),fill=(48,28,16,255))
 o=Image.new('RGBA',lk.size);o.paste((16,10,10,255),(0,0),lk.split()[3].filter(ImageFilter.MaxFilter(3)));o.alpha_composite(lk);o.save(SK+'/lock.png')
+
+# ---- 六角按钮：取自 prompt_plate 自带的两枚按钮，缩短中段，做成钢灰 / 余烬红 / 古铜三色 ----
+pp=op(UI+'prompt_plate.png')
+def hexbtn(x0):
+    b=pp.crop((x0,801,x0+474,931));m=Image.new('L',(474*4,130*4),0)
+    pts=[(1,64),(32,1),(442,1),(472,64),(441,127),(33,127)]
+    ImageDraw.Draw(m).polygon([(x*4,y*4) for x,y in pts],fill=255);b.putalpha(m.resize(b.size,Image.LANCZOS));return b
+def tone(b,f):
+    o=b.copy();p=o.load()
+    for y in range(o.height):
+        for x in range(o.width):
+            r,g,bb,a=p[x,y]
+            if a:p[x,y]=tuple(max(0,min(255,int(v))) for v in f(r,g,bb,(r+g+bb)/3))+(a,)
+    return o
+steel=tone(hexbtn(204),lambda r,g,b,l:(l*1.22+4,l*1.16+3,l*1.34+8))
+ember=tone(hexbtn(726),lambda r,g,b,l:(r*1.12,g*1.02,b*1.05))
+gold=tone(hexbtn(204),lambda r,g,b,l:(l*(1.3+l/260)+16,l*(1+l/330)+9,l*(.52+l/600)+3))
+def short(b,w=336,H=196):
+    # 画布比例沿用旧按钮（约 1.75:1），按钮本体居中，旧布局不用改
+    F=60;L=(w+F)//2;y=(H-b.height)//2;o=Image.new('RGBA',(w+4,H));o.paste(b.crop((0,0,L,b.height)),(2,y));r=b.crop((b.width-L,0,b.width,b.height))
+    m=Image.new('L',r.size,255)
+    for i in range(F):m.paste(int(255*(i+1)/(F+1)),(i,0,i+1,r.height))
+    o.paste(r,(2+w-L,y),m);return o
+for n,b in(('steel',steel),('ember',ember),('gold',gold)):
+    b.save(SK+f'/btn_{n}_wide.png');short(b).save(SK+f'/btn_{n}.png')
+# ---- 大面板（九宫格）：event_plate 缩小，抹掉边中点的小饰件 ----
+ep=op(UI+'event_plate.png');ep=ep.crop(ep.getbbox());ep=ep.resize((ep.width//3,ep.height//3),Image.LANCZOS)
+w,h=ep.size
+def smear(box,src):
+    ep.paste(ep.crop(src),box[:2])
+cw=30;ep.paste(ep.crop((w//4,0,w//4+cw,h)),(w//2-cw//2,0));ep.paste(ep.crop((0,h//4,w,h//4+cw)),(0,h//2-cw//2))
+ep.save(SK+'/panel.png');print('panel',ep.size)

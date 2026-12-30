@@ -37,9 +37,9 @@ MonoBehaviour:
   ChampionCampHubBackground: {fileID: 7364337224017103315, guid: bc6f1c2fd6c33dc429648fd6cba66b67, type: 3}
   ChampionCampButton1: {fileID: 8438144252614924857, guid: 271ace38e6793b34ca31d6d128495c98, type: 3}
   ChampionCampButton2: {fileID: 8005583179018604551, guid: f6ded9c47e651fb4d9d609b7470cd583, type: 3}
-  UiButton3: {fileID: 1736895712046711768, guid: d3a107d60f962f74ba0d1fbcf3a74cdf, type: 3}
-  UiButton1: {fileID: 1086331387851373080, guid: 14b186b726ab3524fb83e5c2a8ca679d, type: 3}
-  UiButton2: {fileID: 8871750365745515610, guid: d619ff2ea209a2246acbd4d72c70dbe4, type: 3}
+  UiButton3: {fileID: 21300000, guid: 9bdd0fa1998c401bd9b8fcfb4141117b, type: 3}
+  UiButton1: {fileID: 21300000, guid: e2bb6b2e04ac3d838ce67ac9664d6d3d, type: 3}
+  UiButton2: {fileID: 21300000, guid: 64605cc15fe267eeec0d8d3437cc65c6, type: 3}
   UiButton4: {fileID: 9144582269909938847, guid: ef10e47b9b2ae804a9a0ffd37082d925, type: 3}
   UiButton6: {fileID: 7568152274879746454, guid: 62190e57d27c1084e87ce0d668ebc28b, type: 3}
   UiButton5: {fileID: -2202143836880063414, guid: 2319da3c58786a844be496a38d760f27, type: 3}

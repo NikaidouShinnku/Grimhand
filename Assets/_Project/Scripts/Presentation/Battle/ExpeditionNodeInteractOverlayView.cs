@@ -9,16 +9,19 @@ using UnityEngine.UI;
 namespace Grimhand.Presentation.Battle
 {
     /// <summary>局内事件：event_plate 大框 + event_option_plate 选项。</summary>
+    [DefaultExecutionOrder(32001)]
     [DisallowMultipleComponent]
     public sealed class ExpeditionNodeInteractOverlayView : MonoBehaviour
     {
-        const int LayoutVersion = 3;
-        const float PanelWidth = 720f;
-        const float PanelHeight = 780f;
-        // event_option_plate 原生 2026×384
-        const float OptionAspect = 2026f / 384f;
-        const float OptionWidth = 580f;
-        static float OptionHeight => OptionWidth / OptionAspect;
+        const int LayoutVersion = 4;
+        const float PanelWidth = 860f;
+        const float TextWidth = 700f;
+        const float TitleHeight = 56f;
+        const float OptionWidth = 720f;
+        const float OptionHeight = 104f;
+        const float OptionGap = 12f;
+        const float EdgePad = 48f;
+        const float BlockGap = 30f;
 
         static readonly Color TitleGold = new(0.95f, 0.85f, 0.55f, 1f);
         static readonly Color BodyText = new(0.90f, 0.92f, 0.96f, 1f);
@@ -31,6 +34,9 @@ namespace Grimhand.Presentation.Battle
         Text _titleText;
         Text _bodyText;
         RectTransform _choiceRow;
+        RectTransform _panelRt;
+        int _choiceCount;
+        bool _fitPending;
         bool _built;
         int _builtVersion = -1;
 
@@ -70,6 +76,36 @@ namespace Grimhand.Presentation.Battle
                     RefreshEventAftermath();
                     break;
             }
+
+            _fitPending = true;
+        }
+
+        void LateUpdate()
+        {
+            if (!_fitPending || _panelRt == null)
+                return;
+
+            _fitPending = false;
+            FitPanel();
+        }
+
+        /// <summary>面板高度跟着文字和选项数量走，不留大片空白。放在本地化之后量，英文也量得准。</summary>
+        void FitPanel()
+        {
+            var bodyHeight = Mathf.Ceil(_bodyText.preferredHeight) + 4f;
+            var optionsHeight = _choiceCount * OptionHeight + Mathf.Max(0, _choiceCount - 1) * OptionGap;
+            var height = EdgePad + TitleHeight + BlockGap * 0.7f + bodyHeight + BlockGap + optionsHeight + EdgePad;
+            _panelRt.sizeDelta = new Vector2(PanelWidth, height);
+            PlaceFromTop(_titleText.rectTransform, EdgePad, TextWidth, TitleHeight);
+            PlaceFromTop(_bodyText.rectTransform, EdgePad + TitleHeight + BlockGap * 0.7f, TextWidth, bodyHeight);
+            PlaceFromTop(_choiceRow, height - EdgePad - optionsHeight, OptionWidth, optionsHeight);
+        }
+
+        static void PlaceFromTop(RectTransform rt, float top, float width, float height)
+        {
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 1f);
+            rt.anchoredPosition = new Vector2(0f, -top);
+            rt.sizeDelta = new Vector2(width, height);
         }
 
         void RefreshEvent()
@@ -116,6 +152,7 @@ namespace Grimhand.Presentation.Battle
 
         void AddChoiceButton(string label, System.Action onClick, bool interactable = true)
         {
+            _choiceCount++;
             var go = new GameObject("Choice", typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
             go.transform.SetParent(_choiceRow, false);
             var rt = go.GetComponent<RectTransform>();
@@ -154,8 +191,8 @@ namespace Grimhand.Presentation.Battle
             textRt.offsetMax = new Vector2(-28f, -12f);
             var text = textGo.GetComponent<Text>();
             text.font = Grimhand.Presentation.UiFonts.Body;
-            text.fontSize = 18;
-            text.fontStyle = FontStyle.Bold;
+            text.fontSize = 22;
+            text.fontStyle = FontStyle.Normal;
             text.lineSpacing = 1.05f;
             text.alignment = TextAnchor.MiddleCenter;
             text.color = interactable
@@ -165,7 +202,10 @@ namespace Grimhand.Presentation.Battle
             text.horizontalOverflow = HorizontalWrapMode.Wrap;
             text.verticalOverflow = VerticalWrapMode.Truncate;
             text.raycastTarget = false;
-            text.text = label;
+            // 中文里数字两侧的空格会被当成断行点，行末只剩一个数字
+            text.text = Localization.GameLanguage.IsEnglish
+                ? label
+                : System.Text.RegularExpressions.Regex.Replace(label, "(?<=[0-9]) (?=[\u4e00-\u9fff])|(?<=[\u4e00-\u9fff]) (?=[0-9])", "");
 
             var btn = go.GetComponent<Button>();
             btn.targetGraphic = img;
@@ -180,6 +220,7 @@ namespace Grimhand.Presentation.Battle
 
         void ClearChoices()
         {
+            _choiceCount = 0;
             if (_choiceRow == null)
                 return;
 
@@ -222,7 +263,8 @@ namespace Grimhand.Presentation.Battle
             panelRt.anchorMin = new Vector2(0.5f, 0.5f);
             panelRt.anchorMax = new Vector2(0.5f, 0.5f);
             panelRt.pivot = new Vector2(0.5f, 0.5f);
-            panelRt.sizeDelta = new Vector2(PanelWidth, PanelHeight);
+            panelRt.sizeDelta = new Vector2(PanelWidth, 600f);
+            _panelRt = panelRt;
             _panelImage = panelGo.GetComponent<Image>();
             ApplyPanelBackground();
 
@@ -235,7 +277,7 @@ namespace Grimhand.Presentation.Battle
             titleRt.offsetMax = Vector2.zero;
             _titleText = titleGo.GetComponent<Text>();
             _titleText.font = Grimhand.Presentation.UiFonts.Body;
-            _titleText.fontSize = 30;
+            _titleText.fontSize = 38;
             _titleText.fontStyle = FontStyle.Bold;
             _titleText.alignment = TextAnchor.MiddleCenter;
             _titleText.color = TitleGold;
@@ -250,8 +292,9 @@ namespace Grimhand.Presentation.Battle
             bodyRt.offsetMax = Vector2.zero;
             _bodyText = bodyGo.GetComponent<Text>();
             _bodyText.font = Grimhand.Presentation.UiFonts.Body;
-            _bodyText.fontSize = 20;
-            _bodyText.alignment = TextAnchor.UpperLeft;
+            _bodyText.fontSize = 25;
+            _bodyText.lineSpacing = 1.2f;
+            _bodyText.alignment = TextAnchor.UpperCenter;
             _bodyText.color = BodyText;
             _bodyText.horizontalOverflow = HorizontalWrapMode.Wrap;
             _bodyText.verticalOverflow = VerticalWrapMode.Overflow;
@@ -265,13 +308,12 @@ namespace Grimhand.Presentation.Battle
             _choiceRow.offsetMin = Vector2.zero;
             _choiceRow.offsetMax = Vector2.zero;
             var layout = rowGo.GetComponent<VerticalLayoutGroup>();
-            layout.spacing = 10f;
-            layout.childAlignment = TextAnchor.LowerCenter;
+            layout.spacing = OptionGap;
+            layout.childAlignment = TextAnchor.UpperCenter;
             layout.childControlHeight = false;
             layout.childControlWidth = false;
             layout.childForceExpandHeight = false;
             layout.childForceExpandWidth = false;
-            layout.padding = new RectOffset(0, 0, 4, 8);
 
             _root.gameObject.SetActive(false);
             _root.SetAsLastSibling();
@@ -282,17 +324,9 @@ namespace Grimhand.Presentation.Battle
             if (_panelImage == null)
                 return;
 
+            UiSkin.Slice(_panelImage, "panel", 1.6f);
             _panelImage.preserveAspect = false;
-            _panelImage.type = Image.Type.Simple;
-            if (_icons != null && _icons.UiEventPlate != null)
-            {
-                _panelImage.sprite = _icons.UiEventPlate;
-                _panelImage.color = Color.white;
-                return;
-            }
-
-            _panelImage.sprite = null;
-            _panelImage.color = new Color(0.1f, 0.11f, 0.15f, 0.98f);
+            _panelImage.color = Color.white;
         }
     }
 }

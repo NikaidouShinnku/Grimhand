@@ -16,6 +16,10 @@ namespace Grimhand.Presentation.Battle
     {
         const float NormalScale = 1f;
         const float HoverScale = 1.14f;
+        // 收藏、编队里的小卡：悬停时放大到能看清字为止
+        const float ReadableScale = 1.12f;
+        const float MaxGridHoverScale = 1.9f;
+        const int RaisedSortOrder = 400;
         const float ScaleLerpDuration = 0.1f;
         const int CostFontSize = 30;
 
@@ -842,6 +846,7 @@ namespace Grimhand.Presentation.Battle
         const float HandSpreadSpeed = 260f;
         static CardView _hoveredHandCard;
         bool _inHand;
+        Canvas _raiseCanvas;
 
         /// <summary>手牌里有一张放大时，两侧的牌向外让开，头像圆盘不会被放大的牌盖住。</summary>
         void Update()
@@ -884,6 +889,23 @@ namespace Grimhand.Presentation.Battle
                 graphic.maskable = !unclip;
                 graphic.RecalculateClipping();
             }
+        }
+
+        /// <summary>网格里的卡放大后要盖住左右和下一排的邻牌。</summary>
+        void SetRaised(bool raised)
+        {
+            if (_raiseCanvas == null)
+            {
+                if (!raised || _scaleRoot == null)
+                    return;
+
+                _raiseCanvas = _scaleRoot.gameObject.AddComponent<Canvas>();
+                _scaleRoot.gameObject.AddComponent<GraphicRaycaster>();
+            }
+
+            _raiseCanvas.overrideSorting = raised;
+            if (raised)
+                _raiseCanvas.sortingOrder = RaisedSortOrder;
         }
 
         bool IsCenterInsideMask()
@@ -990,7 +1012,8 @@ namespace Grimhand.Presentation.Battle
             }
 
             SetClipping(!_hovered);
-            var targetScale = _hovered ? HoverScale : NormalScale;
+            SetRaised(_hovered && !_inHand && !_compact);
+            var targetScale = _hovered ? ResolveHoverScale() : NormalScale;
             if (_scaleRoutine != null)
             {
                 StopCoroutine(_scaleRoutine);
@@ -1005,6 +1028,11 @@ namespace Grimhand.Presentation.Battle
             else
                 _scaleRoutine = StartCoroutine(LerpScale(scaleTarget, targetScale));
         }
+
+        float ResolveHoverScale() =>
+            _inHand || _compact || _layoutScale <= 0f
+                ? HoverScale
+                : Mathf.Clamp(ReadableScale / _layoutScale, HoverScale, MaxGridHoverScale);
 
         void EnsureSelectionOutlineFx()
         {

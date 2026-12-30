@@ -13,7 +13,7 @@ for f in glob.glob('/home/claude/nikaidoushinnku/grimhand/Assets/_Project/Data/C
     t=open(f,encoding='utf-8').read();i=RE('CardId',t)
     if i: info[i]=(RE('OwnerCharacterId',t),int(RE('CardType',t) or 0),int(RE('Rarity',t) or 0),'- aoe' in t)
 W,H,S=40,46,4
-COL={'char_knight':(56,112,196),'char_mage':(206,150,40),'char_ranger':(176,34,66),'char_snake_queen':(52,146,70),'char_lich_queen':(126,78,200),'char_berserker':(210,96,32)}
+COL={'char_knight':(56,112,196),'char_mage':(206,150,40),'char_ranger':(176,34,66),'char_snake_queen':(130,72,196),'char_lich_queen':(30,158,142),'char_berserker':(210,96,32)}
 ECOL={'slime':(84,160,70),'goblin':(110,140,60),'skeleton':(130,130,120),'wraith':(80,110,150),'ghost':(90,120,170),'chain':(90,110,130),'bat':(110,70,130),'rat':(140,110,80),'gargoyle':(110,110,125),'golem':(140,120,95),'spider':(110,60,130),'ogre':(100,130,70),'mermaid':(50,130,150),'seahorse':(60,140,160),'crab':(170,80,70),'jelly':(120,90,190),'abyss':(60,60,130),'captain':(70,140,140),'dark':(80,60,100),'warden':(130,90,70),'ocean':(40,110,170),'king':(150,140,110),'skull':(180,110,60)}
 PROF={'char_knight':'warrior','char_mage':'pharoah','char_ranger':'devil','char_snake_queen':'snakequeen','char_lich_queen':'lichqueen'}
 def color(o):

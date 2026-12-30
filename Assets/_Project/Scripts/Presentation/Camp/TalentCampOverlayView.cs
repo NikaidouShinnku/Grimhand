@@ -320,14 +320,14 @@ namespace Grimhand.Presentation.Camp
 
         void BuildEffectsBlock()
         {
-            _effect1Text = CampUiRuntime.CreateText(_overlayRoot, "", 14, FontStyle.Normal, TextAnchor.UpperLeft);
+            _effect1Text = CampUiRuntime.CreateText(_overlayRoot, "", 18, FontStyle.Normal, TextAnchor.UpperLeft);
             SetZone(_effect1Text.rectTransform, ZoneEffect1);
             _effect1Text.color = BodyText;
             _effect1Text.horizontalOverflow = HorizontalWrapMode.Wrap;
             _effect1Text.verticalOverflow = VerticalWrapMode.Truncate;
             _effect1Text.raycastTarget = false;
 
-            _effect2Text = CampUiRuntime.CreateText(_overlayRoot, "", 14, FontStyle.Normal, TextAnchor.UpperLeft);
+            _effect2Text = CampUiRuntime.CreateText(_overlayRoot, "", 18, FontStyle.Normal, TextAnchor.UpperLeft);
             SetZone(_effect2Text.rectTransform, ZoneEffect2);
             _effect2Text.color = BodyText;
             _effect2Text.horizontalOverflow = HorizontalWrapMode.Wrap;
@@ -351,7 +351,7 @@ namespace Grimhand.Presentation.Camp
             tooltipGroup.interactable = false;
             UiSkin.ApplyInfoPlate(tipImg);
 
-            _tooltipTitle = CampUiRuntime.CreateText(_tooltipPanel.transform, "", 16, FontStyle.Bold,
+            _tooltipTitle = CampUiRuntime.CreateText(_tooltipPanel.transform, "", 19, FontStyle.Bold,
                 TextAnchor.UpperLeft);
             _tooltipTitle.rectTransform.anchorMin = new Vector2(0f, 1f);
             _tooltipTitle.rectTransform.anchorMax = new Vector2(1f, 1f);
@@ -359,7 +359,7 @@ namespace Grimhand.Presentation.Camp
             _tooltipTitle.rectTransform.offsetMax = new Vector2(-32f, -16f);
             _tooltipTitle.color = TitleGold;
 
-            _tooltipBody = CampUiRuntime.CreateText(_tooltipPanel.transform, "", 14, FontStyle.Normal,
+            _tooltipBody = CampUiRuntime.CreateText(_tooltipPanel.transform, "", 17, FontStyle.Normal,
                 TextAnchor.UpperLeft);
             _tooltipBody.rectTransform.anchorMin = Vector2.zero;
             _tooltipBody.rectTransform.anchorMax = Vector2.one;

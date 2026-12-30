@@ -12,20 +12,21 @@ namespace Grimhand.Presentation.Camp
     [DisallowMultipleComponent]
     public sealed class CampConfirmPromptView : MonoBehaviour
     {
-        const float PlateWidth = 680f;
+        const float PlateWidth = 760f;
         const float PlateAspect = 1356f / 1057f;
-        const float ButtonHoverScale = 1.06f;
+        const float ButtonHoverScale = 1.04f;
 
         static readonly Color TitleColor = new(0.95f, 0.85f, 0.55f, 1f);
         static readonly Color BodyColor = new(0.86f, 0.88f, 0.94f, 1f);
         static readonly Color LabelColor = new(0.96f, 0.92f, 0.78f, 1f);
 
-        // 板内模板区（原点左下）；底钮区加宽压矮，盖住 prompt_plate 预绘按钮槽
-        static readonly Vector4 ZoneTitle = new(0.14f, 0.78f, 0.86f, 0.90f);
-        static readonly Vector4 ZoneBody = new(0.14f, 0.36f, 0.86f, 0.76f);
-        // 底钮：只向下加高盖住槽位下沿，顶边勿上抬
-        static readonly Vector4 ZoneCancel = new(0.088f, 0.108f, 0.495f, 0.265f);
-        static readonly Vector4 ZoneConfirm = new(0.505f, 0.108f, 0.912f, 0.265f);
+        // 板内模板区（原点左下）；两枚按钮正好叠在 prompt_plate 自带的按钮上
+        static readonly Vector4 ZoneTitle = new(0.10f, 0.755f, 0.90f, 0.880f);
+        static readonly Vector4 ZoneBody = new(0.095f, 0.275f, 0.905f, 0.735f);
+        static readonly Vector4 ZoneCancel = new(0.1305f, 0.1185f, 0.4855f, 0.2440f);
+        static readonly Vector4 ZoneConfirm = new(0.5150f, 0.1185f, 0.8695f, 0.2440f);
+        const int BodyFontMin = 20;
+        const int BodyFontMax = 34;
 
         BattleUiIconCatalogSO _icons;
         GameObject _root;
@@ -108,7 +109,7 @@ namespace Grimhand.Presentation.Camp
             var hostRt = GetComponent<RectTransform>();
             CampUiRuntime.StretchFull(hostRt);
 
-            _root = CampUiRuntime.CreateImage("Dim", transform, new Color(0f, 0f, 0f, 0.72f)).gameObject;
+            _root = CampUiRuntime.CreateImage("Dim", transform, new Color(0f, 0f, 0f, 0.9f)).gameObject;
             CampUiRuntime.StretchFull(_root.GetComponent<RectTransform>());
 
             var plateImg = CampUiRuntime.CreateImage("Plate", _root.transform, Color.white);
@@ -135,23 +136,25 @@ namespace Grimhand.Presentation.Camp
                 Debug.LogWarning("[ConfirmPrompt] 缺少 UiPromptPlate，请执行 Grimhand → Content → Refresh UI Visual Catalogs。");
             }
 
-            _titleText = CampUiRuntime.CreateText(plateRt, "", 26, FontStyle.Bold, TextAnchor.MiddleCenter);
+            _titleText = CampUiRuntime.CreateText(plateRt, "", 42, FontStyle.Bold, TextAnchor.MiddleCenter);
             SetZone(_titleText.rectTransform, ZoneTitle);
             _titleText.color = TitleColor;
             _titleText.raycastTarget = false;
 
-            _bodyText = CampUiRuntime.CreateText(plateRt, "", 17, FontStyle.Normal, TextAnchor.UpperCenter);
+            _bodyText = CampUiRuntime.CreateText(plateRt, "", BodyFontMax, FontStyle.Normal, TextAnchor.MiddleCenter);
             SetZone(_bodyText.rectTransform, ZoneBody);
             _bodyText.color = BodyColor;
             _bodyText.horizontalOverflow = HorizontalWrapMode.Wrap;
             _bodyText.verticalOverflow = VerticalWrapMode.Truncate;
+            _bodyText.lineSpacing = 1.22f;
+            Battle.WrappedTextFitter.Apply(_bodyText, BodyFontMin, BodyFontMax);
             _bodyText.raycastTarget = false;
 
             _cancelLabel = CreateSpriteButton(
                 plateRt,
                 "Cancel",
                 ZoneCancel,
-                icons != null ? icons.UiButton3 : null,
+                UiSkin.Get("btn_steel_wide"),
                 "取消",
                 () =>
                 {
@@ -164,7 +167,7 @@ namespace Grimhand.Presentation.Camp
                 plateRt,
                 "Confirm",
                 ZoneConfirm,
-                icons != null ? icons.UiButton1 : null,
+                UiSkin.Get("btn_ember_wide"),
                 "确认",
                 () =>
                 {
@@ -198,10 +201,10 @@ namespace Grimhand.Presentation.Camp
             else
                 img.color = new Color(0.28f, 0.3f, 0.36f, 1f);
 
-            var text = CampUiRuntime.CreateText(go.transform, label, 18, FontStyle.Bold, TextAnchor.MiddleCenter);
+            var text = CampUiRuntime.CreateText(go.transform, label, 26, FontStyle.Bold, TextAnchor.MiddleCenter);
             CampUiRuntime.StretchFull(text.rectTransform);
-            text.rectTransform.offsetMin = new Vector2(4f, 2f);
-            text.rectTransform.offsetMax = new Vector2(-4f, -6f);
+            text.rectTransform.offsetMin = new Vector2(30f, 2f);
+            text.rectTransform.offsetMax = new Vector2(-30f, -2f);
             text.color = LabelColor;
             text.raycastTarget = false;
 

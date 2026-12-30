@@ -564,7 +564,7 @@ namespace Grimhand.Presentation.Battle
             _infoTitle.raycastTarget = false;
 
             _infoBody = CreateText(go.transform, "Body",
-                new Vector2(0.1f, 0.1f), new Vector2(0.9f, 0.68f), 16, TextAnchor.UpperCenter);
+                new Vector2(0.1f, 0.1f), new Vector2(0.9f, 0.70f), 20, TextAnchor.UpperCenter);
             _infoBody.color = BodyText;
             _infoBody.raycastTarget = false;
             _infoBody.horizontalOverflow = HorizontalWrapMode.Wrap;

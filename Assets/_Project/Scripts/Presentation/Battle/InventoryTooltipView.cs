@@ -52,13 +52,13 @@ namespace Grimhand.Presentation.Battle
             var titleGo = new GameObject("Title", typeof(RectTransform), typeof(Text));
             titleGo.transform.SetParent(_content, false);
             _title = titleGo.GetComponent<Text>();
-            Style(_title, 16, TextAnchor.UpperLeft);
+            Style(_title, 19, TextAnchor.UpperLeft);
             StretchTop(_title.rectTransform);
 
             var bodyGo = new GameObject("Body", typeof(RectTransform), typeof(Text));
             bodyGo.transform.SetParent(_content, false);
             _body = bodyGo.GetComponent<Text>();
-            Style(_body, 14, TextAnchor.UpperLeft);
+            Style(_body, 17, TextAnchor.UpperLeft);
             _body.fontStyle = FontStyle.Normal;
             StretchTop(_body.rectTransform);
         }

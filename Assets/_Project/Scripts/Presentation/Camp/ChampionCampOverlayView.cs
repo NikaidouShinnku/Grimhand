@@ -18,6 +18,7 @@ namespace Grimhand.Presentation.Camp
     public sealed class ChampionCampOverlayView : MonoBehaviour
     {
         const float CardScale = 0.72f;
+        const float DeckCardScale = 0.84f;
         const int CardsPerRow = 5;
         const float HubButtonHoverScale = 1.08f;
 
@@ -1422,17 +1423,16 @@ namespace Grimhand.Presentation.Camp
 
                 if (!string.IsNullOrEmpty(cardId) && _cardPrefab != null)
                 {
-                    // 与右侧收藏使用相同宿主尺寸，保证卡牌视觉大小一致
                     var cardHost = CampUiRuntime.CreateRect("CardHost", slotGo.transform);
                     var cardHostRt = cardHost.GetComponent<RectTransform>();
                     cardHostRt.anchorMin = new Vector2(0.5f, 0.5f);
                     cardHostRt.anchorMax = new Vector2(0.5f, 0.5f);
                     cardHostRt.pivot = new Vector2(0.5f, 0.5f);
-                    cardHostRt.sizeDelta = new Vector2(168f * CardScale + 8f, 236f * CardScale + 8f);
+                    cardHostRt.sizeDelta = new Vector2(168f * DeckCardScale + 8f, 236f * DeckCardScale + 8f);
 
                     _definitions.TryGetValue(cardId, out var definition);
                     var view = Instantiate(_cardPrefab, cardHost.transform);
-                    CardView.ApplyHandPresentationScaleCentered(view, CardScale);
+                    CardView.ApplyHandPresentationScaleCentered(view, DeckCardScale);
                     var preview = CardVisualResolver.CreatePreviewInstance(
                         cardId,
                         member.CharacterDefinitionId,

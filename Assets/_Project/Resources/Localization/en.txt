@@ -2671,3 +2671,7 @@ HP归零时恢复25%HP，每场限1次	Restores 25% HP on reaching 0 HP. Once pe
 确认撤离	Withdraw
 成功撤离	Safely Withdrawn
 队伍已撤离。	The team withdrew.
+战斗明细	Battle Log
+还有一场远征没有完成。	You have an unfinished expedition.
+经验按已攻略的层数结算，	XP counts every layer cleared.
+金币全部带回营地。	All gold goes back to camp.

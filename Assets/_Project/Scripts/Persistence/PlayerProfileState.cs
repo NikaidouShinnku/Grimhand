@@ -6,7 +6,7 @@ namespace Grimhand.Persistence
     /// <summary>运行时玩家档案（局外 Meta；ActiveRun 留 P2）。</summary>
     public sealed class PlayerProfileState : IExpeditionMetaProfile, ICharacterUnlockProfile, IAchievementProfile
     {
-        public const int CurrentSaveVersion = 8;
+        public const int CurrentSaveVersion = 9;
 
         public CampMetaState Meta { get; set; } = new();
         public CampRosterState Roster { get; set; } = new();

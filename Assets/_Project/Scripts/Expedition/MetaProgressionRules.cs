@@ -6,7 +6,10 @@ namespace Grimhand.Expedition
     public static class MetaProgressionRules
     {
         public const int MaxOutOfRunLevel = 10;
-        public const int MetaXpPerCompletedLayer = 5;
+        public const int MetaXpPerCompletedLayer = 10;
+        /// <summary>只要打赢过一场战斗，无论胜负都给的保底：第一次冒险必定升到 Lv.2。</summary>
+        public const int MetaXpRunBase = 70;
+        public const int MetaXpPerChapterCleared = 100;
 
         /// <summary>升至目标等级所需 XP（index = 目标等级；Lv.1 起始为 0）。</summary>
         static readonly int[] OutOfRunXpPerLevel =
@@ -128,10 +131,25 @@ namespace Grimhand.Expedition
                 progress.OutOfRunXp = 0;
         }
 
+        /// <summary>局外经验 = 保底 + 本次实际走过的层数 + 本次通过的章节；直接从后续章节出发时不计跳过的层。</summary>
         public static int ComputeRunEndMetaXpGrant(ExpeditionRunState run)
         {
-            var layers = run?.Map?.NodesCompleted ?? 0;
-            return layers * MetaXpPerCompletedLayer;
+            if (run?.Map == null || run.IsTutorialRun || run.IsTrainingGround)
+                return 0;
+
+            var start = System.Math.Max(1, run.MapStartLayer);
+            var layers = System.Math.Max(0, run.Map.NodesCompleted - (start - 1));
+            if (layers <= 0 && run.BattlesWon <= 0)
+                return 0;
+
+            var chapters = 0;
+            for (var chapter = ExpeditionRegionRules.ChapterOf(start); chapter <= ExpeditionRegionRules.ChapterCount; chapter++)
+            {
+                if (run.Map.NodesCompleted >= chapter * ExpeditionRegionRules.LayersPerChapter)
+                    chapters++;
+            }
+
+            return MetaXpRunBase + layers * MetaXpPerCompletedLayer + chapters * MetaXpPerChapterCleared;
         }
     }
 }

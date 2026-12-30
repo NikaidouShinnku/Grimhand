@@ -48,13 +48,47 @@ namespace Grimhand.Expedition
                 throw new System.ArgumentNullException(nameof(run));
 
             ExpeditionRunStateCopy.CopyInto(ExpeditionRunStateCopy.Clone(run, _config), _run, _config);
-            _run.AchievementsDisabled |= _config.MapStartLayer > 1 || _run.IsTrainingGround || _run.IsTutorialRun;
+            _run.AchievementsDisabled |= ExpeditionRegionRules.IsBossTestStartLayer(_config.MapStartLayer) || _run.IsTrainingGround || _run.IsTutorialRun;
             _rng.RestoreState(rngState);
+            MigrateLegacyLongMap();
 
             if (_run.Phase == ExpeditionPhase.InBattle)
                 RebuildCurrentBattleForResume();
             else
                 ReconcileAfterResume();
+        }
+
+        /// <summary>v0.11 的 60 层长图存档：按进度比例换到新的 45 层分支地图，队伍、遗物、卡组全部保留。</summary>
+        void MigrateLegacyLongMap()
+        {
+            if (_run.Map == null || _run.IsTutorialRun || _run.IsTrainingGround
+                || _run.Map.ChapterLayerCount != ExpeditionRegionRules.LegacyFullLayerCount
+                || _run.Phase is ExpeditionPhase.RunComplete or ExpeditionPhase.RunFailed)
+                return;
+
+            var completed = _run.Map.NodesCompleted * ExpeditionRegionRules.FullLayerCount
+                            / ExpeditionRegionRules.LegacyFullLayerCount;
+            _run.Map = ExpeditionMapGenerator.Generate(_config, _run, _rng);
+            _run.Map.NodesCompleted = System.Math.Min(completed, ExpeditionRegionRules.FullLayerCount - 1);
+            _run.PendingEvent = null;
+            _run.PendingEventAftermath = null;
+            _run.EventInteraction = null;
+            _run.PendingShrine = null;
+            _run.CardAltar = null;
+            _run.PendingEventBattleKey = "";
+            _run.PendingEventBattleVictoryReward = null;
+            _run.CurrentBattleConfig = null;
+            _run.CurrentBattleSeed = 0;
+            _run.Shop.Clear();
+            if (_run.Phase != ExpeditionPhase.RewardPickup)
+            {
+                _run.PendingRewardPickup = null;
+                _run.PendingCardOffer = null;
+                _run.PendingCardPackOffer = null;
+                _run.Phase = ExpeditionPhase.RouteSelect;
+            }
+
+            LoadRoutesForNextLayer();
         }
 
         /// <summary>Continue 后修复半开奖励、卡包三选一、事件交互等中间态。</summary>
@@ -362,6 +396,8 @@ namespace Grimhand.Expedition
             _run.CurrentBattleConfig = null;
             _run.IsTrainingGround = false;
             _run.IsTutorialRun = false;
+            _run.ShopCardRemovals = 0;
+            _run.MapStartLayer = System.Math.Max(1, _config.MapStartLayer);
 
             _run.Map = ExpeditionMapGenerator.Generate(_config, _run, _rng);
             if (_config.MapStartLayer > 1 && _run.Map != null)
@@ -374,6 +410,8 @@ namespace Grimhand.Expedition
 
             ExpeditionPartyRules.EnforceMaxSize(_run.Party);
             CampDeckOwnershipRules.SanitizeParty(_config, _run.Party);
+            foreach (var member in _run.Party)
+                CampStarterDeckRules.ApplyAsBattleBase(_config, member);
             CampDeckOwnershipRules.SyncRunStartCampDecks(_run);
 
             ExpeditionDeckInstanceRules.EnsurePartyBaseDeckInstances(_config, _run.Party);
@@ -382,7 +420,24 @@ namespace Grimhand.Expedition
             TalentDatabase.ApplyRunStartEffects(_run, _config);
             ExpeditionPartyStatsRules.SyncPartyEffectiveMaxHp(_run.Party, _run.Relics, _run.RelicGrowthTiers);
             LoadRoutesForNextLayer();
+            GrantSkippedChapterSupplies();
             TryBeginBossTestJump();
+        }
+
+        /// <summary>从第二、三章直接出发：补发经验、金币、遗物和卡包；补发金币不计入局外黄金。</summary>
+        void GrantSkippedChapterSupplies()
+        {
+            var skipped = ChapterStartRules.SkippedChapters(_config.MapStartLayer);
+            if (skipped <= 0)
+                return;
+
+            _run.SharedXpPool += ChapterStartRules.SupplyXpPerSkippedChapter * skipped;
+            _run.Gold += ChapterStartRules.SupplyGoldPerSkippedChapter * skipped;
+            for (var i = 0; i < ChapterStartRules.SupplyRelicsPerSkippedChapter * skipped; i++)
+                TryAddRelic(ExpeditionRewardRoller.PickRandomRelicId(_run.Relics, _run, _rng));
+
+            _run.PendingRewardPickup = ChapterStartRules.BuildSupplyPickup(skipped);
+            _run.Phase = ExpeditionPhase.RewardPickup;
         }
 
         /// <summary>新手教程：固定 5 节点短途远征。</summary>
@@ -390,6 +445,8 @@ namespace Grimhand.Expedition
         {
             StartRun(campRoster, campMeta);
             _run.IsTutorialRun = true;
+            foreach (var member in _run.Party)
+                member.UsesCampDeckAsBattleBase = false;
             _run.AchievementsDisabled = true;
             _run.IsTrainingGround = false;
             _run.TargetBattleCount = 2;
@@ -571,7 +628,7 @@ namespace Grimhand.Expedition
         void ResetAchievementProgress()
         {
             _run.WasAbandoned = false;
-            _run.AchievementsDisabled = _config.MapStartLayer > 1;
+            _run.AchievementsDisabled = ExpeditionRegionRules.IsBossTestStartLayer(_config.MapStartLayer);
             _run.AchievementRelicEvolved = false;
             _run.AchievementBattleStartConsumableCount = 0;
             _run.EngravedDeckInstanceIds.Clear();
@@ -735,7 +792,10 @@ namespace Grimhand.Expedition
             ExpeditionPartyStatsRules.SyncPartyEffectiveMaxHp(_run.Party, _run.Relics, _run.RelicGrowthTiers);
 
             if (state.Outcome == BattleOutcome.PlayerVictory)
+            {
                 ApplyPostBattleRelicHeals(_run);
+                ExpeditionRecoveryRules.ApplyVictoryRecovery(_run, _run.LastBattleWasBoss);
+            }
 
             SyncMiracleLeafUsesFromBattle(state);
 
@@ -750,10 +810,15 @@ namespace Grimhand.Expedition
             if (state.Outcome != BattleOutcome.PlayerVictory)
                 return;
 
-            if(_config.MapStartLayer <= 1 && MetaProfile is ICharacterUnlockProfile unlockProfile)
-                foreach(var enemy in state.Combatants)
-                    if(enemy.Team==TeamSide.Enemy)
-                        CharacterUnlockRules.RecordVictory(unlockProfile.Meta,_run.LastBattleFloor,_run.LastBattleWasBoss,_run.IsTrainingGround,_run.IsTutorialRun,enemy.CharacterDefinitionId);
+            if (!ExpeditionRegionRules.IsBossTestStartLayer(_config.MapStartLayer)
+                && !_run.IsTrainingGround && !_run.IsTutorialRun
+                && MetaProfile is ICharacterUnlockProfile unlockProfile)
+            {
+                CharacterUnlockRules.RecordFloorReached(
+                    unlockProfile.Meta, _run.LastBattleFloor, _run.IsTrainingGround, _run.IsTutorialRun);
+                if (_run.LastBattleWasBoss)
+                    ChapterStartRules.RecordBossVictory(unlockProfile.Meta, _run.LastBattleFloor);
+            }
 
             ClearCurrentBattleIdentity();
             _run.Modifiers.EnemyOutgoingDamagePercentBonus = 0;
@@ -1595,6 +1660,24 @@ namespace Grimhand.Expedition
             return true;
         }
 
+        /// <summary>祭坛营火：每座祭坛免费休整一次。</summary>
+        public bool CanUseAltarCampfire() =>
+            _run.Phase == ExpeditionPhase.ShrineChoice
+            && _run.CardAltar is { CampfireUsed: false }
+            && ExpeditionAltarUpgradeRules.PartyHasRestHealableMember(_run);
+
+        public bool TryUseAltarCampfire()
+        {
+            if (!CanUseAltarCampfire())
+                return false;
+
+            _run.CardAltar.CampfireUsed = true;
+            foreach (var member in _run.Party)
+                ExpeditionRecoveryRules.Heal(member, ExpeditionRecoveryRules.CampfireHealPercent);
+            _run.LastEventMessage = $"队伍围着营火休整，全队回复 {ExpeditionRecoveryRules.CampfireHealPercent}% 生命";
+            return true;
+        }
+
         public bool TryAltarRestHealWithGold()
         {
             if (_run.Phase != ExpeditionPhase.ShrineChoice || _run.CardAltar == null)
@@ -2261,6 +2344,58 @@ namespace Grimhand.Expedition
             }
         }
 
+        public int CurrentCardRemovalPrice => ExpeditionShopPricing.CardRemovalPrice(_run.ShopCardRemovals);
+
+        /// <summary>能否删掉该队员的一张牌；不能时给出原因。</summary>
+        public bool CanRemoveShopCard(string memberId, out string reason)
+        {
+            reason = "";
+            if (_run.Phase != ExpeditionPhase.ShopVisit)
+                reason = "只能在商店删牌。";
+            else if (_run.Shop.CardRemovalUsed)
+                reason = "这家店今天不再收牌了。";
+            else if (_run.Gold < CurrentCardRemovalPrice)
+                reason = "金币不足。";
+            else if (!string.IsNullOrEmpty(memberId))
+            {
+                var member = FindPartyMember(memberId);
+                if (member == null
+                    || ExpeditionRunDeckCatalog.CollectMemberDeckEntries(_config, member).Count
+                    <= ExpeditionShopPricing.MinimumDeckSizePerMember)
+                    reason = $"每名角色至少保留 {ExpeditionShopPricing.MinimumDeckSizePerMember} 张牌。";
+            }
+
+            return string.IsNullOrEmpty(reason);
+        }
+
+        /// <summary>商店删牌：每家店一次，价格随本次远征已删张数上涨。</summary>
+        public bool TryRemoveCardAtShop(string memberId, string deckCardKey)
+        {
+            if (!CanRemoveShopCard(memberId, out var reason))
+            {
+                _run.LastEventMessage = reason;
+                return false;
+            }
+
+            foreach (var entry in ExpeditionRunDeckMutations.ListSelectableCards(_config, _run))
+            {
+                if (entry.MemberId != memberId || entry.Key != deckCardKey)
+                    continue;
+
+                var price = CurrentCardRemovalPrice;
+                if (!ExpeditionRunDeckMutations.TryRemoveExactEntry(_run, entry))
+                    return false;
+
+                _run.Gold -= price;
+                _run.Shop.CardRemovalUsed = true;
+                _run.ShopCardRemovals++;
+                _run.LastEventMessage = $"移除了{entry.Template.DisplayName}（-{price} 金币）。";
+                return true;
+            }
+
+            return false;
+        }
+
         public bool TryLeaveShop()
         {
             if (_run.Phase != ExpeditionPhase.ShopVisit)
@@ -2505,11 +2640,27 @@ namespace Grimhand.Expedition
             if (layer == null)
                 return;
 
-            if (nextLayerNumber == _run.Map.ChapterLayerCount - 1 && _run.Map.NodesCompleted == _run.Map.ChapterLayerCount - 2)
+            if (ExpeditionRegionRules.IsMandatoryBossLayer(nextLayerNumber + 1))
                 _run.LastEventMessage = "Boss 在前方。";
 
             for (var i = 0; i < layer.Options.Count; i++)
-                _run.PendingRoutes.Add(ToRouteOption(layer, layer.Options[i], i));
+            {
+                if (IsReachable(nextLayerNumber, i))
+                    _run.PendingRoutes.Add(ToRouteOption(layer, layer.Options[i], i));
+            }
+        }
+
+        /// <summary>分支地图：只能沿上一层已选节点的连线前进；没有连线数据时不限制。</summary>
+        public bool IsReachable(int layerNumber, int optionIndex)
+        {
+            var previous = _run.Map?.GetLayer(layerNumber - 1);
+            if (previous?.ChosenOptionIndex is not int chosen
+                || chosen < 0
+                || chosen >= previous.Options.Count)
+                return true;
+
+            var next = previous.Options[chosen].NextIndices;
+            return next.Count == 0 || next.Contains(optionIndex);
         }
 
         static ExpeditionRouteOption ToRouteOption(ExpeditionMapLayer layer, ExpeditionMapOption option, int index) =>

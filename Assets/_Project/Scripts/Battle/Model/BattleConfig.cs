@@ -12,6 +12,10 @@ namespace Grimhand.Battle.Model
         public int Level { get; set; } = 1;
         public int MaxHp { get; set; }
         public int BaseAttack { get; set; }
+        /// <summary>每次攻击命中的固定增伤（局外等级 + 远征事件）。</summary>
+        public int OutgoingDamageFlatBonus { get; set; }
+        /// <summary>每次获得护甲的固定加成（局外等级）。</summary>
+        public int BlockGainFlatBonus { get; set; }
         public int BaseDefense { get; set; }
         public int Speed { get; set; }
         /// <summary>不为 null 时作为开战 HP（远征跨场继承）；仍受 MaxHp 上限约束。</summary>

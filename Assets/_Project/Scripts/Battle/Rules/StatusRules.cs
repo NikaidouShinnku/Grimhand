@@ -544,9 +544,14 @@ namespace Grimhand.Battle.Rules
             List<BattleEvent> events,
             bool turnStartDotOnly)
         {
-            for (var i = combatant.Statuses.Count - 1; i >= 0; i--)
+            // 到期回调可能连带增删其他状态，所以遍历快照而不是按下标遍历原列表。
+            var snapshot = combatant.Statuses.ToArray();
+            for (var i = snapshot.Length - 1; i >= 0; i--)
             {
-                var status = combatant.Statuses[i];
+                var status = snapshot[i];
+                if (!combatant.Statuses.Contains(status))
+                    continue;
+
                 var def = StatusCatalog.Get(status.StatusId);
                 if (def == null)
                     continue;
@@ -578,7 +583,7 @@ namespace Grimhand.Battle.Rules
                 }
 
                 var expiredStatusId = status.StatusId;
-                combatant.Statuses.RemoveAt(i);
+                combatant.Statuses.Remove(status);
                 events.Add(new BattleEvent(BattleEventKind.StatusExpired, def.DisplayName)
                 {
                     CombatantId = combatant.Id,
@@ -740,10 +745,12 @@ namespace Grimhand.Battle.Rules
             if (target == null)
                 return;
 
-            for (var i = target.Statuses.Count - 1; i >= 0; i--)
+            // RemoveAllStatus 会一次删掉同名的多个实例，遍历快照避免越界。
+            var snapshot = target.Statuses.ToArray();
+            for (var i = snapshot.Length - 1; i >= 0; i--)
             {
-                var existing = target.Statuses[i];
-                if (existing == null || existing.Stacks <= 0)
+                var existing = snapshot[i];
+                if (existing == null || existing.Stacks <= 0 || !target.Statuses.Contains(existing))
                     continue;
                 var def = StatusCatalog.Get(existing.StatusId);
                 if (!IsDebuffDefinition(def) || IsUnclearedBuff(existing.StatusId))

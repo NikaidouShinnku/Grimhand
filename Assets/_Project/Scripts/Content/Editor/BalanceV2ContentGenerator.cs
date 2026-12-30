@@ -104,11 +104,11 @@ namespace Grimhand.Content.Editor
                 Unyielding = SaveCard("w_unyielding", "不屈意志", "char_knight", 0, CardType.Status,
                     Kw("exhaust"), CardRarity.Epic,
                     ApplyStat(StatusCatalog.Unyielding, 1, -1, EffectTarget.Self)),
-                AuthorRealmStrike = SaveCard("w_author_realm_strike", "作者境的一击", "char_knight", 0,
+                AuthorRealmStrike = SaveCard("w_author_realm_strike", "终局一击", "char_knight", 3,
                     CardType.Attack,
-                    Kw("aoe"),
+                    Kw("aoe", "exhaust"),
                     CardRarity.Legendary,
-                    FixedAoeDmg(9999))
+                    FixedAoeDmg(28))
             };
         }
 

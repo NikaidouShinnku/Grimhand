@@ -154,6 +154,23 @@ namespace Grimhand.Expedition
             };
         }
 
+        /// <summary>角色 7 张初始牌的 id（按配置顺序）。</summary>
+        public static List<string> GetStarterCardIds(ExpeditionConfig config, string characterId)
+        {
+            var result = new List<string>();
+            var deck = FindCharacterBaseDeck(config, characterId);
+            if (deck == null)
+                return result;
+
+            foreach (var template in deck)
+            {
+                if (!string.IsNullOrEmpty(template?.DefinitionId))
+                    result.Add(template.DefinitionId);
+            }
+
+            return result;
+        }
+
         public static int GetCharacterBaseDeckCount(ExpeditionConfig config, string characterId)
         {
             var deck = FindCharacterBaseDeck(config, characterId);

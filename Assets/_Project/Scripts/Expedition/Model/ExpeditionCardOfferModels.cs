@@ -46,6 +46,8 @@ namespace Grimhand.Expedition.Model
         public int SourceLayer { get; set; }
         /// <summary>本祭坛是否已用过一次刻印（任意方式）。</summary>
         public bool EngraveSlotUsed { get; set; }
+        /// <summary>本祭坛的免费生火休整是否已用。</summary>
+        public bool CampfireUsed { get; set; }
 
         public Dictionary<string, ExpeditionCardAltarMemberDraft> Drafts { get; } = new();
 

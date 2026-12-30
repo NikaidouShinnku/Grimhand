@@ -48,9 +48,9 @@ namespace Grimhand.Battle.Tests
             Assert.IsTrue(profile.Achievements.Unlocked.Contains("ACH_ALL_RESPOND"));
         }
 
-        [TestCase(20,true,true)]
-        [TestCase(40,true,false)]
-        [TestCase(20,false,false)]
+        [TestCase(15,true,true)]
+        [TestCase(30,true,false)]
+        [TestCase(15,false,false)]
         public void BossIdentityMustMatchFloorAndBossContext(int floor,bool boss,bool expected)
         {
             var profile=new Profile();var run=new ExpeditionRunState { LastBattleFloor=floor,LastBattleWasBoss=boss,AchievementBattleStartConsumableCount=3 };
@@ -211,7 +211,7 @@ namespace Grimhand.Battle.Tests
         [Test]
         public void ForcedVictoryWithLivingBossDoesNotAwardBossDefeat()
         {
-            var run=new ExpeditionRunState { LastBattleFloor=20,LastBattleWasBoss=true };
+            var run=new ExpeditionRunState { LastBattleFloor=15,LastBattleWasBoss=true };
             var profile=new Profile();var state=Battle();
             state.Combatants[state.Combatants.Count-1].Hp=10;
             AchievementRules.OnBattleFinished(run,profile,state);

@@ -100,7 +100,9 @@ namespace Grimhand.Expedition
             }
 
             accountGold -= price;
-            collectionCapacity++;
+            collectionCapacity = System.Math.Min(
+                CampCollectionState.MaxCapacity,
+                collectionCapacity + MetaShopCatalog.CollectionCapacityUpgradeAmount);
             message = $"军营收藏上限已提升至 {collectionCapacity}/{CampCollectionState.MaxCapacity}。";
             return true;
         }

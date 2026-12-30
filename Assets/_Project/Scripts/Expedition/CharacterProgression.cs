@@ -107,6 +107,14 @@ namespace Grimhand.Expedition
             };
         }
 
+        /// <summary>每 3 级：攻击每段伤害 +2（Lv.10 时 +6）。</summary>
+        public static int GetLevelDamageBonus(int level) =>
+            System.Math.Min(MetaProgressionRules.MaxOutOfRunLevel - 1, ClampLevel(level) - 1) * 2 / 3;
+
+        /// <summary>每 2 级：获得护甲时 +1（Lv.10 时 +4）。</summary>
+        public static int GetLevelBlockBonus(int level) =>
+            System.Math.Min(MetaProgressionRules.MaxOutOfRunLevel - 1, ClampLevel(level) - 1) / 2;
+
         public static string FormatLevelLabel(int level) =>
             $"等级 Lv.{ClampLevel(level)}";
 

@@ -104,13 +104,13 @@ namespace Grimhand.Expedition
                 if(initialPlayers==3 && survivors==3)Unlock(profile,"ACH_BOSS_ALL_ALIVE");
                 foreach(var enemy in state.Combatants.Where(c=>c.Team==TeamSide.Enemy && !c.IsAlive))
                 {
-                    var id=(run.LastBattleFloor,enemy.CharacterDefinitionId) switch
+                    var id=(ExpeditionRegionRules.ChapterOf(run.LastBattleFloor),enemy.CharacterDefinitionId) switch
                     {
-                        (20,"char_skeleton_king")=>"ACH_DEFEAT_SKELETON_KING",
-                        (20,"char_ghost_queen")=>"ACH_DEFEAT_GHOST_QUEEN",
-                        (40,"char_warden")=>"ACH_DEFEAT_WARDEN",
-                        (40,"char_dark_knight")=>"ACH_DEFEAT_DARK_KNIGHT",
-                        (60,"char_corrupted_ocean_goddess")=>"ACH_DEFEAT_OCEAN_GODDESS",
+                        (1,"char_skeleton_king")=>"ACH_DEFEAT_SKELETON_KING",
+                        (1,"char_ghost_queen")=>"ACH_DEFEAT_GHOST_QUEEN",
+                        (2,"char_warden")=>"ACH_DEFEAT_WARDEN",
+                        (2,"char_dark_knight")=>"ACH_DEFEAT_DARK_KNIGHT",
+                        (3,"char_corrupted_ocean_goddess")=>"ACH_DEFEAT_OCEAN_GODDESS",
                         _=>null
                     };
                     if(id!=null)Unlock(profile,id);

@@ -45,6 +45,10 @@ namespace Grimhand.Expedition
 
         public static IReadOnlyList<string> GetCampCollectionCardIds(ExpeditionRunState run, PartyMemberSnapshot member)
         {
+            // 军营卡组已经整套带进远征，不能再从祭坛重复提取。
+            if (member?.UsesCampDeckAsBattleBase == true)
+                return System.Array.Empty<string>();
+
             if (member != null
                 && !string.IsNullOrEmpty(member.CharacterDefinitionId)
                 && run?.RunStartCampDecks != null

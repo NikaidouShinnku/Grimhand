@@ -15,6 +15,8 @@ namespace Grimhand.Persistence
         public int lastGoldReward;
         public int lastXpReward;
         public int totalGoldGained;
+        public int mapStartLayer = 1;
+        public int shopCardRemovals;
         public int totalXpGained;
         public int sharedXpPool;
         public bool lastBattleWasElite;
@@ -182,6 +184,8 @@ namespace Grimhand.Persistence
         public string shrineId = "";
         public string treasureTier = "";
         public bool isElite;
+        public int column;
+        public int[] nextIndices = Array.Empty<int>();
     }
 
     [Serializable]
@@ -278,6 +282,7 @@ namespace Grimhand.Persistence
     {
         public ShopOfferSaveData[] offers = Array.Empty<ShopOfferSaveData>();
         public int refreshCount;
+        public bool cardRemovalUsed;
     }
 
     [Serializable]
@@ -309,6 +314,7 @@ namespace Grimhand.Persistence
     {
         public int sourceLayer;
         public bool engraveSlotUsed;
+        public bool campfireUsed;
         public ExpeditionCardAltarMemberDraftSaveData[] drafts = Array.Empty<ExpeditionCardAltarMemberDraftSaveData>();
     }
 

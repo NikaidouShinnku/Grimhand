@@ -30,6 +30,7 @@ namespace Grimhand.Persistence
         public string[] achievementIds = Array.Empty<string>();
         public int completedEngravings;
         public string achievementSteamAccountId = "";
+        public int highestChapterUnlocked = 1;
     }
 
     [Serializable]

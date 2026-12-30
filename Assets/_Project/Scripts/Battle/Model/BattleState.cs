@@ -147,6 +147,8 @@ namespace Grimhand.Battle.Model
         public int TalentMageFirstStatusDiscountReservedInstanceId { get; set; }
 
         public bool PlayerRespondStatusUsedThisTurn { get; set; }
+        /// <summary>本回合满足位置条件、会触发额外效果的顺序牌。</summary>
+        public HashSet<int> TriggeredOrderCardInstanceIds { get; } = new();
         public bool TalentMageFirstHitSlowPending { get; set; }
         public bool TalentMageReviveAvailable { get; set; }
         public int TalentRangerBloodDebtAttackBonus { get; set; }
@@ -229,7 +231,7 @@ namespace Grimhand.Battle.Model
 
         public IEnumerable<CombatantState> GetTeam(TeamSide team)
         {
-            foreach (var c in Combatants)
+            foreach (var c in Combatants.ToArray())
             {
                 if (c.Team == team)
                     yield return c;

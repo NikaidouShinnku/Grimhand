@@ -100,7 +100,7 @@ namespace Grimhand.Presentation.Battle
                     "存活时每回合开始将自爆牌加入手牌（不占抽牌上限）。"),
                 [CharacterTraitCatalog.GhostQueenEnrage] = new(
                     "女王之怒",
-                    "首次HP低于120时虚化，并在下回合获得「幽灵女王之怒」。"),
+                    "首次生命低于上限三分之一时虚化，并在下回合获得「幽灵女王之怒」。"),
                 [CharacterTraitCatalog.WardenCageMaster] = new(
                     "典狱长",
                     "开战召唤囚笼；场上无囚笼时永久获得50%增伤。"),

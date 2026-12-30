@@ -265,7 +265,7 @@ namespace Grimhand.Battle.Tests
         [TestCase(StatusCatalog.Poison)][TestCase(StatusCatalog.Burn)]
         public void QueenThresholdWorksForStatusTicks(string status)
         {
-            var s=CreateState(); var q=s.Combatants[1]; q.MaxHp=220; q.Hp=130; q.Traits.Add(CharacterTraitCatalog.GhostQueenEnrage);
+            var s=CreateState(); var q=s.Combatants[1]; q.MaxHp=360; q.Hp=130; q.Traits.Add(CharacterTraitCatalog.GhostQueenEnrage);
             var events=new List<BattleEvent>(); StatusRules.ApplyStatus(s,q,status,status==StatusCatalog.Burn?10:20,2,events);
             StatusRules.ProcessTurnStartStatuses(s,events,new BattleRng(1));
             Assert.That(q.GhostQueenEnrageTriggered,Is.True); Assert.That(s.PendingBossBonusHandsNextTurn.Count,Is.EqualTo(1));

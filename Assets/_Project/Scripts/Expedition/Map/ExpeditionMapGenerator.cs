@@ -6,15 +6,19 @@ using Grimhand.Expedition.Model;
 
 namespace Grimhand.Expedition.Map
 {
+    /// <summary>
+    /// 分支地图：每章从底部若干起点出发，沿连线一路走到 Boss。
+    /// 规则：非战斗节点后面必须接战斗，所以任何路线都躲不开战斗；
+    /// 每章中段固定一层宝箱，Boss 前固定一层祭坛（营火）。
+    /// </summary>
     public static class ExpeditionMapGenerator
     {
-        struct GenState
-        {
-            public bool MerchantPlaced;
-            public bool ElitePlaced;
-            public bool TreasureOrShrinePlaced;
-            public int ConsecutiveCombatLayers;
-        }
+        public const int ColumnCount = 5;
+        const int PathWalkersPerChapter = 5;
+        const int TreasureLayerInChapter = 8;
+        const int EliteFirstLayerInChapter = 5;
+        const int MaxTypeAttempts = 60;
+        const int ExtraBranchChancePercent = 45;
 
         public static ExpeditionMapState Generate(ExpeditionConfig config, ExpeditionRunState run, BattleRng rng)
         {
@@ -23,66 +27,286 @@ namespace Grimhand.Expedition.Map
                 : ExpeditionMapState.DefaultChapterLayerCount;
 
             var map = new ExpeditionMapState { ChapterLayerCount = layerCount };
-            var state = new GenState();
-
-            for (var layer = 1; layer <= layerCount; layer++)
+            var first = 1;
+            while (first <= layerCount)
             {
-                var isBoss = layer == layerCount || ExpeditionRegionRules.IsMandatoryBossLayer(layer);
-                var row = new ExpeditionMapLayer { LayerNumber = layer, IsBoss = isBoss };
-                if (row.IsBoss)
-                {
-                    row.Options.Add(CreateBossOption(layer));
-                    map.Layers.Add(row);
-                    continue;
-                }
+                var boss = first;
+                while (boss < layerCount && !ExpeditionRegionRules.IsMandatoryBossLayer(boss))
+                    boss++;
 
-                if (layer == 1)
-                {
-                    row.Options.Add(CreateOption(ExpeditionNodeType.Combat, layer, 0, config, run, rng));
-                    UpdateCombatStreak(new List<ExpeditionNodeType> { ExpeditionNodeType.Combat }, ref state);
-                    map.Layers.Add(row);
-                    continue;
-                }
-
-                var optionCount = RollOptionCount(layer, rng);
-                var types = RollNodeTypes(layer, optionCount, state, rng);
-                ApplyGuarantees(layer, layerCount, types, state, rng);
-                EnsureCombatOptionIfNeeded(types, rng);
-                EnsureUniqueNodeTypes(types, layer, state, rng);
-
-                for (var i = 0; i < types.Count; i++)
-                    row.Options.Add(CreateOption(types[i], layer, i, config, run, rng));
-
-                UpdateCombatStreak(types, ref state);
-                map.Layers.Add(row);
-            }
-
-            ApplyGuaranteeBackfill(map, state, rng);
-            foreach (var row in map.Layers)
-            {
-                if (row.IsBoss || row.Options.Count < 3)
-                    continue;
-
-                var types = new List<ExpeditionNodeType>();
-                foreach (var option in row.Options)
-                    types.Add(option.NodeType);
-
-                EnsureCombatOptionIfNeeded(types, rng);
-                EnsureUniqueNodeTypes(types, row.LayerNumber, state, rng);
-                for (var i = 0; i < types.Count; i++)
-                {
-                    if (row.Options[i].NodeType == types[i])
-                        continue;
-
-                    row.Options[i].NodeType = types[i];
-                    row.Options[i].IsElite = types[i] == ExpeditionNodeType.Elite;
-                    if (types[i] is ExpeditionNodeType.Combat or ExpeditionNodeType.Elite)
-                        AssignMonsterEncounter(row.Options[i], row.LayerNumber, rng);
-                    FillOptionMeta(row.Options[i], row.LayerNumber, i, config, run, rng);
-                }
+                BuildChapter(map, first, boss, config, run, rng);
+                first = boss + 1;
             }
 
             return map;
+        }
+
+        static void BuildChapter(
+            ExpeditionMapState map,
+            int first,
+            int boss,
+            ExpeditionConfig config,
+            ExpeditionRunState run,
+            BattleRng rng)
+        {
+            var rows = BuildTopology(boss - first, first > 1, rng);
+            var types = new ExpeditionNodeType[rows.Count][];
+            for (var attempt = 0; attempt < MaxTypeAttempts; attempt++)
+            {
+                AssignTypes(rows, types, first > 1, rng);
+                if (MeetsChapterQuota(types))
+                    break;
+            }
+
+            for (var r = 0; r < rows.Count; r++)
+            {
+                var layerNumber = first + r;
+                var layer = new ExpeditionMapLayer { LayerNumber = layerNumber, IsRevealed = true };
+                for (var i = 0; i < rows[r].Count; i++)
+                {
+                    var option = CreateOption(types[r][i], layerNumber, i, config, run, rng);
+                    option.Column = rows[r][i].Column;
+                    option.NextIndices.AddRange(rows[r][i].Next);
+                    layer.Options.Add(option);
+                }
+
+                map.Layers.Add(layer);
+            }
+
+            var bossLayer = new ExpeditionMapLayer { LayerNumber = boss, IsBoss = true, IsRevealed = true };
+            bossLayer.Options.Add(CreateBossOption(boss));
+            map.Layers.Add(bossLayer);
+        }
+
+        sealed class MapNode
+        {
+            public int Column;
+            public readonly List<int> Next = new();
+        }
+
+        /// <summary>从起点放出几名“行路人”，每层左右最多移动一列且不交叉，走过的格子就是节点。</summary>
+        static List<List<MapNode>> BuildTopology(int rowCount, bool singleEntrance, BattleRng rng)
+        {
+            var walkers = new int[PathWalkersPerChapter];
+            var columns = new List<int>();
+            for (var c = 0; c < ColumnCount; c++)
+                columns.Add(c);
+            for (var w = 0; w < walkers.Length; w++)
+            {
+                var pick = rng.NextIndex(columns.Count);
+                walkers[w] = columns[pick];
+                columns.RemoveAt(pick);
+            }
+
+            System.Array.Sort(walkers);
+            var rows = new List<List<MapNode>>();
+            for (var r = 0; r < rowCount; r++)
+            {
+                var row = new List<MapNode>();
+                if (r == 0 && singleEntrance)
+                {
+                    row.Add(new MapNode { Column = ColumnCount / 2 });
+                    rows.Add(row);
+                    continue;
+                }
+
+                var previousWalkers = (int[])walkers.Clone();
+                if (r > 0 && !(r == 1 && singleEntrance))
+                {
+                    for (var w = 0; w < walkers.Length; w++)
+                    {
+                        var next = walkers[w] + rng.NextInt(-1, 2);
+                        var min = w > 0 ? walkers[w - 1] : 0;
+                        walkers[w] = System.Math.Max(min, System.Math.Min(ColumnCount - 1, next));
+                    }
+                }
+
+                foreach (var column in walkers)
+                {
+                    if (IndexOfColumn(row, column) < 0)
+                        row.Add(new MapNode { Column = column });
+                }
+
+                if (r > 0)
+                {
+                    var previous = rows[r - 1];
+                    for (var w = 0; w < walkers.Length; w++)
+                    {
+                        var from = r == 1 && singleEntrance
+                            ? 0
+                            : IndexOfColumn(previous, previousWalkers[w]);
+                        var to = IndexOfColumn(row, walkers[w]);
+                        if (from >= 0 && to >= 0 && !previous[from].Next.Contains(to))
+                            previous[from].Next.Add(to);
+                    }
+                }
+
+                rows.Add(row);
+            }
+
+            for (var r = 0; r + 1 < rows.Count; r++)
+                AddExtraBranches(rows[r], rows[r + 1], rng);
+
+            // Boss 前一层全部汇入 Boss。
+            if (rows.Count > 0)
+            {
+                foreach (var node in rows[rows.Count - 1])
+                    node.Next.Add(0);
+            }
+
+            return rows;
+        }
+
+        /// <summary>给只有一条出路的节点补岔路：只连相邻列，且不与已有连线交叉。</summary>
+        static void AddExtraBranches(List<MapNode> row, List<MapNode> nextRow, BattleRng rng)
+        {
+            for (var i = 0; i < row.Count; i++)
+            {
+                for (var to = 0; to < nextRow.Count; to++)
+                {
+                    if (row[i].Next.Count >= 3 || row[i].Next.Contains(to)
+                        || System.Math.Abs(nextRow[to].Column - row[i].Column) > 1
+                        || rng.NextIndex(100) >= ExtraBranchChancePercent)
+                        continue;
+
+                    var crosses = false;
+                    for (var j = 0; j < row.Count && !crosses; j++)
+                    {
+                        foreach (var other in row[j].Next)
+                            crosses |= j < i && other > to || j > i && other < to;
+                    }
+
+                    if (!crosses)
+                        row[i].Next.Add(to);
+                }
+
+                row[i].Next.Sort();
+            }
+        }
+
+        static int IndexOfColumn(List<MapNode> row, int column)
+        {
+            for (var i = 0; i < row.Count; i++)
+            {
+                if (row[i].Column == column)
+                    return i;
+            }
+
+            return -1;
+        }
+
+        static void AssignTypes(
+            List<List<MapNode>> rows,
+            ExpeditionNodeType[][] types,
+            bool startsWithCamp,
+            BattleRng rng)
+        {
+            var rowCount = rows.Count;
+            for (var r = 0; r < rowCount; r++)
+            {
+                types[r] = new ExpeditionNodeType[rows[r].Count];
+                for (var i = 0; i < rows[r].Count; i++)
+                    types[r][i] = PickType(rows, types, r, i, rowCount, startsWithCamp, rng);
+            }
+        }
+
+        static ExpeditionNodeType PickType(
+            List<List<MapNode>> rows,
+            ExpeditionNodeType[][] types,
+            int r,
+            int index,
+            int rowCount,
+            bool startsWithCamp,
+            BattleRng rng)
+        {
+            var layer = r + 1;
+            if (r == 0)
+                return startsWithCamp ? ExpeditionNodeType.Shrine : ExpeditionNodeType.Combat;
+            if (r == rowCount - 1 && rowCount >= 4)
+                return ExpeditionNodeType.Shrine;
+            if (layer == TreasureLayerInChapter && rowCount >= TreasureLayerInChapter + 2)
+                return ExpeditionNodeType.Treasure;
+
+            var parentPeaceful = false;
+            var parentElite = false;
+            var siblings = new HashSet<ExpeditionNodeType>();
+            for (var p = 0; p < rows[r - 1].Count; p++)
+            {
+                if (!rows[r - 1][p].Next.Contains(index))
+                    continue;
+
+                parentPeaceful |= !IsFight(types[r - 1][p]);
+                parentElite |= types[r - 1][p] == ExpeditionNodeType.Elite;
+                foreach (var sibling in rows[r - 1][p].Next)
+                {
+                    if (sibling < index)
+                        siblings.Add(types[r][sibling]);
+                }
+            }
+
+            var nextIsPeaceful = r + 1 == rowCount - 1 && rowCount >= 4
+                                 || layer + 1 == TreasureLayerInChapter && rowCount >= TreasureLayerInChapter + 2;
+            var eliteAllowed = layer >= EliteFirstLayerInChapter && !parentElite;
+            var pool = new List<(ExpeditionNodeType type, int weight)>
+            {
+                (ExpeditionNodeType.Combat, 34)
+            };
+            if (eliteAllowed)
+                pool.Add((ExpeditionNodeType.Elite, 18));
+
+            if (!parentPeaceful && !nextIsPeaceful)
+            {
+                pool.Add((ExpeditionNodeType.Event, 30));
+                pool.Add((ExpeditionNodeType.Shop, layer >= 3 ? 14 : 0));
+                pool.Add((ExpeditionNodeType.Shrine, layer >= 4 ? 13 : 0));
+                pool.Add((ExpeditionNodeType.Treasure, layer >= 3 ? 5 : 0));
+            }
+
+            // 同一岔路口尽量给出不同类型，选择才有意义。
+            var total = 0;
+            for (var i = 0; i < pool.Count; i++)
+            {
+                if (siblings.Contains(pool[i].type))
+                    pool[i] = (pool[i].type, pool[i].weight / 6);
+                total += pool[i].weight;
+            }
+
+            var roll = rng.NextInt(0, System.Math.Max(1, total));
+            foreach (var entry in pool)
+            {
+                roll -= entry.weight;
+                if (roll < 0)
+                    return entry.type;
+            }
+
+            return ExpeditionNodeType.Combat;
+        }
+
+        static bool IsFight(ExpeditionNodeType type) =>
+            type is ExpeditionNodeType.Combat or ExpeditionNodeType.Elite or ExpeditionNodeType.Boss;
+
+        /// <summary>每章至少：1 商店、2 精英、2 事件、1 额外祭坛（短图只要求能生成）。</summary>
+        static bool MeetsChapterQuota(ExpeditionNodeType[][] types)
+        {
+            if (types.Length < 12)
+                return true;
+
+            int shops = 0, elites = 0, events = 0, shrines = 0;
+            for (var r = 1; r < types.Length - 1; r++)
+            {
+                foreach (var type in types[r])
+                {
+                    switch (type)
+                    {
+                        case ExpeditionNodeType.Shop: shops++; break;
+                        case ExpeditionNodeType.Elite: elites++; break;
+                        case ExpeditionNodeType.Event: events++; break;
+                        case ExpeditionNodeType.Shrine: shrines++; break;
+                    }
+                }
+            }
+
+            return shops >= 2 && elites >= 2 && events >= 3 && shrines >= 1;
         }
 
         public static void ForceBossLayer(ExpeditionMapState map, int layerNumber)
@@ -94,245 +318,6 @@ namespace Grimhand.Expedition.Map
             layer.IsBoss = true;
             layer.Options.Clear();
             layer.Options.Add(CreateBossOption(layerNumber));
-        }
-
-        static int RollOptionCount(int layer, BattleRng rng)
-        {
-            if (layer == 1)
-                return 1;
-
-            return rng.NextInt(2, 5);
-        }
-
-        static void EnsureCombatOptionIfNeeded(List<ExpeditionNodeType> types, BattleRng rng)
-        {
-            if (types == null || types.Count < 3)
-                return;
-
-            foreach (var type in types)
-            {
-                if (type is ExpeditionNodeType.Combat or ExpeditionNodeType.Elite)
-                    return;
-            }
-
-            types[rng.NextIndex(types.Count)] = ExpeditionNodeType.Combat;
-        }
-
-        static List<ExpeditionNodeType> RollNodeTypes(int layer, int count, GenState state, BattleRng rng)
-        {
-            var result = new List<ExpeditionNodeType>();
-            var pool = BuildPool(layer, state);
-
-            while (result.Count < count && pool.Count > 0)
-            {
-                var pick = pool[rng.NextIndex(pool.Count)];
-                pool.Remove(pick);
-                if (result.Contains(pick))
-                    continue;
-
-                result.Add(pick);
-            }
-
-            while (result.Count < count)
-            {
-                if (!TryPickUniqueNodeType(result, layer, state, rng, out var filler))
-                    break;
-
-                result.Add(filler);
-            }
-
-            return result;
-        }
-
-        static bool TryPickUniqueNodeType(
-            List<ExpeditionNodeType> existing,
-            int layer,
-            GenState state,
-            BattleRng rng,
-            out ExpeditionNodeType type)
-        {
-            var pool = BuildPool(layer, state);
-            for (var attempt = 0; attempt < pool.Count; attempt++)
-            {
-                var pick = pool[rng.NextIndex(pool.Count)];
-                if (existing.Contains(pick))
-                    continue;
-
-                type = pick;
-                return true;
-            }
-
-            foreach (ExpeditionNodeType candidate in System.Enum.GetValues(typeof(ExpeditionNodeType)))
-            {
-                if (candidate == ExpeditionNodeType.Boss)
-                    continue;
-                if (candidate == ExpeditionNodeType.Elite && layer < 4)
-                    continue;
-                if (existing.Contains(candidate))
-                    continue;
-
-                type = candidate;
-                return true;
-            }
-
-            type = ExpeditionNodeType.Combat;
-            return !existing.Contains(type);
-        }
-
-        static void EnsureUniqueNodeTypes(
-            List<ExpeditionNodeType> types,
-            int layer,
-            GenState state,
-            BattleRng rng)
-        {
-            if (types == null || types.Count <= 1)
-                return;
-
-            for (var i = 0; i < types.Count; i++)
-            {
-                for (var j = i + 1; j < types.Count; j++)
-                {
-                    if (types[i] != types[j])
-                        continue;
-
-                    if (!TryPickUniqueNodeType(types, layer, state, rng, out var replacement))
-                        replacement = ExpeditionNodeType.Event;
-
-                    types[j] = replacement;
-                }
-            }
-        }
-
-        static bool RowContainsType(ExpeditionMapLayer row, ExpeditionNodeType type)
-        {
-            foreach (var option in row.Options)
-            {
-                if (option.NodeType == type)
-                    return true;
-            }
-
-            return false;
-        }
-
-        static List<ExpeditionNodeType> BuildPool(int layer, GenState state)
-        {
-            var pool = new List<ExpeditionNodeType>();
-            var stage = layer <= 7 ? 0 : layer <= 14 ? 1 : 2;
-
-            AddWeighted(pool, ExpeditionNodeType.Combat, stage == 0 ? 45 : stage == 1 ? 35 : 25);
-            if (layer >= 4)
-                AddWeighted(pool, ExpeditionNodeType.Elite, stage == 1 ? 12 : 18);
-
-            AddWeighted(pool, ExpeditionNodeType.Event, 20);
-            AddWeighted(pool, ExpeditionNodeType.Treasure, 8);
-            AddWeighted(pool, ExpeditionNodeType.Shrine, 5);
-            AddWeighted(pool, ExpeditionNodeType.Shop, stage == 0 ? 15 : stage == 1 ? 15 : 12);
-
-            if (state.ConsecutiveCombatLayers >= 2)
-            {
-                pool.RemoveAll(t => t == ExpeditionNodeType.Combat || t == ExpeditionNodeType.Elite);
-                if (pool.Count == 0)
-                    pool.Add(ExpeditionNodeType.Event);
-            }
-
-            return pool;
-        }
-
-        static void AddWeighted(List<ExpeditionNodeType> pool, ExpeditionNodeType type, int weight)
-        {
-            for (var i = 0; i < weight; i++)
-                pool.Add(type);
-        }
-
-        static void ApplyGuarantees(int layer, int layerCount, List<ExpeditionNodeType> types, GenState state, BattleRng rng)
-        {
-            if (layer is >= 3 and <= 10 && !state.MerchantPlaced && !types.Contains(ExpeditionNodeType.Shop))
-            {
-                types[rng.NextIndex(types.Count)] = ExpeditionNodeType.Shop;
-                state.MerchantPlaced = true;
-            }
-
-            if (layer >= 4 && layer <= layerCount - 2 && !state.ElitePlaced && !types.Contains(ExpeditionNodeType.Elite))
-            {
-                types[rng.NextIndex(types.Count)] = ExpeditionNodeType.Elite;
-                state.ElitePlaced = true;
-            }
-
-            if (layer <= layerCount - 1 && !state.TreasureOrShrinePlaced &&
-                !types.Contains(ExpeditionNodeType.Treasure) && !types.Contains(ExpeditionNodeType.Shrine))
-            {
-                types[rng.NextIndex(types.Count)] =
-                    rng.NextInt(0, 2) == 0 ? ExpeditionNodeType.Treasure : ExpeditionNodeType.Shrine;
-                state.TreasureOrShrinePlaced = true;
-            }
-        }
-
-        static void ApplyGuaranteeBackfill(ExpeditionMapState map, GenState state, BattleRng rng)
-        {
-            for (var layer = 1; layer < map.ChapterLayerCount; layer++)
-            {
-                var row = map.GetLayer(layer);
-                if (row == null || row.IsBoss || row.Options.Count == 0)
-                    continue;
-
-                if (!state.MerchantPlaced && layer is >= 3 and <= 10)
-                {
-                    if (!RowContainsType(row, ExpeditionNodeType.Shop))
-                    {
-                        var idx = rng.NextIndex(row.Options.Count);
-                        row.Options[idx].NodeType = ExpeditionNodeType.Shop;
-                        FillOptionMeta(row.Options[idx], layer, idx, null, null, rng);
-                    }
-
-                    state.MerchantPlaced = true;
-                }
-
-                if (!state.ElitePlaced && layer >= 4 && layer <= map.ChapterLayerCount - 2)
-                {
-                    if (!RowContainsType(row, ExpeditionNodeType.Elite))
-                    {
-                        var idx = rng.NextIndex(row.Options.Count);
-                        row.Options[idx].NodeType = ExpeditionNodeType.Elite;
-                        row.Options[idx].IsElite = true;
-                        AssignMonsterEncounter(row.Options[idx], layer, rng);
-                        FillOptionMeta(row.Options[idx], layer, idx, null, null, rng);
-                    }
-
-                    state.ElitePlaced = true;
-                }
-
-                if (row.Options.Count >= 2)
-                {
-                    var types = new List<ExpeditionNodeType>();
-                    foreach (var option in row.Options)
-                        types.Add(option.NodeType);
-
-                    EnsureUniqueNodeTypes(types, layer, state, rng);
-                    for (var i = 0; i < types.Count; i++)
-                    {
-                        if (row.Options[i].NodeType == types[i])
-                            continue;
-
-                        row.Options[i].NodeType = types[i];
-                        row.Options[i].IsElite = types[i] == ExpeditionNodeType.Elite;
-                        if (types[i] is ExpeditionNodeType.Combat or ExpeditionNodeType.Elite)
-                            AssignMonsterEncounter(row.Options[i], layer, rng);
-                        FillOptionMeta(row.Options[i], layer, i, null, null, rng);
-                    }
-                }
-            }
-        }
-
-        static void UpdateCombatStreak(List<ExpeditionNodeType> types, ref GenState state)
-        {
-            var hasCombat = false;
-            foreach (var type in types)
-            {
-                if (type is ExpeditionNodeType.Combat or ExpeditionNodeType.Elite)
-                    hasCombat = true;
-            }
-
-            state.ConsecutiveCombatLayers = hasCombat ? state.ConsecutiveCombatLayers + 1 : 0;
         }
 
         static ExpeditionMapOption CreateOption(
@@ -405,18 +390,19 @@ namespace Grimhand.Expedition.Map
                     option.Description = "开箱获得卡牌、金币或消耗品。";
                     break;
                 case ExpeditionNodeType.Event:
-                    option.EventId = ExpeditionEventRoller.PickEventId(run, rng);
+                    // 事件在踏入节点时按当时的金币、遗物、队伍条件抽取，不在生成地图时写死。
+                    option.EventId = "";
                     option.DisplayName = Pick(ExpeditionNodeNames.MysteryPath, layer, index);
                     option.Description = ExpeditionRouteCopy.MysteryPathDescription;
                     break;
                 case ExpeditionNodeType.Shop:
                     option.DisplayName = Pick(ExpeditionNodeNames.Shop, layer, index);
-                    option.Description = "购买卡牌、删牌或治疗。";
+                    option.Description = "购买卡包、遗物与消耗品，也可以花钱删牌。";
                     break;
                 case ExpeditionNodeType.Shrine:
                     option.ShrineId = "";
                     option.DisplayName = "祭坛";
-                    option.Description = "刻印卡牌、强化角色，或直接离开。";
+                    option.Description = "生火休整回复生命，刻印或强化卡牌。";
                     break;
             }
         }

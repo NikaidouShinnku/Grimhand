@@ -103,6 +103,7 @@ namespace Grimhand.Expedition
 
         public static string Roll(int floor, bool isElite, BattleRng rng)
         {
+            floor = ExpeditionRegionRules.ToThreatFloor(floor);
             var pool = new List<MonsterEncounterDefinition>();
             foreach (var entry in All)
             {

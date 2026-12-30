@@ -96,18 +96,18 @@ namespace Grimhand.Expedition
         }
 
         /// <summary>
-        /// 金币必出；数量按层分段：&lt;20 用配置默认，20–39 → 30–45，≥40 → 50–65。
+        /// 金币必出；数量按层分段：洞穴用配置默认，地牢 → 30–45，海渊 → 50–65。
         /// </summary>
         static void ResolveChestGoldRange(ExpeditionConfig config, int floor, out int min, out int max)
         {
-            if (floor >= 40)
+            if (floor >= ExpeditionRegionRules.AbyssStartLayer)
             {
                 min = 50;
                 max = 65;
                 return;
             }
 
-            if (floor >= 20)
+            if (floor >= ExpeditionRegionRules.DungeonStartLayer)
             {
                 min = 30;
                 max = 45;
@@ -176,7 +176,7 @@ namespace Grimhand.Expedition
             return (int)System.Math.Round(baseGold * (1f + mods.GoldBonusPercent / 100f));
         }
 
-        static string PickRandomRelicId(IReadOnlyList<string> owned, ExpeditionRunState run, BattleRng rng)
+        public static string PickRandomRelicId(IReadOnlyList<string> owned, ExpeditionRunState run, BattleRng rng)
         {
             var pool = new List<string>();
             foreach (var relic in RelicDatabase.All)

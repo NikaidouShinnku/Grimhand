@@ -294,7 +294,12 @@ namespace Grimhand.Battle.Rules
                 drawPile.Add(instance);
             }
 
-            DeckRules.ShuffleDrawPile(state, team, rng, events);
+            // 持续伤害 / 天赋触发的召唤没有传入随机源，用战斗状态推导一个稳定种子。
+            DeckRules.ShuffleDrawPile(
+                state,
+                team,
+                rng ?? new BattleRng(unchecked(state.TurnNumber * 97 + state.NextCardInstanceId)),
+                events);
         }
 
         public static CardInstanceState CreateDeckCardInstance(BattleState state, CardTemplate template)

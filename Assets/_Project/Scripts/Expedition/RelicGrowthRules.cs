@@ -4,10 +4,10 @@ using Grimhand.Expedition.Model;
 
 namespace Grimhand.Expedition
 {
-    /// <summary>遗物每 20 层成长一次（对照遗物表「后续成长」列）。</summary>
+    /// <summary>遗物每章（15 层）成长一次（对照遗物表「后续成长」列）。</summary>
     public static class RelicGrowthRules
     {
-        public const int FloorsPerGrowthTier = 20;
+        public const int FloorsPerGrowthTier = ExpeditionRegionRules.LayersPerChapter;
 
         public static int GrowthTiersForFloor(int floor) =>
             floor > 0 ? floor / FloorsPerGrowthTier : 0;

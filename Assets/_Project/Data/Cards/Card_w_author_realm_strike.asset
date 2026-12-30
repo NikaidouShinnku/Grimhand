@@ -13,17 +13,18 @@ MonoBehaviour:
   m_Name: Card_w_author_realm_strike
   m_EditorClassIdentifier: Grimhand.Content::Grimhand.Content.CardDefinitionSO
   CardId: w_author_realm_strike
-  DisplayName: "\u4F5C\u8005\u5883\u7684\u4E00\u51FB"
+  DisplayName: "\u7EC8\u5C40\u4E00\u51FB"
   OwnerCharacterId: char_knight
-  Cost: 0
+  Cost: 3
   CardType: 0
   Keywords:
   - aoe
+  - exhaust
   Rarity: 4
   Actions:
   - Type: 0
     Target: 12
-    Value: 9999
+    Value: 28
     StatusId: 
     Stacks: 1
     Duration: -1

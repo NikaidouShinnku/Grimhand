@@ -31,6 +31,8 @@ namespace Grimhand.Expedition
             target.LastGoldReward = source.LastGoldReward;
             target.LastXpReward = source.LastXpReward;
             target.TotalGoldGained = source.TotalGoldGained;
+            target.MapStartLayer = source.MapStartLayer;
+            target.ShopCardRemovals = source.ShopCardRemovals;
             target.TotalXpGained = source.TotalXpGained;
             target.SharedXpPool = source.SharedXpPool;
             target.LastBattleWasElite = source.LastBattleWasElite;
@@ -202,8 +204,10 @@ namespace Grimhand.Expedition
                         EventId = option.EventId,
                         ShrineId = option.ShrineId,
                         TreasureTier = option.TreasureTier,
-                        IsElite = option.IsElite
+                        IsElite = option.IsElite,
+                        Column = option.Column
                     });
+                    copy.Options[copy.Options.Count - 1].NextIndices.AddRange(option.NextIndices);
                 }
 
                 map.Layers.Add(copy);
@@ -342,6 +346,7 @@ namespace Grimhand.Expedition
                 return;
 
             target.RefreshCount = source.RefreshCount;
+            target.CardRemovalUsed = source.CardRemovalUsed;
             foreach (var offer in source.Offers)
             {
                 target.Offers.Add(new ShopOffer
@@ -379,7 +384,8 @@ namespace Grimhand.Expedition
             var copy = new ExpeditionCardAltarState
             {
                 SourceLayer = source.SourceLayer,
-                EngraveSlotUsed = source.EngraveSlotUsed
+                EngraveSlotUsed = source.EngraveSlotUsed,
+                CampfireUsed = source.CampfireUsed
             };
             foreach (var pair in source.Drafts)
             {

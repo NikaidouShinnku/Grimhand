@@ -72,7 +72,7 @@ namespace Grimhand.Battle.Tests
                 else if(stage == -2)
                 {
                     Find<LibraryCodexOverlayView>().Hide();
-                    Require(CharacterUnlockRules.RecordVictory(profile.Meta,20,true,false,false,"char_skeleton_king"),"Unlock failed.");
+                    Require(CharacterUnlockRules.RecordFloorReached(profile.Meta,5,false,false),"Unlock failed.");
                     Invoke(flow,"OpenTalentCamp");
                 }
                 else if(stage == -1){}

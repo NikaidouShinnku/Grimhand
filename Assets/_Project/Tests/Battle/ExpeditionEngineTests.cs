@@ -246,7 +246,7 @@ namespace Grimhand.Battle.Tests
         }
 
         [Test]
-        public void CampDeck_FromRoster_StaysInAltarCollectionUntilExtracted()
+        public void CampDeck_FromRoster_IsTheBattleDeck()
         {
             var config = BuildConfigWithKnightDeck(4);
             var roster = new CampRosterState();
@@ -263,14 +263,24 @@ namespace Grimhand.Battle.Tests
             engine.StartRun(roster);
             var snap = engine.Run.Party[0];
 
-            Assert.IsFalse(snap.UsesCampDeckAsBattleBase);
-            Assert.AreEqual(4, ExpeditionRunDeckRules.CountMemberDeck(config, snap));
+            Assert.IsTrue(snap.UsesCampDeckAsBattleBase);
+            Assert.AreEqual(CampRosterState.DeckSize, ExpeditionRunDeckRules.CountMemberDeck(config, snap));
             foreach (var entry in ExpeditionRunDeckCatalog.CollectMemberDeckEntries(config, snap))
-                StringAssert.StartsWith("base_", entry.Template.DefinitionId);
+                StringAssert.StartsWith("camp_card_", entry.Template.DefinitionId);
 
-            Assert.AreEqual(
-                CampRosterState.DeckSize,
-                ExpeditionRunDeckRules.GetAvailableCollectionIndices(engine.Run, snap).Count);
+            Assert.AreEqual(0, ExpeditionRunDeckRules.GetAvailableCollectionIndices(engine.Run, snap).Count);
+        }
+
+        [Test]
+        public void CampDeck_EmptySlotsFallBackToStarterCards()
+        {
+            var starters = new List<string> { "s0", "s1", "s2", "s3", "s4", "s5", "s6" };
+            CollectionAssert.AreEqual(starters, CampStarterDeckRules.ResolveBattleDeck(starters, new List<string>()));
+
+            var camp = new List<string> { "", "mine", "", "", "", "", "", "extra", "", "" };
+            CollectionAssert.AreEqual(
+                new[] { "s0", "mine", "s2", "s3", "s4", "s5", "s6", "extra" },
+                CampStarterDeckRules.ResolveBattleDeck(starters, camp));
         }
 
         [Test]
@@ -351,54 +361,6 @@ namespace Grimhand.Battle.Tests
             Assert.IsTrue(engine.Run.CardAltar.Drafts["char_knight"].Confirmed);
             Assert.IsTrue(engine.TryLeaveAltar());
             Assert.AreEqual(ExpeditionPhase.RouteSelect, engine.Run.Phase);
-        }
-
-        [Test]
-        public void CardAltar_ConfirmAppliesAllMemberDrafts()
-        {
-            var config = BuildConfigWithThreePlayerDecks(2);
-            var engine = new ExpeditionEngine(config);
-            engine.StartRun();
-            AttachCampCollection(engine.Run, "char_knight", "altar_knight");
-            for (var i = 1; i < CampRosterState.DeckSize; i++)
-                engine.Run.Party[0].CampDeckCardIds.Add($"char_knight_camp_{i}");
-            engine.Run.RunStartCampDecks["char_knight"] = new List<string>(engine.Run.Party[0].CampDeckCardIds);
-            AttachCampCollection(engine.Run, "char_mage", "altar_mage");
-            for (var i = 1; i < CampRosterState.DeckSize; i++)
-                engine.Run.Party[1].CampDeckCardIds.Add($"char_mage_camp_{i}");
-            engine.Run.RunStartCampDecks["char_mage"] = new List<string>(engine.Run.Party[1].CampDeckCardIds);
-            AttachCampCollection(engine.Run, "char_ranger", "altar_ranger");
-            for (var i = 1; i < CampRosterState.DeckSize; i++)
-                engine.Run.Party[2].CampDeckCardIds.Add($"char_ranger_camp_{i}");
-            engine.Run.RunStartCampDecks["char_ranger"] = new List<string>(engine.Run.Party[2].CampDeckCardIds);
-
-            engine.Run.PendingRoutes.Clear();
-            engine.Run.PendingRoutes.Add(new ExpeditionRouteOption
-            {
-                NodeType = ExpeditionNodeType.Shrine,
-                LayerNumber = 1,
-                MapOptionIndex = 0
-            });
-            Assert.IsTrue(engine.TrySelectRoute(0));
-
-            engine.SetCardAltarMemberDraft("char_knight", 0, "");
-            engine.SetCardAltarMemberDraft("char_mage", 0, "");
-            engine.SetCardAltarMemberDraft("char_ranger", 0, "");
-            Assert.IsTrue(engine.TryConfirmCardAltar("char_knight"));
-            Assert.IsTrue(engine.TryConfirmCardAltar("char_mage"));
-            Assert.IsTrue(engine.TryConfirmCardAltar("char_ranger"));
-            Assert.AreEqual(ExpeditionPhase.ShrineChoice, engine.Run.Phase);
-            Assert.IsTrue(engine.TryLeaveAltar());
-
-            foreach (var memberId in new[] { "char_knight", "char_mage", "char_ranger" })
-            {
-                Assert.IsTrue(CampCollectionProgress.IsExtracted(engine.Run, memberId, 0), memberId);
-                Assert.AreEqual(
-                    CampRosterState.DeckSize - 1,
-                    ExpeditionRunDeckRules.GetAvailableCollectionIndices(
-                        engine.Run,
-                        FindMember(engine.Run.Party, memberId)).Count);
-            }
         }
 
         [Test]
@@ -502,6 +464,7 @@ namespace Grimhand.Battle.Tests
         static void AttachCampCollection(ExpeditionRunState run, string memberId, params string[] cardIds)
         {
             var member = FindMember(run.Party, memberId);
+            member.UsesCampDeckAsBattleBase = false;
             member.CampDeckCardIds.Clear();
             foreach (var id in cardIds)
                 member.CampDeckCardIds.Add(id);

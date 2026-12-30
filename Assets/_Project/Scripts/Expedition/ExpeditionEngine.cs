@@ -509,7 +509,10 @@ namespace Grimhand.Expedition
 
             CampRunPartyApplier.Apply(roster, _run, meta);
             foreach (var member in _run.Party)
+            {
                 member.UsesCampDeckAsBattleBase = true;
+                CampStarterDeckRules.ApplyAsBattleBase(_config, member);
+            }
 
             ExpeditionDeckInstanceRules.EnsurePartyBaseDeckInstances(_config, _run.Party);
             CampDeckOwnershipRules.SyncRunStartCampDecks(_run);

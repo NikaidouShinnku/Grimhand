@@ -52,29 +52,36 @@ namespace Grimhand.Presentation.Battle
             var settings = _text.GetGenerationSettings(new Vector2(size.x, 0f));
             settings.resizeTextForBestFit = false;
             settings.verticalOverflow = VerticalWrapMode.Overflow;
-            var chosen = _min;
-            for (var candidate = _max; candidate > _min; candidate--)
+            var value = _fittedText;
+            for (var candidate = _max; candidate >= _min; candidate--)
             {
                 settings.fontSize = candidate;
-                if (Generator.GetPreferredHeight(_fittedText, settings) / _text.pixelsPerUnit > size.y * UsableHeight)
+                _text.fontSize = candidate;
+                if (Overflows(_fittedText, settings, size.y))
                     continue;
 
-                chosen = candidate;
-                break;
+                // 标点换行可能多占一行，要连它一起放得下
+                value = KeepPunctuationOffLineStart(_fittedText, settings);
+                if (!Overflows(value, settings, size.y))
+                    break;
             }
 
-            _text.fontSize = chosen;
-            settings.fontSize = chosen;
-            KeepPunctuationOffLineStart(settings);
+            if (value == _text.text)
+                return;
+
+            _text.text = value;
+            _fittedText = value;
         }
 
+        bool Overflows(string value, TextGenerationSettings settings, float height) =>
+            Generator.GetPreferredHeight(value, settings) / _text.pixelsPerUnit > height * UsableHeight;
+
         /// <summary>中文标点不放在行首：把上一行最后一个字一起带到下一行。</summary>
-        void KeepPunctuationOffLineStart(TextGenerationSettings settings)
+        static string KeepPunctuationOffLineStart(string value, TextGenerationSettings settings)
         {
             const string closing = "，。、；：！？）】」%";
             const int maxFixes = 4;
             settings.updateBounds = false;
-            var value = _text.text;
             for (var pass = 0; pass < maxFixes; pass++)
             {
                 Generator.Populate(value, settings);
@@ -96,11 +103,7 @@ namespace Grimhand.Presentation.Battle
                 value = value.Insert(at, "\n");
             }
 
-            if (value == _text.text)
-                return;
-
-            _text.text = value;
-            _fittedText = value;
+            return value;
         }
     }
 }

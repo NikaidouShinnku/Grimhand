@@ -57,6 +57,25 @@ namespace Grimhand.Battle.Tests
             Assert.Greater(battle.State.EnemyPlan.PlayQueue.Count, 0, id);
         }
 
+        [Test]
+        public void TrainingGround_UsesStarterCardsWhenCampSlotsAreEmpty()
+        {
+            var config = Config();
+            var roster = new CampRosterState();
+            foreach (var id in new[] { "char_knight", "char_mage", "char_ranger" })
+            {
+                var loadout = new CampMemberLoadout { CharacterDefinitionId = id, DisplayName = id };
+                CampRosterLoadoutRules.EnsureDeckStructure(loadout);
+                roster.Members.Add(loadout);
+            }
+
+            var engine = new ExpeditionEngine(config);
+            engine.StartTrainingGround(roster, CampMetaState.CreateNewProfile(), config.CombatEncounters[0]);
+            var battle = new BattleEngine(engine.Run.CurrentBattleConfig);
+            battle.StartBattle();
+            Assert.Greater(battle.State.PlayerHand.Count, 0);
+        }
+
         [TestCase(CardPackIds.Common)]
         [TestCase(CardPackIds.Advanced)]
         [TestCase(CardPackIds.Master)]

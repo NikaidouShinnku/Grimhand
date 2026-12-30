@@ -40,7 +40,7 @@ namespace Grimhand.Presentation.Battle
         const string LegacyPortraitClipName = "PortraitClip";
         static readonly Vector2 NamePanelAnchorMin = new(0.08f, 0.322f);
         static readonly Vector2 NamePanelAnchorMax = new(0.92f, 0.410f);
-        static readonly Vector2 StatsPanelAnchorMin = new(0.10f, 0.085f);
+        static readonly Vector2 StatsPanelAnchorMin = new(0.10f, 0.112f);
         static readonly Vector2 StatsPanelAnchorMax = new(0.90f, 0.322f);
 
         const int NameFontSize = 15;

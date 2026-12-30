@@ -85,6 +85,7 @@ namespace Grimhand.Presentation.Battle
         string _combatantId;
         bool _hovered;
         bool _targetMode;
+        bool _ownerHighlight;
         bool _isValidTarget;
         bool _displayAlive = true;
         bool _showExpBar;
@@ -217,7 +218,7 @@ namespace Grimhand.Presentation.Battle
             // 战斗结束/遮罩盖住时 PointerExit 可能丢失，超时清掉残留信息框
             SyncHoverWithPointer();
 
-            if (_targetMode && _isValidTarget && _displayAlive)
+            if (ShowsOutline)
                 SyncTargetOutlineLayer();
 
             if (_portraitView == null || _currentUnit == null)
@@ -1249,7 +1250,9 @@ namespace Grimhand.Presentation.Battle
             var mat = GetWhiteSilhouetteMaterial();
             if (mat != null)
                 _targetOutlineImage.material = mat;
-            _targetOutlineImage.color = TargetOutlineTint;
+            _targetOutlineImage.color = _targetMode && _isValidTarget
+                ? TargetOutlineTint
+                : CharacterIdentity.ColorOf(_currentUnit?.CharacterDefinitionId);
 
             // 灰白剪影在彩色立绘正下方
             var baseIdx = Mathf.Min(
@@ -1265,9 +1268,22 @@ namespace Grimhand.Presentation.Battle
             SyncTargetOutlineTransform();
         }
 
+        bool ShowsOutline => _displayAlive && ((_targetMode && _isValidTarget) || _ownerHighlight);
+
+        /// <summary>悬停手牌时，用角色色描边标出这张牌由谁打出。</summary>
+        public void SetOwnerHighlight(bool on)
+        {
+            if (_ownerHighlight == on)
+                return;
+
+            _ownerHighlight = on;
+            ApplyTargetVisuals();
+        }
+
+
         void ApplyTargetVisuals()
         {
-            var showTarget = _targetMode && _isValidTarget && _displayAlive;
+            var showTarget = ShowsOutline;
 
             if (targetHighlight != null)
                 targetHighlight.gameObject.SetActive(false);

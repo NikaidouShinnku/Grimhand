@@ -246,8 +246,11 @@ namespace Grimhand.Presentation.Battle
             BattleUiLayoutRuntimeFix.EnsureInteractiveHudAboveActionOrderBar(chromeRoot);
         }
 
-        public void ShowActiveCard(int cardInstanceId) =>
+        public void ShowActiveCard(int cardInstanceId)
+        {
             _activeCardBanner?.Show(cardInstanceId);
+            _actionOrderBar?.MarkActive(cardInstanceId);
+        }
 
         public void HideActiveCard() =>
             _activeCardBanner?.Hide();
@@ -1873,6 +1876,7 @@ namespace Grimhand.Presentation.Battle
             }
             else
             {
+                _actionOrderBar.ClearProgress();
                 var hasPlayerCards = draft != null && draft.SelectedQueue.Count > 0;
                 var steps = _session.Engine.PreviewResolutionSteps();
                 entries = BattleUiFormatters.BuildActionOrderVisualEntries(state, draft, steps);
@@ -1922,12 +1926,24 @@ namespace Grimhand.Presentation.Battle
         {
             ShowKeywordTooltip(card, anchor);
             SetOrderPreviewCard(card?.InstanceId ?? 0);
+            HighlightCardOwner(card);
+        }
+
+        void HighlightCardOwner(CardInstanceState card)
+        {
+            var state = _session?.Engine?.State;
+            var ownerId = state != null && card != null
+                ? Grimhand.Battle.Rules.PositionRules.GetOwnerCombatantId(state, card)
+                : null;
+            foreach (var slot in playerSlots)
+                slot?.SetOwnerHighlight(ownerId != null && slot.CombatantId == ownerId);
         }
 
         void HandleHandCardHoverExit()
         {
             HideKeywordTooltip();
             SetOrderPreviewCard(0);
+            HighlightCardOwner(null);
         }
 
         void SetOrderPreviewCard(int cardInstanceId)
@@ -2313,7 +2329,9 @@ namespace Grimhand.Presentation.Battle
         {
             var expedition = _session.IsExpeditionMode;
             var training = _session.Expedition?.Run?.IsTrainingGround == true;
-            var layer = ExpeditionPathArt.ResolvePresentationLayer(_session.Expedition?.Run);
+            var layer = Mathf.Max(
+                ExpeditionPathArt.ResolvePresentationLayer(_session.Expedition?.Run),
+                _session.Expedition?.Run?.MapStartLayer ?? 1);
             var phase = _session.Expedition?.Run?.Phase;
             var bg = training
                 ? _uiIcons?.TrainingGroundBackground

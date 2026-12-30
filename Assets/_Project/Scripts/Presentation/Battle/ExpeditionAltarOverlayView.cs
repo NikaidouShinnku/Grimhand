@@ -71,10 +71,11 @@ namespace Grimhand.Presentation.Battle
         }
 
         // 一级四服务 2×2：压低高度，避开「选择一项祭坛服务」
-        static readonly HubNormRect HubZoneSummon = new(0.120f, 0.375f, 0.480f, 0.585f);
-        static readonly HubNormRect HubZoneDistribute = new(0.520f, 0.375f, 0.880f, 0.585f);
-        static readonly HubNormRect HubZoneRest = new(0.120f, 0.145f, 0.480f, 0.355f);
-        static readonly HubNormRect HubZoneEngraving = new(0.520f, 0.145f, 0.880f, 0.355f);
+        static readonly HubNormRect HubZoneCampfire = new(0.080f, 0.375f, 0.350f, 0.585f);
+        static readonly HubNormRect HubZoneSummon = new(0.365f, 0.375f, 0.635f, 0.585f);
+        static readonly HubNormRect HubZoneDistribute = new(0.650f, 0.375f, 0.920f, 0.585f);
+        static readonly HubNormRect HubZoneRest = new(0.222f, 0.145f, 0.492f, 0.355f);
+        static readonly HubNormRect HubZoneEngraving = new(0.507f, 0.145f, 0.777f, 0.355f);
         static readonly HubNormRect HubZoneXpIcon = new(0.415f, 0.900f, 0.455f, 0.960f);
         static readonly HubNormRect HubZoneXpText = new(0.458f, 0.905f, 0.520f, 0.955f);
         static readonly HubNormRect HubZoneGoldIcon = new(0.530f, 0.895f, 0.575f, 0.960f);
@@ -347,14 +348,18 @@ namespace Grimhand.Presentation.Battle
             StretchFull(_hubLayer);
 
             var campfire = CreateHubOptionButton(
-                _hubLayer, "Campfire", HubZoneSummon, "♨", "营火休整",
-                $"免费，全队回复 {ExpeditionRecoveryRules.CampfireHealPercent}% 最大生命（每座祭坛一次）",
+                _hubLayer, "Campfire", HubZoneCampfire, "♨", "营火休整",
+                $"免费，全队回复 {ExpeditionRecoveryRules.CampfireHealPercent}% 最大生命\n每座祭坛一次",
                 () =>
                 {
                     if (_session.UseAltarCampfire())
                         Refresh();
                 });
             _campfireGroup = campfire.gameObject.AddComponent<CanvasGroup>();
+            CreateHubOptionButton(
+                _hubLayer, "Summon", HubZoneSummon, "◫", "召唤卡牌",
+                "从收藏取出卡牌，加入或替换卡组",
+                () => { _screen = AltarScreen.SummonCards; Refresh(); });
             CreateHubOptionButton(
                 _hubLayer, "Distribute", HubZoneDistribute, "★", "分配经验",
                 "花费经验强化角色与卡牌",

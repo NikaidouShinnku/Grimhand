@@ -47,6 +47,7 @@ namespace Grimhand.Presentation.Battle
             public int CardInstanceId;
             public bool IsGhost;
             public bool Triggered;
+            public bool Resolved;
             public Color PlateColor;
             /// <summary>相对最终位置的偏移，逐帧收敛到 0，形成“让位 / 插入”的动画。</summary>
             public Vector2 Offset;
@@ -59,6 +60,24 @@ namespace Grimhand.Presentation.Battle
         static readonly Color TriggerColor = new(1f, 0.87f, 0.30f, 1f);
         const float SlideSharpness = 14f;
         const float InsertDrop = -90f;
+
+        int _activeInstanceId;
+        readonly HashSet<int> _resolvedInstanceIds = new();
+
+        /// <summary>结算到哪张牌：放大当前牌，已结算的变暗。</summary>
+        public void MarkActive(int cardInstanceId)
+        {
+            if (_activeInstanceId != 0 && _activeInstanceId != cardInstanceId)
+                _resolvedInstanceIds.Add(_activeInstanceId);
+            _activeInstanceId = cardInstanceId;
+            _resolvedInstanceIds.Remove(cardInstanceId);
+        }
+
+        public void ClearProgress()
+        {
+            _activeInstanceId = 0;
+            _resolvedInstanceIds.Clear();
+        }
 
         readonly Dictionary<int, Vector2> _previousPositions = new();
         readonly HashSet<int> _previousGhosts = new();
@@ -232,7 +251,9 @@ namespace Grimhand.Presentation.Battle
                     continue;
 
                 slot.Offset = Vector2.Lerp(slot.Offset, Vector2.zero, step);
-                slot.Scale = Mathf.Lerp(slot.Scale, 1f, step * 0.7f);
+                var isActive = slot.CardInstanceId != 0 && slot.CardInstanceId == _activeInstanceId;
+                slot.Resolved = _resolvedInstanceIds.Contains(slot.CardInstanceId);
+                slot.Scale = Mathf.Lerp(slot.Scale, isActive ? 1.14f : 1f, step * 0.7f);
                 slot.FlashAlpha = Mathf.Lerp(slot.FlashAlpha, 0f, step * 0.45f);
                 ApplySlotMotion(slot);
             }
@@ -250,11 +271,11 @@ namespace Grimhand.Presentation.Battle
 
             var pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 5f);
             if (slot.Group != null)
-                slot.Group.alpha = slot.IsGhost ? 0.55f + 0.2f * pulse : 1f;
+                slot.Group.alpha = slot.IsGhost ? 0.78f + 0.18f * pulse : slot.Resolved ? 0.38f : 1f;
             if (slot.Plate != null)
                 slot.Plate.color = slot.Triggered
                     ? Color.Lerp(slot.PlateColor, TriggerColor, 0.35f + 0.65f * pulse)
-                    : slot.PlateColor;
+                    : slot.Resolved ? new Color(0.22f, 0.20f, 0.22f, 1f) : slot.PlateColor;
         }
 
         void CenterScrollContentIfNeeded()
@@ -379,6 +400,8 @@ namespace Grimhand.Presentation.Battle
                 bodyRt.sizeDelta = new Vector2(cardWidth + 16f, entryHeight);
 
                 var plate = CreatePlate(bodyRt, "TeamPlate", cardWidth + 10f, cardHeight + 10f);
+                var backing = CreatePlate(bodyRt, "Backing", cardWidth, cardHeight);
+                backing.color = new Color(0.10f, 0.08f, 0.09f, 1f);
                 var card = Instantiate(_cardPrefab, bodyRt);
                 CardView.ApplyHandPresentationScale(card, BattleUiLayoutRuntimeFix.ActionOrderBarMiniCardScale);
                 CenterCardInEntry(card.transform as RectTransform);
@@ -483,6 +506,9 @@ namespace Grimhand.Presentation.Battle
                 onHoverEnter: hoverEnter,
                 onHoverExit: hoverExit);
             slot.Card.SetOrderBarPresentation(compact: true, hiddenIntent: entry.IsHidden);
+            var arrow = route?.IndexOf('→') ?? -1;
+            if (arrow > 0)
+                slot.Card.SetOwnerName(route.Substring(0, arrow));
 
             slot.TitleLabel.text = slot.Triggered ? $"{entry.TriggeredOrderName}·{title}" : title ?? "";
             slot.TitleLabel.color = slot.Triggered ? TriggerColor : Color.white;

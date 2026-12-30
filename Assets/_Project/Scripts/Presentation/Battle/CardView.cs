@@ -61,6 +61,12 @@ namespace Grimhand.Presentation.Battle
         Action<CardInstanceState, RectTransform> _onHoverEnter;
         Action _onHoverExit;
         Image _ownerBadge;
+        Image _ownerDisc;
+        Image _ownerRibbon;
+        Text _ownerRibbonText;
+        Image _compactSkill;
+        Sprite _ownerPortrait;
+        Sprite _skillArt;
         string _statsBaseLine = "";
         bool _isQuickStart;
 
@@ -172,14 +178,14 @@ namespace Grimhand.Presentation.Battle
                         ? characterVisuals.GetCardPortrait(card.OwnerCharacterId)
                         : null;
                     art = ownArt ?? portrait ?? visual.Art;
-                    ownerPortrait = ownArt != null ? portrait : null;
+                    ownerPortrait = portrait;
                 }
 
                 artImage.enabled = true;
                 artImage.sprite = art;
                 artImage.color = art != null ? Color.white : new Color(0.25f, 0.27f, 0.35f, 1f);
                 ApplyPortraitPresentation();
-                ApplyOwnerBadge(ownerPortrait);
+                ApplyOwner(CardRules.IsCurseCard(card) ? null : card.OwnerCharacterId, ownerPortrait, ownArt);
             }
 
             if (iconImage != null)
@@ -252,9 +258,9 @@ namespace Grimhand.Presentation.Battle
                 statsText.text = _statsBaseLine;
                 statsText.color = new Color(0.95f, 0.92f, 0.86f, 1f);
                 statsText.fontStyle = FontStyle.Normal;
-                statsText.fontSize = wasHovered && interactable ? DescriptionFontHover : DescriptionFontNormal;
+                SetDescriptionFont(wasHovered && interactable ? DescriptionFontHover : DescriptionFontNormal);
                 statsText.horizontalOverflow = HorizontalWrapMode.Wrap;
-                statsText.verticalOverflow = VerticalWrapMode.Overflow;
+                statsText.verticalOverflow = VerticalWrapMode.Truncate;
             }
 
             if (ownerText != null)
@@ -301,30 +307,89 @@ namespace Grimhand.Presentation.Battle
             SyncHoverWithPointer();
         }
 
-        /// <summary>卡图改成技能画之后，用右上角的小头像标明这张牌属于谁。</summary>
-        void ApplyOwnerBadge(Sprite portrait)
+        /// <summary>
+        /// 牌的归属：右上角大头像（角色色底盘）+ 卡图下沿的角色色名牌。
+        /// 玩家先看“谁的牌”，再看是什么牌。
+        /// </summary>
+        void ApplyOwner(string characterId, Sprite portrait, Sprite skillArt)
         {
-            if (_ownerBadge == null)
-            {
-                if (portrait == null)
-                    return;
-
-                var go = new GameObject("OwnerBadge", typeof(RectTransform), typeof(Image));
-                go.transform.SetParent(_scaleRoot != null ? _scaleRoot : transform, false);
-                _ownerBadge = go.GetComponent<Image>();
-                _ownerBadge.raycastTarget = false;
-                _ownerBadge.preserveAspect = true;
-                var rt = _ownerBadge.rectTransform;
-                rt.anchorMin = new Vector2(0.73f, 0.80f);
-                rt.anchorMax = new Vector2(0.99f, 0.985f);
-                rt.offsetMin = Vector2.zero;
-                rt.offsetMax = Vector2.zero;
-            }
-
-            _ownerBadge.gameObject.SetActive(portrait != null);
+            EnsureOwnerWidgets();
+            _ownerPortrait = portrait;
+            _skillArt = skillArt;
+            var color = CharacterIdentity.ColorOf(characterId);
+            var showBadge = portrait != null && skillArt != null;
+            _ownerDisc.gameObject.SetActive(showBadge);
+            _ownerDisc.color = color;
             _ownerBadge.sprite = portrait;
-            if (portrait != null && artImage != null && artImage.transform.parent == _ownerBadge.transform.parent)
-                _ownerBadge.transform.SetSiblingIndex(artImage.transform.GetSiblingIndex() + 1);
+            _compactSkill.gameObject.SetActive(false);
+            _ownerRibbon.color = color;
+            SetOwnerName(CharacterIdentity.HeroName(characterId));
+
+            if (artImage != null && artImage.transform.parent == _ownerDisc.transform.parent)
+            {
+                _ownerDisc.transform.SetSiblingIndex(artImage.transform.GetSiblingIndex() + 1);
+                _ownerRibbon.transform.SetSiblingIndex(artImage.transform.GetSiblingIndex() + 1);
+            }
+        }
+
+        /// <summary>怪物牌的名字由战斗界面传入；空则不显示名牌。</summary>
+        public void SetOwnerName(string displayName)
+        {
+            if (_ownerRibbon == null)
+                return;
+
+            _ownerRibbon.gameObject.SetActive(!string.IsNullOrEmpty(displayName));
+            _ownerRibbonText.text = displayName ?? "";
+        }
+
+        void EnsureOwnerWidgets()
+        {
+            if (_ownerDisc != null)
+                return;
+
+            var parent = artImage != null
+                ? artImage.transform.parent
+                : _scaleRoot != null ? _scaleRoot : transform;
+            _ownerDisc = CreateOwnerImage("OwnerDisc", parent, new Vector2(0.625f, 0.715f), new Vector2(1.025f, 0.995f));
+            _ownerDisc.sprite = CharacterIdentity.Disc;
+            _ownerDisc.preserveAspect = true;
+            _ownerBadge = CreateOwnerImage("Portrait", _ownerDisc.transform, new Vector2(0.09f, 0.09f), new Vector2(0.91f, 0.91f));
+            _ownerBadge.preserveAspect = true;
+            _ownerRibbon = CreateOwnerImage("OwnerRibbon", parent, new Vector2(0.14f, 0.462f), new Vector2(0.86f, 0.545f));
+            var edge = _ownerRibbon.gameObject.AddComponent<Outline>();
+            edge.effectColor = new Color(0.05f, 0.04f, 0.05f, 1f);
+            edge.effectDistance = new Vector2(2f, -2f);
+            var textGo = new GameObject("Text", typeof(RectTransform), typeof(Text));
+            textGo.transform.SetParent(_ownerRibbon.transform, false);
+            _ownerRibbonText = textGo.GetComponent<Text>();
+            _ownerRibbonText.font = nameText != null ? nameText.font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            _ownerRibbonText.fontSize = 15;
+            _ownerRibbonText.fontStyle = FontStyle.Bold;
+            _ownerRibbonText.alignment = TextAnchor.MiddleCenter;
+            _ownerRibbonText.color = Color.white;
+            _ownerRibbonText.raycastTarget = false;
+            _ownerRibbonText.horizontalOverflow = HorizontalWrapMode.Overflow;
+            _ownerRibbonText.verticalOverflow = VerticalWrapMode.Overflow;
+            var textRt = _ownerRibbonText.rectTransform;
+            textRt.anchorMin = Vector2.zero;
+            textRt.anchorMax = Vector2.one;
+            textRt.offsetMin = textRt.offsetMax = Vector2.zero;
+            _compactSkill = CreateOwnerImage("CompactSkill", parent, new Vector2(0.24f, 0.07f), new Vector2(0.76f, 0.44f));
+            _compactSkill.preserveAspect = true;
+        }
+
+        static Image CreateOwnerImage(string name, Transform parent, Vector2 anchorMin, Vector2 anchorMax)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(parent, false);
+            var image = go.GetComponent<Image>();
+            image.raycastTarget = false;
+            var rt = image.rectTransform;
+            rt.anchorMin = anchorMin;
+            rt.anchorMax = anchorMax;
+            rt.offsetMin = Vector2.zero;
+            rt.offsetMax = Vector2.zero;
+            return image;
         }
 
         void SyncHoverWithPointer()
@@ -545,7 +610,7 @@ namespace Grimhand.Presentation.Battle
 
             if (view.nameText != null)
                 view.nameText.fontSize = 13;
-            view.statsText.fontSize = 12;
+            view.SetDescriptionFont(12);
             view.statsText.lineSpacing = 1f;
         }
 
@@ -560,7 +625,7 @@ namespace Grimhand.Presentation.Battle
                 view.nameText.fontSize = 18;
             if (view.statsText != null)
             {
-                view.statsText.fontSize = 15;
+                view.SetDescriptionFont(15);
                 view.statsText.lineSpacing = 1.05f;
             }
 
@@ -615,14 +680,21 @@ namespace Grimhand.Presentation.Battle
             _interactable = false;
             _orderBarHoverOnly = true;
 
+            // 行动条先回答“轮到谁”：圆框放出牌者立绘，技能图缩到下方。
+            if (artImage != null && _ownerPortrait != null)
+            {
+                artImage.sprite = _ownerPortrait;
+                _ownerDisc.gameObject.SetActive(false);
+                _compactSkill.sprite = _skillArt;
+                _compactSkill.gameObject.SetActive(_skillArt != null && !hiddenIntent);
+                _compactSkill.transform.SetAsLastSibling();
+            }
+
             if (!hiddenIntent || artImage == null)
                 return;
 
-            // 未看破的意图只露出敌人头像的剪影，不能让卡图泄露是哪张牌。
-            if (_ownerBadge != null && _ownerBadge.sprite != null)
-                artImage.sprite = _ownerBadge.sprite;
-            ApplyOwnerBadge(null);
-            artImage.color = new Color(0.12f, 0.12f, 0.14f, 1f);
+            // 未看破的意图只露出是谁要出牌，不能让卡图泄露是哪张牌。
+            artImage.color = new Color(0.45f, 0.45f, 0.5f, 1f);
             if (frameImage != null)
                 frameImage.color = new Color(0.55f, 0.55f, 0.6f, 1f);
         }
@@ -691,6 +763,15 @@ namespace Grimhand.Presentation.Battle
             nameText.fontSize = NameFontSize;
         }
 
+        /// <summary>短描述用大字，长描述自动缩小到框内。</summary>
+        void SetDescriptionFont(int size)
+        {
+            statsText.fontSize = size;
+            statsText.resizeTextForBestFit = true;
+            statsText.resizeTextMinSize = Mathf.Max(9, size - 4);
+            statsText.resizeTextMaxSize = size + 2;
+        }
+
         internal void EnsureDescriptionLayout()
         {
             if (statsText == null)
@@ -704,9 +785,9 @@ namespace Grimhand.Presentation.Battle
             rt.pivot = new Vector2(0.5f, 0.5f);
             statsText.alignment = TextAnchor.UpperCenter;
             statsText.horizontalOverflow = HorizontalWrapMode.Wrap;
-            statsText.verticalOverflow = VerticalWrapMode.Overflow;
+            statsText.verticalOverflow = VerticalWrapMode.Truncate;
             statsText.supportRichText = true;
-            statsText.fontSize = DescriptionFontNormal;
+            SetDescriptionFont(DescriptionFontNormal);
             statsText.fontStyle = FontStyle.Normal;
             statsText.color = new Color(0.95f, 0.92f, 0.86f, 1f);
         }
@@ -741,7 +822,7 @@ namespace Grimhand.Presentation.Battle
 
             if (statsText != null)
             {
-                statsText.fontSize = _hovered ? DescriptionFontHover : DescriptionFontNormal;
+                SetDescriptionFont(_hovered ? DescriptionFontHover : DescriptionFontNormal);
                 statsText.text = _statsBaseLine;
             }
 

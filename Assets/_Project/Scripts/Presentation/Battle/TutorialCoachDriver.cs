@@ -71,6 +71,19 @@ namespace Grimhand.Presentation.Battle
             BattleScreenView screen,
             TutorialCoachOverlayView overlay)
         {
+            // 精英战提前打完：跳过剩余的强制提示，避免遮罩卡住领奖
+            if (run.LastBattleWasElite
+                && run.Phase == ExpeditionPhase.RewardPickup
+                && !Has(run, ExpeditionTutorialTipIds.Consumable))
+            {
+                if (overlay.IsShowing)
+                    overlay.Hide();
+                run.EventFlags.Add(ExpeditionTutorialTipIds.EliteDefend);
+                run.EventFlags.Add(ExpeditionTutorialTipIds.EliteConfirmPlay);
+                run.EventFlags.Add(ExpeditionTutorialTipIds.OpenBagForConsumable);
+                run.EventFlags.Add(ExpeditionTutorialTipIds.Consumable);
+            }
+
             // 精英战：选中防御架势后自动关掉提示
             if (NeedsAwaitDefensiveStance(run))
             {
@@ -226,7 +239,7 @@ namespace Grimhand.Presentation.Battle
                 {
                     overlay.ShowAwaitingTargetClick(
                         "祭坛刻印",
-                        "请点击右下角「刻印」。",
+                        "请点击「刻印」。",
                         screen.GetTutorialAltarEngravingButtonRect(),
                         TutorialPlateAnchor.AboveHighlight);
                 }
@@ -574,7 +587,7 @@ namespace Grimhand.Presentation.Battle
             {
                 Show(run, overlay, ExpeditionTutorialTipIds.Hand,
                     "手牌",
-                    "鼠标移到卡牌上可查看效果。带有位置词条的卡牌需要选择目标，如【前/中】。",
+                    "每张牌都属于一名角色，右上角头像和彩色名牌标明由谁打出。鼠标移到卡牌上可查看效果。带有位置词条的卡牌需要选择目标，如【前/中】。",
                     screen.GetTutorialHandRect(), screen);
                 return;
             }
@@ -583,7 +596,7 @@ namespace Grimhand.Presentation.Battle
             {
                 Show(run, overlay, ExpeditionTutorialTipIds.IntentOrder,
                     "意图与出招顺序",
-                    "上方是本回合出招顺序。速度越高越先出手。例：战士速度高于敌人时，战士的牌会先结算；反之敌人先打。若同一角色出两张牌，出完第一张后须等其他角色都出完一张（或本回合不出牌）才能出第二张。",
+                    "上方是本回合出招顺序，圆框里是出牌的角色。速度越高越先出手。例：战士速度高于敌人时，战士的牌会先结算；反之敌人先打。若同一角色出两张牌，出完第一张后须等其他角色都出完一张（或本回合不出牌）才能出第二张。",
                     screen.GetTutorialActionOrderRect(), screen);
                 return;
             }

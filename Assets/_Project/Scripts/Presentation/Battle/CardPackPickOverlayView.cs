@@ -13,7 +13,7 @@ namespace Grimhand.Presentation.Battle
     public sealed class CardPackPickOverlayView : MonoBehaviour
     {
         const int LayoutVersion = 4;
-        const float CardScale = 1.12f;
+        const float CardScale = 1.5f;
         const float SkipButtonWidth = 280f;
         const float Button6Aspect = 512f / 216f;
         static readonly Color HeaderGold = new(0.95f, 0.85f, 0.55f, 1f);

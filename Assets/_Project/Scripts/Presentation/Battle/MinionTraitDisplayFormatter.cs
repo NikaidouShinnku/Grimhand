@@ -69,7 +69,7 @@ namespace Grimhand.Presentation.Battle
                 var n = combatant.CardsResolvedCount;
                 var mod = n % MinionTraitCatalog.CardsPerStatBonus;
                 var need = mod == 0 ? MinionTraitCatalog.CardsPerStatBonus : MinionTraitCatalog.CardsPerStatBonus - mod;
-                lines.Add($"出牌 {n}（再{need}张触发）");
+                lines.Add($"再出 {need} 张牌强化");
             }
 
             if (HasTrait(combatant, MinionTraitCatalog.PhantomCaptainFrenzy)

@@ -16,7 +16,7 @@ namespace Grimhand.Presentation.Battle
         const float CardScale = 0.92f;
         const float RowHeight = 236f;
         const float CardGap = 8f;
-        const float ListWidth = 1640f;
+        const float ListWidth = 1500f;
 
         static readonly Color TitleGold = new(0.95f, 0.85f, 0.55f, 1f);
         static readonly Color Muted = new(0.75f, 0.72f, 0.68f, 1f);
@@ -50,7 +50,7 @@ namespace Grimhand.Presentation.Battle
         {
             _root = go.GetComponent<RectTransform>();
             Stretch(_root, Vector2.zero, Vector2.one);
-            go.GetComponent<Image>().color = new Color(0.03f, 0.02f, 0.04f, 0.94f);
+            go.GetComponent<Image>().color = new Color(0.03f, 0.02f, 0.04f, 0.985f);
 
             _title = CreateText(_root, 32, TitleGold);
             Stretch(_title.rectTransform, new Vector2(0.1f, 0.925f), new Vector2(0.9f, 0.985f));
@@ -139,7 +139,7 @@ namespace Grimhand.Presentation.Battle
             nameRt.anchorMin = nameRt.anchorMax = new Vector2(0f, 0.5f);
             nameRt.pivot = new Vector2(0f, 0.5f);
             nameRt.sizeDelta = new Vector2(130f, 80f);
-            nameRt.anchoredPosition = new Vector2(24f, y);
+            nameRt.anchoredPosition = new Vector2(150f, y);
 
             for (var i = 0; i < entries.Count; i++)
             {
@@ -148,7 +148,7 @@ namespace Grimhand.Presentation.Battle
                 holder.SetParent(_rows, false);
                 holder.anchorMin = holder.anchorMax = holder.pivot = new Vector2(0.5f, 0.5f);
                 holder.sizeDelta = new Vector2(cardWidth, CardPortraitLayout.CardHeight * CardScale);
-                holder.anchoredPosition = new Vector2(70f + (i - (entries.Count - 1) * 0.5f) * step, y);
+                holder.anchoredPosition = new Vector2(90f + (i - (entries.Count - 1) * 0.5f) * step, y);
 
                 var view = Instantiate(cardPrefab, holder);
                 CardView.ApplyHandPresentationScaleCentered(view, CardScale);

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Grimhand.Battle.Model;
 using Grimhand.Battle.Rules;
 using Grimhand.Content;
@@ -138,10 +139,31 @@ namespace Grimhand.Presentation.Battle
 
         static IReadOnlyList<CardInstanceState> ResolveHandCards(BattleState state, BattleSession session)
         {
-            if (session?.PresentationLocked == true && session.PresentationSnapshot != null)
-                return session.PresentationSnapshot.GetDisplayedPlayerHand(state);
+            var cards = session?.PresentationLocked == true && session.PresentationSnapshot != null
+                ? session.PresentationSnapshot.GetDisplayedPlayerHand(state)
+                : session?.Engine?.Draft.GetDisplayedHand() ?? state.PlayerHand;
+            return GroupByOwner(state, cards);
+        }
 
-            return session?.Engine?.Draft.GetDisplayedHand() ?? state.PlayerHand;
+        /// <summary>手牌按角色归拢，左右次序与场上站位一致（后排 → 前排）；同一角色内保持抽牌顺序。</summary>
+        static IReadOnlyList<CardInstanceState> GroupByOwner(BattleState state, IReadOnlyList<CardInstanceState> cards)
+        {
+            if (cards == null || cards.Count < 2)
+                return cards;
+
+            return cards
+                .Select((card, index) => (card, index, rank: OwnerRank(state, card)))
+                .OrderBy(entry => entry.rank)
+                .ThenBy(entry => entry.index)
+                .Select(entry => entry.card)
+                .ToList();
+        }
+
+        static int OwnerRank(BattleState state, CardInstanceState card)
+        {
+            var ownerId = PositionRules.GetOwnerCombatantId(state, card);
+            var owner = ownerId != null ? state.GetCombatant(ownerId) : null;
+            return owner == null ? 10 : -(int)owner.Slot;
         }
 
         void EnsurePool(int count)

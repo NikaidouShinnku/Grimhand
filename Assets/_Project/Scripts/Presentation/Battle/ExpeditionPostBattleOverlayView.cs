@@ -614,8 +614,32 @@ namespace Grimhand.Presentation.Battle
                 }
             }
 
+            CenterRewardSlots(parent);
+
             if (_skipVictoryButton != null)
                 _skipVictoryButton.gameObject.SetActive(HasSkippableRemainingRewards(rewards));
+        }
+
+        /// <summary>奖励整排居中；数量多时收紧间距，保证不出屏。</summary>
+        void CenterRewardSlots(Transform row)
+        {
+            var slots = new List<RectTransform>();
+            foreach (var button in _rewardButtons)
+            {
+                var slot = button != null ? button.transform : null;
+                while (slot != null && slot.parent != row)
+                    slot = slot.parent;
+                if (slot is RectTransform rt && !slots.Contains(rt))
+                    slots.Add(rt);
+            }
+
+            var pitch = slots.Count > 1 ? Mathf.Min(RewardIconSpacing, 1480f / (slots.Count - 1)) : 0f;
+            for (var i = 0; i < slots.Count; i++)
+            {
+                var position = slots[i].anchoredPosition;
+                position.x = (i - (slots.Count - 1) * 0.5f) * pitch;
+                slots[i].anchoredPosition = position;
+            }
         }
 
         static bool IsGrantXpOnlyStatReward(ExpeditionRewardPickup rewards)

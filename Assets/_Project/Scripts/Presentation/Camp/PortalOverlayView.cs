@@ -15,7 +15,7 @@ namespace Grimhand.Presentation.Camp
     [DisallowMultipleComponent]
     public sealed class PortalOverlayView : MonoBehaviour
     {
-        const int LayoutVersion = 8;
+        const int LayoutVersion = 9;
         const float ButtonHoverScale = 1.06f;
 
         // 模板归一化（原点左下）1672×941
@@ -180,7 +180,7 @@ namespace Grimhand.Presentation.Camp
             {
                 var chapter = i + 1;
                 var plate = CampUiRuntime.CreateImage($"Chapter_{chapter}", go.transform, Color.white);
-                CampUiRuntime.SetAnchored(plate.rectTransform, 0.02f + i * 0.325f, 0.36f, 0.33f + i * 0.325f, 1f);
+                CampUiRuntime.SetAnchored(plate.rectTransform, 0.03f + i * 0.32f, 0.33f, 0.33f + i * 0.32f, 0.87f);
                 plate.sprite = _uiIcons != null ? _uiIcons.UiButton6 : null;
                 plate.raycastTarget = true;
                 var label = CampUiRuntime.CreateText(plate.transform, "", 21, FontStyle.Bold, TextAnchor.MiddleCenter);
@@ -200,7 +200,7 @@ namespace Grimhand.Presentation.Camp
             }
 
             _chapterHint = CampUiRuntime.CreateText(go.transform, "", 17, FontStyle.Bold, TextAnchor.MiddleCenter);
-            CampUiRuntime.SetAnchored(_chapterHint.rectTransform, 0f, 0f, 1f, 0.34f);
+            CampUiRuntime.SetAnchored(_chapterHint.rectTransform, 0f, 0.04f, 1f, 0.32f);
             _chapterHint.color = BodyText;
             _chapterHint.raycastTarget = false;
         }

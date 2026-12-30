@@ -9,7 +9,8 @@ namespace Grimhand.Expedition.Map
     /// <summary>
     /// 分支地图：每章从底部若干起点出发，沿连线一路走到 Boss。
     /// 规则：非战斗节点后面必须接战斗，所以任何路线都躲不开战斗；
-    /// 每章中段固定一层宝箱，Boss 前固定一层祭坛（营火）。
+    /// 每章中段固定一层宝箱，Boss 前固定一层祭坛（营火）；
+    /// 途中前后两半各有祭坛，另有一两处岔路宝箱。
     /// </summary>
     public static class ExpeditionMapGenerator
     {
@@ -17,8 +18,11 @@ namespace Grimhand.Expedition.Map
         const int PathWalkersPerChapter = 5;
         const int TreasureLayerInChapter = 8;
         const int EliteFirstLayerInChapter = 5;
-        const int MaxTypeAttempts = 60;
-        const int ExtraBranchChancePercent = 45;
+        const int MaxTypeAttempts = 240;
+        const int ExtraBranchChancePercent = 75;
+        const int FourLaneChancePercent = 55;
+        const int MaxStepAttempts = 24;
+        const int MaxDetourTreasures = 3;
 
         public static ExpeditionMapState Generate(ExpeditionConfig config, ExpeditionRunState run, BattleRng rng)
         {
@@ -51,11 +55,17 @@ namespace Grimhand.Expedition.Map
         {
             var rows = BuildTopology(boss - first, first > 1, rng);
             var types = new ExpeditionNodeType[rows.Count][];
-            for (var attempt = 0; attempt < MaxTypeAttempts; attempt++)
+            var candidate = new ExpeditionNodeType[rows.Count][];
+            var best = int.MaxValue;
+            for (var attempt = 0; attempt < MaxTypeAttempts && best > 0; attempt++)
             {
-                AssignTypes(rows, types, first > 1, rng);
-                if (MeetsChapterQuota(types))
-                    break;
+                AssignTypes(rows, candidate, first > 1, rng);
+                var missing = CountMissing(rows, candidate);
+                if (missing >= best)
+                    continue;
+
+                best = missing;
+                System.Array.Copy(candidate, types, types.Length);
             }
 
             for (var r = 0; r < rows.Count; r++)
@@ -113,12 +123,7 @@ namespace Grimhand.Expedition.Map
                 var previousWalkers = (int[])walkers.Clone();
                 if (r > 0 && !(r == 1 && singleEntrance))
                 {
-                    for (var w = 0; w < walkers.Length; w++)
-                    {
-                        var next = walkers[w] + rng.NextInt(-1, 2);
-                        var min = w > 0 ? walkers[w - 1] : 0;
-                        walkers[w] = System.Math.Max(min, System.Math.Min(ColumnCount - 1, next));
-                    }
+                    StepWalkers(walkers, previousWalkers, rng);
                 }
 
                 foreach (var column in walkers)
@@ -155,6 +160,31 @@ namespace Grimhand.Expedition.Map
             }
 
             return rows;
+        }
+
+        /// <summary>每人左右最多挪一列且不交叉；多试几次，尽量保持三四条路并行，不让大家挤到一起。</summary>
+        static void StepWalkers(int[] walkers, int[] from, BattleRng rng)
+        {
+            var wanted = rng.NextIndex(100) < FourLaneChancePercent ? 4 : 3;
+            var trial = new int[walkers.Length];
+            var bestLanes = 0;
+            for (var attempt = 0; attempt < MaxStepAttempts && bestLanes != wanted; attempt++)
+            {
+                var lanes = 0;
+                for (var w = 0; w < trial.Length; w++)
+                {
+                    var min = w > 0 ? trial[w - 1] : 0;
+                    trial[w] = System.Math.Max(min, System.Math.Min(ColumnCount - 1, from[w] + rng.NextInt(-1, 2)));
+                    if (w == 0 || trial[w] != trial[w - 1])
+                        lanes++;
+                }
+
+                if (System.Math.Abs(lanes - wanted) >= System.Math.Abs(bestLanes - wanted))
+                    continue;
+
+                bestLanes = lanes;
+                System.Array.Copy(trial, walkers, trial.Length);
+            }
         }
 
         /// <summary>给只有一条出路的节点补岔路：只连相邻列，且不与已有连线交叉。</summary>
@@ -258,8 +288,8 @@ namespace Grimhand.Expedition.Map
             {
                 pool.Add((ExpeditionNodeType.Event, 30));
                 pool.Add((ExpeditionNodeType.Shop, layer >= 3 ? 14 : 0));
-                pool.Add((ExpeditionNodeType.Shrine, layer >= 4 ? 13 : 0));
-                pool.Add((ExpeditionNodeType.Treasure, layer >= 3 ? 5 : 0));
+                pool.Add((ExpeditionNodeType.Shrine, layer >= 4 ? 20 : 0));
+                pool.Add((ExpeditionNodeType.Treasure, layer >= 3 ? 9 : 0));
             }
 
             // 同一岔路口尽量给出不同类型，选择才有意义。
@@ -285,13 +315,17 @@ namespace Grimhand.Expedition.Map
         static bool IsFight(ExpeditionNodeType type) =>
             type is ExpeditionNodeType.Combat or ExpeditionNodeType.Elite or ExpeditionNodeType.Boss;
 
-        /// <summary>每章至少：1 商店、2 精英、2 事件、1 额外祭坛（短图只要求能生成）。</summary>
-        static bool MeetsChapterQuota(ExpeditionNodeType[][] types)
+        /// <summary>
+        /// 每章至少 2 商店、2 精英、3 事件；宝箱层前后各有祭坛，且任何入口都能走到一座；
+        /// 岔路宝箱 1–3 处。返回还缺几项，0 为合格（短图不要求）。
+        /// </summary>
+        static int CountMissing(List<List<MapNode>> rows, ExpeditionNodeType[][] types)
         {
             if (types.Length < 12)
-                return true;
+                return 0;
 
-            int shops = 0, elites = 0, events = 0, shrines = 0;
+            const int treasureRow = TreasureLayerInChapter - 1;
+            int shops = 0, elites = 0, events = 0, earlyShrines = 0, lateShrines = 0, treasures = 0;
             for (var r = 1; r < types.Length - 1; r++)
             {
                 foreach (var type in types[r])
@@ -301,12 +335,48 @@ namespace Grimhand.Expedition.Map
                         case ExpeditionNodeType.Shop: shops++; break;
                         case ExpeditionNodeType.Elite: elites++; break;
                         case ExpeditionNodeType.Event: events++; break;
-                        case ExpeditionNodeType.Shrine: shrines++; break;
+                        case ExpeditionNodeType.Shrine when r < treasureRow: earlyShrines++; break;
+                        case ExpeditionNodeType.Shrine: lateShrines++; break;
+                        case ExpeditionNodeType.Treasure when r != treasureRow: treasures++; break;
                     }
                 }
             }
 
-            return shops >= 2 && elites >= 2 && events >= 3 && shrines >= 1;
+            return System.Math.Max(0, 2 - shops)
+                   + System.Math.Max(0, 2 - elites)
+                   + System.Math.Max(0, 3 - events)
+                   + System.Math.Max(0, 1 - earlyShrines)
+                   + System.Math.Max(0, 1 - lateShrines)
+                   + System.Math.Max(0, 1 - treasures)
+                   + System.Math.Max(0, treasures - MaxDetourTreasures)
+                   + CountEntrancesWithoutShrine(rows, types);
+        }
+
+        /// <summary>有几个入口无论怎么走都碰不到途中祭坛（不算首层和 Boss 前一层）。</summary>
+        static int CountEntrancesWithoutShrine(List<List<MapNode>> rows, ExpeditionNodeType[][] types)
+        {
+            var next = new bool[rows[rows.Count - 1].Count];
+            for (var r = rows.Count - 2; r >= 0; r--)
+            {
+                var current = new bool[rows[r].Count];
+                for (var i = 0; i < current.Length; i++)
+                {
+                    current[i] = r > 0 && types[r][i] == ExpeditionNodeType.Shrine;
+                    foreach (var to in rows[r][i].Next)
+                        current[i] |= next[to];
+                }
+
+                next = current;
+            }
+
+            var missing = 0;
+            foreach (var reaches in next)
+            {
+                if (!reaches)
+                    missing++;
+            }
+
+            return missing;
         }
 
         public static void ForceBossLayer(ExpeditionMapState map, int layerNumber)

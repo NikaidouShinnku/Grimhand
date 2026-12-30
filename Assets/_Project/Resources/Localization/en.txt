@@ -2663,3 +2663,11 @@ C / {}：{}	C / {}: {}
 无视护甲、减伤和易伤，直接扣除生命	Ignores Block, damage reduction and Vulnerable, and takes HP directly.
 复活	Revive
 HP归零时恢复25%HP，每场限1次	Restores 25% HP on reaching 0 HP. Once per battle.
+撤离	Withdraw
+带队撤离？	Withdraw the team?
+金币和刻印完成的卡牌全部带回营地，	All gold and finished engravings go back to camp.
+本次远征到此结束。	This expedition ends here.
+继续深入	Press On
+确认撤离	Withdraw
+成功撤离	Safely Withdrawn
+队伍已撤离。	The team withdrew.

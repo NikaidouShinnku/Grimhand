@@ -17,7 +17,7 @@ namespace Grimhand.Presentation.Battle
     [DisallowMultipleComponent]
     public sealed class ExpeditionPostBattleOverlayView : MonoBehaviour
     {
-        const int LayoutVersion = 11;
+        const int LayoutVersion = 12;
         const float DoorWidth = 286f;
         const float DoorHeight = 364f;
         const float DoorLabelHeight = 36f;
@@ -53,6 +53,8 @@ namespace Grimhand.Presentation.Battle
         RectTransform _doorRow;
         RectTransform _locationPlate;
         ExpeditionLocationPlate _location;
+        Button _extractButton;
+        Grimhand.Presentation.Camp.CampConfirmPromptView _extractConfirm;
         RectTransform _chestPanel;
         RectTransform _chestClosedLayer;
         Image _closedChestImage;
@@ -108,6 +110,9 @@ namespace Grimhand.Presentation.Battle
         }
 
         public void Hide() => SetVisible(false);
+
+        /// <summary>ESC：撤离确认框打开时先关掉它。</summary>
+        public bool TryHandleEscape() => _extractConfirm != null && _extractConfirm.TryCancelViaEscape();
 
         public void Refresh()
         {
@@ -217,6 +222,8 @@ namespace Grimhand.Presentation.Battle
             if (showChestStage && _chestPanel != null)
                 _chestPanel.SetAsLastSibling();
 
+            RefreshExtractButton();
+
             if (phase == ExpeditionPhase.RewardPickup)
                 RefreshRewardPickup(isChest);
             else if (phase == ExpeditionPhase.RouteSelect)
@@ -274,7 +281,16 @@ namespace Grimhand.Presentation.Battle
             _rewardRow.pivot = new Vector2(0.5f, 0.5f);
             _rewardRow.sizeDelta = new Vector2(920f, RewardPlateHeight + 24f);
 
-            _skipVictoryButton = CreateSkipVictoryButton(_root, new Vector2(0.5f, 0.12f));
+            _skipVictoryButton = CreatePlateButton(
+                _root,
+                new Vector2(0.5f, 0.12f),
+                "SkipVictoryRewards",
+                "放弃剩余奖励",
+                () => _session?.SkipAllRemainingRewards());
+
+            _extractButton = CreatePlateButton(
+                _root, new Vector2(0.846f, 0.775f), "ExtractButton", "撤离", ShowExtractConfirm);
+            _extractConfirm = null;
 
             var doorGo = new GameObject("DoorRow", typeof(RectTransform));
             doorGo.transform.SetParent(_root, false);
@@ -780,6 +796,31 @@ namespace Grimhand.Presentation.Battle
             return rt;
         }
 
+        /// <summary>只在刚打完区域首领的选路界面出现。</summary>
+        void RefreshExtractButton()
+        {
+            var canExtract = _session.Expedition.CanExtract;
+            if (_extractButton != null)
+                _extractButton.gameObject.SetActive(canExtract);
+            if (!canExtract)
+                _extractConfirm?.Hide();
+        }
+
+        void ShowExtractConfirm()
+        {
+            if (_extractConfirm == null)
+                _extractConfirm = Grimhand.Presentation.Camp.CampConfirmPromptView.Create(_root, _icons, "ExtractConfirm");
+
+            _extractConfirm.transform.SetAsLastSibling();
+            _extractConfirm.Show(
+                "带队撤离？",
+                "金币和刻印完成的卡牌全部带回营地，\n本次远征到此结束。",
+                "继续深入",
+                "确认撤离",
+                onCancel: null,
+                onConfirm: () => _session?.ExtractFromExpedition());
+        }
+
         void RefreshDoors()
         {
             ClearDoorRow();
@@ -951,13 +992,14 @@ namespace Grimhand.Presentation.Battle
                 canvasGroup.alpha = 1f;
         }
 
-        Button CreateSkipVictoryButton(RectTransform parent, Vector2 anchorY, string objectName = "SkipVictoryRewards")
+        Button CreatePlateButton(
+            RectTransform parent, Vector2 anchor, string objectName, string caption, Action onClick)
         {
             var go = new GameObject(objectName, typeof(RectTransform), typeof(Image), typeof(Button));
             go.transform.SetParent(parent, false);
             var rt = go.GetComponent<RectTransform>();
-            rt.anchorMin = anchorY;
-            rt.anchorMax = anchorY;
+            rt.anchorMin = anchor;
+            rt.anchorMax = anchor;
             rt.pivot = new Vector2(0.5f, 0.5f);
             rt.anchoredPosition = Vector2.zero;
             rt.sizeDelta = new Vector2(SkipButtonWidth, SkipButtonWidth / Button6Aspect);
@@ -980,12 +1022,12 @@ namespace Grimhand.Presentation.Battle
             var label = labelGo.GetComponent<Text>();
             StyleText(label, 22, TextAnchor.MiddleCenter);
             label.color = ButtonLabel;
-            label.text = "放弃剩余奖励";
+            label.text = caption;
 
             var btn = go.GetComponent<Button>();
             btn.targetGraphic = image;
             btn.transition = Selectable.Transition.None;
-            btn.onClick.AddListener(() => _session?.SkipAllRemainingRewards());
+            btn.onClick.AddListener(() => onClick?.Invoke());
             BattleButtonPressFeedback.Apply(btn);
             UiAudioHooks.WireButton(btn);
             go.SetActive(false);

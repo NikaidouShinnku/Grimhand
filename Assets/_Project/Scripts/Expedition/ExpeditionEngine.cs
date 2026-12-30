@@ -888,6 +888,26 @@ namespace Grimhand.Expedition
             _run.ChestRewardRevealed = false;
         }
 
+        /// <summary>刚击败区域首领、还没踏入下一区域时可以撤离；通关后不需要。</summary>
+        public bool CanExtract =>
+            _run.Phase == ExpeditionPhase.RouteSelect
+            && !_run.IsTutorialRun
+            && !_run.IsTrainingGround
+            && _run.Map != null
+            && _run.Map.NodesCompleted < _run.Map.ChapterLayerCount
+            && ExpeditionRegionRules.IsMandatoryBossLayer(_run.Map.NodesCompleted);
+
+        public bool TryExtract()
+        {
+            if (!CanExtract)
+                return false;
+
+            _run.Phase = ExpeditionPhase.RunComplete;
+            _run.LastEventMessage = "";
+            _run.PendingRoutes.Clear();
+            return true;
+        }
+
         public bool TryClaimRewardGold()
         {
             var rewards = _run.PendingRewardPickup;

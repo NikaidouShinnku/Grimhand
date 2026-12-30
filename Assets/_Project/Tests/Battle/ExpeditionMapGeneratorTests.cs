@@ -135,5 +135,86 @@ namespace Grimhand.Battle.Tests
 
             Assert.LessOrEqual(short_, Seeds * ExpeditionRegionRules.ChapterCount / 100);
         }
+
+        [Test]
+        public void EveryChapterHasWaysideAltarsAndDetourTreasures()
+        {
+            var lacking = 0;
+            for (var seed = 1; seed <= Seeds; seed++)
+            {
+                var map = Generate(seed);
+                for (var chapter = 1; chapter <= ExpeditionRegionRules.ChapterCount; chapter++)
+                {
+                    int early = 0, late = 0, treasures = 0;
+                    var first = ExpeditionRegionRules.ChapterStartLayer(chapter);
+                    for (var row = 2; row <= ExpeditionRegionRules.LayersPerChapter - 2; row++)
+                    {
+                        foreach (var option in map.GetLayer(first + row - 1).Options)
+                        {
+                            if (option.NodeType == ExpeditionNodeType.Shrine && row < 8) early++;
+                            if (option.NodeType == ExpeditionNodeType.Shrine && row > 8) late++;
+                            if (option.NodeType == ExpeditionNodeType.Treasure && row != 8) treasures++;
+                        }
+                    }
+
+                    if (early == 0 || late == 0 || treasures < 1 || treasures > 3)
+                        lacking++;
+                }
+            }
+
+            Assert.LessOrEqual(lacking, Seeds * ExpeditionRegionRules.ChapterCount / 100);
+        }
+
+        [Test]
+        public void MapKeepsSeveralParallelRoutesOpen()
+        {
+            int nodes = 0, layers = 0, forks = 0, steps = 0;
+            for (var seed = 1; seed <= Seeds; seed++)
+            {
+                foreach (var layer in Generate(seed).Layers)
+                {
+                    if (layer.IsBoss)
+                        continue;
+
+                    layers++;
+                    nodes += layer.Options.Count;
+                    foreach (var option in layer.Options)
+                    {
+                        steps++;
+                        if (option.NextIndices.Count > 1)
+                            forks++;
+                    }
+                }
+            }
+
+            Assert.GreaterOrEqual(nodes, layers * 3);
+            Assert.LessOrEqual(nodes, layers * 4);
+            Assert.GreaterOrEqual(forks * 100, steps * 40);
+        }
+
+        [Test]
+        public void ExtractionIsOfferedOnlyRightAfterARegionBoss()
+        {
+            var config = new ExpeditionConfig { ChapterLayerCount = ExpeditionRegionRules.FullLayerCount, RunSeed = 5 };
+            config.CombatEncounters.Add(new BattleConfig());
+            var engine = new ExpeditionEngine(config);
+            engine.Run.Map = Generate(5);
+            engine.Run.Phase = ExpeditionPhase.RouteSelect;
+            engine.Run.Gold = 120;
+
+            for (var completed = 0; completed <= ExpeditionRegionRules.FullLayerCount; completed++)
+            {
+                engine.Run.Map.NodesCompleted = completed;
+                Assert.AreEqual(completed is 15 or 30, engine.CanExtract, $"after layer {completed}");
+            }
+
+            engine.Run.Map.NodesCompleted = 15;
+            Assert.IsTrue(engine.TryExtract());
+            Assert.AreEqual(ExpeditionPhase.RunComplete, engine.Run.Phase);
+            Assert.IsTrue(engine.Run.WasExtracted);
+            Assert.IsFalse(engine.Run.WasAbandoned);
+            Assert.AreEqual(120, engine.Run.Gold);
+            Assert.IsFalse(engine.TryExtract());
+        }
     }
 }

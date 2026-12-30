@@ -14,11 +14,11 @@ namespace Grimhand.Expedition
         public const int BlockBonusEveryFloors = 5;
 
         /// <summary>各章普通 / 精英怪的生命、伤害系数（%）。</summary>
-        public static readonly int[] ChapterHpPercent = { 75, 102, 135 };
+        public static readonly int[] ChapterHpPercent = { 75, 102, 142 };
         public static readonly int[] ChapterDamagePercent = { 76, 94, 118 };
 
         /// <summary>各章 Boss 的生命、伤害系数（%）。</summary>
-        public static readonly int[] BossHpPercent = { 62, 120, 320 };
+        public static readonly int[] BossHpPercent = { 62, 120, 350 };
         public static readonly int[] BossDamagePercent = { 66, 98, 155 };
 
         public const int GhostQueenPercent = 82;

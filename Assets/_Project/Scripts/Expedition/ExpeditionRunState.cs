@@ -81,6 +81,10 @@ namespace Grimhand.Expedition
         /// <summary>新手教程短途远征：固定节点与教学提示。</summary>
         public bool IsTutorialRun { get; set; }
         public bool WasAbandoned { get; set; }
+
+        /// <summary>没走完全图就主动收队：算完成，不算战败或放弃。</summary>
+        public bool WasExtracted =>
+            Phase == ExpeditionPhase.RunComplete && Map != null && Map.NodesCompleted < Map.ChapterLayerCount;
         public bool AchievementsDisabled { get; set; }
         public bool AchievementRelicEvolved { get; set; }
         public int AchievementBattleStartConsumableCount { get; set; }

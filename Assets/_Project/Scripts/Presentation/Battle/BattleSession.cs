@@ -864,6 +864,16 @@ namespace Grimhand.Presentation.Battle
             NotifyChanged();
         }
 
+        public bool ExtractFromExpedition()
+        {
+            if (Expedition?.TryExtract() != true)
+                return false;
+
+            AddLog("队伍已撤离。");
+            NotifyChanged();
+            return true;
+        }
+
         public bool SelectRoute(int routeIndex)
         {
             if (Expedition == null)

@@ -2251,6 +2251,9 @@ namespace Grimhand.Presentation.Battle
             if (_tutorialCoach != null && _tutorialCoach.TryDismissViaEscape())
                 return true;
 
+            if (_postBattleOverlay != null && _postBattleOverlay.TryHandleEscape())
+                return true;
+
             // 祭坛子界面返回/取消；一级 Hub 不消费，继续打开 ESC 菜单
             if (_altarOverlay != null && _altarOverlay.TryHandleEscape())
                 return true;
@@ -2403,7 +2406,7 @@ namespace Grimhand.Presentation.Battle
                     if (phase == ExpeditionPhase.RunComplete)
                     {
                         var run = _session.Expedition.Run;
-                        runEndTitleText.text = "远征胜利";
+                        runEndTitleText.text = run.WasExtracted ? "成功撤离" : "远征胜利";
                         if (runEndBodyText != null)
                         {
                             runEndBodyText.text = "";

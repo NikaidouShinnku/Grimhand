@@ -2379,7 +2379,11 @@ namespace Grimhand.Presentation.Battle
             if (inBattle)
             {
                 if (!_battleBgmActive)
+                {
                     audio.PlayBattleBgm(reselect: true);
+                    if (Grimhand.Expedition.ExpeditionRegionRules.IsMandatoryBossLayer(layer))
+                        audio.PlayBattleBossIntro();
+                }
                 else
                     audio.PlayBattleBgm(reselect: false);
                 _battleBgmActive = true;

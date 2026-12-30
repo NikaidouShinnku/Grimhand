@@ -13,6 +13,7 @@ namespace Grimhand.Presentation.Battle
     /// <summary>消费战斗事件队列，按段落驱动立绘 idle / 出牌 / 受击 / 死亡动画。</summary>
     public sealed class BattlePortraitDirector : MonoBehaviour
     {
+        const int HeavyHitDamage = 16;
         const float DefenseReactDuration = 0.45f;
         const float DefenseCardHoldDuration = 0.5f;
         const float NeutralCardHoldDuration = 0.55f;
@@ -439,7 +440,7 @@ namespace Grimhand.Presentation.Battle
                     // 夹断护甲：不播施法音，改由护甲移除事件播护甲受击
                     if (IsPinchArmorCard(card))
                         break;
-                    GameAudioService.Instance.PlayBattleCast();
+                    GameAudioService.Instance.PlayBattleCast(characterId);
                     break;
                 case CardType.Defense:
                     GameAudioService.Instance.PlayBattleGainArmor();
@@ -814,6 +815,9 @@ namespace Grimhand.Presentation.Battle
             {
                 if (!blocked)
                     GameAudioService.Instance.PlayBattleHit(absorbedByArmor: false);
+                if (hpDamage >= HeavyHitDamage)
+                    GameAudioService.Instance.PlayBattleHeavyHit();
+                GameAudioService.Instance.PlayBattleHurt(GetCharacterDefinitionId(e.TargetId));
 
                 if (useDefensePose)
                 {
@@ -930,7 +934,10 @@ namespace Grimhand.Presentation.Battle
         IEnumerator HandleDeath(BattleEvent e)
         {
             if (_portraits.TryGetValue(e.CombatantId, out var target) && !target.IsDeadDisplay)
+            {
+                GameAudioService.Instance.PlayBattleDeath(GetCharacterDefinitionId(e.CombatantId));
                 yield return target.PlayDeathSequence();
+            }
 
             ApplySnapshotAfterDeath(e.CombatantId);
             ApplyEventDisplayCheckpoint(e);

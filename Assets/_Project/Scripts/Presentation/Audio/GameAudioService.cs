@@ -27,6 +27,8 @@ namespace Grimhand.Presentation.Audio
         string _bgmKey = "";
         AudioClip _battleBgmClip;
         float _nextHoverSfxUnscaledTime;
+        readonly AudioSource[] _voiceSources = new AudioSource[8];
+        int _nextVoice;
 
         public static GameAudioService Instance
         {
@@ -166,6 +168,34 @@ namespace Grimhand.Presentation.Audio
             var layers = Mathf.Clamp(Mathf.RoundToInt(Mathf.Max(1f, volumeScale)), 1, 12);
             for (var i = 0; i < layers; i++)
                 _sfxSource.PlayOneShot(clip, 1f);
+        }
+
+        /// <summary>角色专属音效：独立声道，每次轻微变调，避免连续播放时完全一样。</summary>
+        bool PlayVoice(AudioClip clip, float pitchJitter = 0.06f, float volume = 1f)
+        {
+            if (clip == null)
+                return false;
+
+            EnsureAudioListener();
+            var index = _nextVoice;
+            _nextVoice = (_nextVoice + 1) % _voiceSources.Length;
+            var source = _voiceSources[index];
+            if (source == null)
+            {
+                var go = new GameObject($"VoiceSource_{index}");
+                go.transform.SetParent(transform, false);
+                source = go.AddComponent<AudioSource>();
+                source.playOnAwake = false;
+                source.spatialBlend = 0f;
+                source.ignoreListenerPause = true;
+                _voiceSources[index] = source;
+            }
+
+            source.clip = clip;
+            source.volume = Mathf.Clamp01(GameSettings.MasterVolume * GameSettings.SfxVolume * volume);
+            source.pitch = 1f + Random.Range(-pitchJitter, pitchJitter);
+            source.Play();
+            return true;
         }
 
         public void PlayBgm(AudioClip clip, string key, bool restartIfSame = false)
@@ -342,10 +372,34 @@ namespace Grimhand.Presentation.Audio
         public void PlayBattleUseConsumable(bool isPotion) =>
             PlaySfx(isPotion ? _catalog?.BattleUsePotion : _catalog?.BattleUseConsumable, BattleSfxScale);
 
-        public void PlayBattleAttack(string characterDefinitionId, bool isEnemy) =>
-            PlaySfx(_catalog?.ResolveAttackClip(characterDefinitionId, isEnemy), BattleSfxScale);
+        public void PlayBattleAttack(string characterDefinitionId, bool isEnemy)
+        {
+            if (!PlayVoice(BattleSfxLibrary.ForCharacter(characterDefinitionId, "attack")))
+                PlaySfx(_catalog?.ResolveAttackClip(characterDefinitionId, isEnemy), BattleSfxScale);
+        }
 
-        public void PlayBattleCast() => PlaySfx(_catalog?.BattleCast, BattleSfxScale);
+        public void PlayBattleCast(string characterDefinitionId = null)
+        {
+            if (!PlayVoice(BattleSfxLibrary.ForCharacter(characterDefinitionId, "cast")))
+                PlaySfx(_catalog?.BattleCast, BattleSfxScale);
+        }
+
+        public void PlayBattleHurt(string characterDefinitionId) =>
+            PlayVoice(BattleSfxLibrary.ForCharacter(characterDefinitionId, "hurt"), 0.09f);
+
+        public void PlayBattleDeath(string characterDefinitionId) =>
+            PlayVoice(BattleSfxLibrary.ForCharacter(characterDefinitionId, "death"), 0.04f);
+
+        public void PlayBattleHeavyHit() => PlayVoice(BattleSfxLibrary.Get("battle_hit_heavy"), 0.05f);
+
+        public void PlayBattleOrderTrigger() => PlayVoice(BattleSfxLibrary.Get("battle_order_trigger"), 0.02f);
+
+        public void PlayBattleTurnStart() => PlayVoice(BattleSfxLibrary.Get("battle_turn_start"), 0f);
+
+        public void PlayBattleBossIntro() => PlayVoice(BattleSfxLibrary.Get("battle_boss_intro"), 0f);
+
+        public void PlayBattleEnd(bool victory) =>
+            PlayVoice(BattleSfxLibrary.Get(victory ? "battle_victory" : "battle_defeat"), 0f);
 
         public void PlayBattleBlocking() => PlaySfx(_catalog?.BattleBlocking, BattleSfxScale);
 
@@ -365,6 +419,13 @@ namespace Grimhand.Presentation.Audio
                 PlaySfx(_catalog.BattleEffectPoison, BattleSfxScale);
             else if (statusId == "burn")
                 PlaySfx(_catalog.BattleEffectBurn, BattleSfxScale);
+            else
+                PlayVoice(BattleSfxLibrary.Get(
+                    IsHarmfulStatus(statusId) ? "battle_status_debuff" : "battle_status_buff"), 0.03f);
         }
+
+        static bool IsHarmfulStatus(string statusId) =>
+            statusId is "constrict" or "delayed_damage" or "sealed_next_card" or "seal_next_status"
+            || Grimhand.Battle.Rules.StatusRules.IsDebuffDefinition(Grimhand.Battle.Status.StatusCatalog.Get(statusId));
     }
 }

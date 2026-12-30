@@ -26,7 +26,7 @@ namespace Grimhand.Presentation.Battle
         const int ConsumableColumns = 5;
         const float ConsumablePlateW = 168f;
         const float ConsumablePlateH = 182f;
-        /// <summary>遗物成长可选上限（+0=1-20层，+1=21-40…）。</summary>
+        /// <summary>遗物成长可选上限（+0=第1章，+1=第2章…）。</summary>
         const int MaxRelicGrowthTierPicker = 10;
 
         CardView _cardPrefab;
@@ -436,7 +436,7 @@ namespace Grimhand.Presentation.Battle
                 return string.CompareOrdinal(a.DisplayName, b.DisplayName);
             });
 
-            AddCategoryHeader($"遗物（{relics.Count}）— 点击选择成长等级后获取（+0=1-20层）");
+            AddCategoryHeader($"遗物（{relics.Count}）— 点击选择成长等级后获取（+0=第1章）");
             var grid = CreateRelicGrid(_content);
 
             foreach (var relic in relics)

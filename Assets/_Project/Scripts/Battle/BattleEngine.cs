@@ -1099,15 +1099,20 @@ namespace Grimhand.Battle
             }
             else
             {
-                var enemyTurn = EnemyTurnPlanner.PrepareEnemyTurn(_state, _rng);
+                // 敌方规划出错时按「本回合不行动」处理，玩家仍可继续出牌
                 _state.EnemyPlan.PlayQueue.Clear();
-                _state.EnemyPlan.PlayQueue.AddRange(enemyTurn.Plan.PlayQueue);
-                _state.EnemyPlan.EnergySpent = enemyTurn.Plan.EnergySpent;
+                _state.EnemyPlan.EnergySpent = 0;
                 _state.EnemyIntents.Clear();
-                _state.EnemyIntents.AddRange(enemyTurn.Intents);
+                Guard(() =>
+                {
+                    var enemyTurn = EnemyTurnPlanner.PrepareEnemyTurn(_state, _rng);
+                    _state.EnemyPlan.PlayQueue.AddRange(enemyTurn.Plan.PlayQueue);
+                    _state.EnemyPlan.EnergySpent = enemyTurn.Plan.EnergySpent;
+                    _state.EnemyIntents.AddRange(enemyTurn.Intents);
+                });
             }
 
-            TargetRules.PrerollEnemyAutoTargets(_state, _state.EnemyPlan, _rng);
+            Guard(() => TargetRules.PrerollEnemyAutoTargets(_state, _state.EnemyPlan, _rng));
 
             _state.EnergySpentByCardInstanceId.Clear();
             _state.PlayerPlan.EnergySpentPerCard.Clear();

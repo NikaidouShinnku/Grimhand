@@ -47,7 +47,11 @@ namespace Grimhand.Presentation.Camp
         int _activeMapStartLayer = 1;
         CampConfirmPromptView _campReturnConfirm;
 
-        void Awake() => EnsureReferences();
+        void Awake()
+        {
+            Grimhand.Battle.BattleEngine.ErrorSink = Debug.LogException;
+            EnsureReferences();
+        }
 
         void Start()
         {

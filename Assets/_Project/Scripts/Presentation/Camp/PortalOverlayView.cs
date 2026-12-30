@@ -15,7 +15,7 @@ namespace Grimhand.Presentation.Camp
     [DisallowMultipleComponent]
     public sealed class PortalOverlayView : MonoBehaviour
     {
-        const int LayoutVersion = 7;
+        const int LayoutVersion = 8;
         const float ButtonHoverScale = 1.06f;
 
         // 模板归一化（原点左下）1672×941
@@ -35,7 +35,6 @@ namespace Grimhand.Presentation.Camp
         static readonly Color GoldText = new(0.95f, 0.85f, 0.55f, 1f);
         static readonly Color ButtonLabel = new(0.96f, 0.92f, 0.78f, 1f);
         static readonly Color ReadyGreen = new(0.70f, 0.95f, 0.72f, 1f);
-        static readonly Color WarnOrange = new(0.95f, 0.75f, 0.55f, 1f);
 
         CharacterVisualCatalogSO _characterVisuals;
         BattleUiIconCatalogSO _uiIcons;
@@ -49,11 +48,15 @@ namespace Grimhand.Presentation.Camp
         Button _startButton;
         readonly List<GameObject> _slotHosts = new();
         readonly List<GameObject> _dynamicObjects = new();
-        const int FixedStartLayer = 1;
+        readonly List<Image> _chapterPlates = new();
+        readonly List<Text> _chapterLabels = new();
+        readonly List<Button> _chapterButtons = new();
+        Text _chapterHint;
+        int _selectedChapter = 1;
         bool _built;
         int _builtVersion = -1;
 
-        public int SelectedStartLayer => FixedStartLayer;
+        public int SelectedStartLayer => ExpeditionRegionRules.ChapterStartLayer(_selectedChapter);
 
         public bool IsOpen => _overlayRoot != null && _overlayRoot.gameObject.activeSelf;
 
@@ -104,6 +107,7 @@ namespace Grimhand.Presentation.Camp
             transform.SetAsLastSibling();
             _overlayRoot.SetAsLastSibling();
             RebuildPartySlots();
+            RefreshChapterSelector();
         }
 
         public void Hide()
@@ -166,18 +170,68 @@ namespace Grimhand.Presentation.Camp
 
         void BuildDifficultySelector()
         {
-            var go = CampUiRuntime.CreateRect("Difficulty", _overlayRoot);
+            var go = CampUiRuntime.CreateRect("Chapters", _overlayRoot);
             SetZone(go.GetComponent<RectTransform>(), ZoneDifficulty);
+            _chapterPlates.Clear();
+            _chapterLabels.Clear();
+            _chapterButtons.Clear();
 
-            var label = CampUiRuntime.CreateText(
-                go.transform,
-                "难度1：无调整",
-                22,
-                FontStyle.Bold,
-                TextAnchor.MiddleCenter);
-            CampUiRuntime.StretchFull(label.rectTransform);
-            label.color = GoldText;
-            label.raycastTarget = false;
+            for (var i = 0; i < ExpeditionRegionRules.ChapterCount; i++)
+            {
+                var chapter = i + 1;
+                var plate = CampUiRuntime.CreateImage($"Chapter_{chapter}", go.transform, Color.white);
+                CampUiRuntime.SetAnchored(plate.rectTransform, 0.02f + i * 0.325f, 0.36f, 0.33f + i * 0.325f, 1f);
+                plate.sprite = _uiIcons != null ? _uiIcons.UiButton6 : null;
+                plate.raycastTarget = true;
+                var label = CampUiRuntime.CreateText(plate.transform, "", 21, FontStyle.Bold, TextAnchor.MiddleCenter);
+                CampUiRuntime.StretchFull(label.rectTransform);
+                label.raycastTarget = false;
+                var button = plate.gameObject.AddComponent<Button>();
+                button.transition = Selectable.Transition.None;
+                button.onClick.AddListener(() =>
+                {
+                    _selectedChapter = chapter;
+                    RefreshChapterSelector();
+                });
+                UiAudioHooks.WireButton(button);
+                _chapterPlates.Add(plate);
+                _chapterLabels.Add(label);
+                _chapterButtons.Add(button);
+            }
+
+            _chapterHint = CampUiRuntime.CreateText(go.transform, "", 17, FontStyle.Bold, TextAnchor.MiddleCenter);
+            CampUiRuntime.SetAnchored(_chapterHint.rectTransform, 0f, 0f, 1f, 0.34f);
+            _chapterHint.color = BodyText;
+            _chapterHint.raycastTarget = false;
+        }
+
+        void RefreshChapterSelector()
+        {
+            if (!ChapterStartRules.IsUnlocked(_meta, _selectedChapter))
+                _selectedChapter = 1;
+
+            for (var i = 0; i < _chapterButtons.Count; i++)
+            {
+                var chapter = i + 1;
+                var unlocked = ChapterStartRules.IsUnlocked(_meta, chapter);
+                var selected = chapter == _selectedChapter;
+                var name = ExpeditionRegionRules.ChapterName(chapter);
+                _chapterButtons[i].interactable = unlocked;
+                _chapterLabels[i].text = unlocked ? $"第{chapter}章\n{name}" : $"第{chapter}章\n未解锁";
+                _chapterLabels[i].color = !unlocked ? MuteText : selected ? GoldText : BodyText;
+                _chapterPlates[i].color = selected
+                    ? Color.white
+                    : unlocked
+                        ? new Color(0.62f, 0.60f, 0.64f, 1f)
+                        : new Color(0.32f, 0.31f, 0.35f, 0.9f);
+            }
+
+            var highest = ChapterStartRules.HighestUnlockedChapter(_meta);
+            _chapterHint.text = _selectedChapter > 1
+                ? "直接从此章出发：队伍携带先遣补给（经验、金币、遗物与卡包）。"
+                : highest < ExpeditionRegionRules.ChapterCount
+                    ? $"击败第{highest}章首领，可解锁从第{highest + 1}章直接出发。"
+                    : "三章已全部解锁，可从任意一章出发。";
         }
 
         void BuildBackButton()
@@ -344,21 +398,21 @@ namespace Grimhand.Presentation.Camp
             levelText.raycastTarget = false;
             _dynamicObjects.Add(levelText.gameObject);
 
-            var deckCount = 0;
+            var customCount = 0;
             foreach (var id in member.DeckCardIds)
             {
                 if (!string.IsNullOrEmpty(id))
-                    deckCount++;
+                    customCount++;
             }
 
             var deck = CampUiRuntime.CreateText(
                 host,
-                $"卡组 {deckCount}/{CampRosterState.DeckSize}",
+                customCount == 0 ? "初始卡组" : $"自选牌 {customCount} 张",
                 15,
                 FontStyle.Normal,
                 TextAnchor.MiddleCenter);
             CampUiRuntime.SetAnchored(deck.rectTransform, 0.06f, 0.08f, 0.94f, 0.18f);
-            deck.color = deckCount == CampRosterState.DeckSize ? ReadyGreen : WarnOrange;
+            deck.color = customCount == 0 ? BodyText : ReadyGreen;
             deck.raycastTarget = false;
             _dynamicObjects.Add(deck.gameObject);
 

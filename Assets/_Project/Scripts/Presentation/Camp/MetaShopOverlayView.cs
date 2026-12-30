@@ -142,6 +142,7 @@ namespace Grimhand.Presentation.Camp
             transform.SetAsLastSibling();
             RefreshShopPanel();
             RefreshPickPanel();
+            ScrollRectNavigation.RestoreVertical(_offerScroll, 1f);
         }
 
         public void Refresh()

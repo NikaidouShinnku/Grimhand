@@ -287,7 +287,7 @@ namespace Grimhand.Presentation.Battle
             _battleEndHandled = false;
             _turnLog.Reset();
             _consumablesUsedThisBattle.Clear();
-            AddLog($"第 {Expedition.CurrentBattleNumber}/{Expedition.Run.TargetBattleCount} 场 — 种子 {config.Seed}");
+            AddLog($"第 {Expedition.CurrentBattleNumber} 层战斗开始");
             AddLog("队伍 HP: " + BattleUiFormatters.FormatPartyHpLine(Expedition.Run.Party));
             NotifyChanged();
         }
@@ -1474,6 +1474,7 @@ namespace Grimhand.Presentation.Battle
                 return;
 
             _battleEndHandled = true;
+            GameAudioService.Instance.PlayBattleEnd(state.Outcome == BattleOutcome.PlayerVictory);
 
             if (Expedition.Run.IsTrainingGround)
             {

@@ -106,6 +106,7 @@ namespace Grimhand.Presentation.Camp
         Dictionary<string, CardDefinitionSO> _definitions = new();
         List<CardDefinitionSO> _cardPool = new();
         List<CharacterDefinitionSO> _playableCharacters = new();
+        int _targetDeckSlot = -1;
 
         CampRosterState _roster;
         CampMetaState _meta;
@@ -261,6 +262,7 @@ namespace Grimhand.Presentation.Camp
             _overlayRoot.gameObject.SetActive(true);
             transform.SetAsLastSibling();
             _activeMemberIndex = 0;
+            _targetDeckSlot = -1;
             ShowHub();
         }
 
@@ -885,6 +887,7 @@ namespace Grimhand.Presentation.Camp
                 card.GetComponent<Button>().onClick.AddListener(() =>
                 {
                     _activeMemberIndex = index;
+                    _targetDeckSlot = -1;
                     Rebuild();
                 });
             }
@@ -1102,6 +1105,7 @@ namespace Grimhand.Presentation.Camp
         void ShowCharacterPicker(int memberIndex)
         {
             _activeMemberIndex = memberIndex;
+            _targetDeckSlot = -1;
 
             var root = CampUiRuntime.CreateRect("CharacterPicker", _body);
             CampUiRuntime.StretchFull(root.GetComponent<RectTransform>());
@@ -1402,10 +1406,13 @@ namespace Grimhand.Presentation.Camp
         void RebuildDeckSlots()
         {
             var member = _roster.Members[_activeMemberIndex];
+            var starterIds = GetStarterCardIds(member.CharacterDefinitionId);
             for (var slot = 0; slot < CampRosterState.DeckSize; slot++)
             {
                 var slotIndex = slot;
-                var cardId = member.DeckCardIds[slot];
+                var assignedCardId = member.DeckCardIds[slot];
+                var isStarter = string.IsNullOrEmpty(assignedCardId);
+                var cardId = CampStarterDeckRules.ResolveSlotCardId(starterIds, member.DeckCardIds, slot);
                 // 空槽透明且不可点；有卡时由 CardView 响应单击卸下与悬停高亮（无蓝色选中框）
                 var slotGo = CampUiRuntime.CreateImage($"DeckSlot{slot}", _deckGrid,
                     new Color(0f, 0f, 0f, 0f)).gameObject;
@@ -1445,16 +1452,73 @@ namespace Grimhand.Presentation.Camp
                         _characterVisuals,
                         _ =>
                         {
-                            CampRosterLoadoutRules.ClearSlot(member, slotIndex);
+                            if (isStarter)
+                            {
+                                _targetDeckSlot = _targetDeckSlot == slotIndex ? -1 : slotIndex;
+                            }
+                            else
+                            {
+                                CampRosterLoadoutRules.ClearSlot(member, slotIndex);
+                                _targetDeckSlot = -1;
+                            }
+
                             Rebuild();
                         },
                         null,
                         null);
                     BindCardTooltip(view.gameObject, preview);
+                    if (isStarter)
+                        AddStarterBadge(cardHostRt, _targetDeckSlot == slotIndex);
+                }
+                else
+                {
+                    var empty = CampUiRuntime.CreateText(
+                        slotGo.transform, "额外\n携带位", 15, FontStyle.Bold, TextAnchor.MiddleCenter);
+                    CampUiRuntime.StretchFull(empty.rectTransform);
+                    empty.color = new Color(0.72f, 0.68f, 0.62f, 0.75f);
+                    empty.raycastTarget = false;
                 }
 
                 _dynamicObjects.Add(slotGo);
             }
+        }
+
+        static void AddStarterBadge(RectTransform host, bool targeted)
+        {
+            var badge = CampUiRuntime.CreateImage("StarterBadge", host,
+                targeted ? new Color(0.62f, 0.32f, 0.08f, 0.96f) : new Color(0.10f, 0.09f, 0.11f, 0.88f));
+            badge.raycastTarget = false;
+            var rt = badge.rectTransform;
+            rt.anchorMin = new Vector2(0.12f, 0f);
+            rt.anchorMax = new Vector2(0.88f, 0f);
+            rt.pivot = new Vector2(0.5f, 0f);
+            rt.sizeDelta = new Vector2(0f, 24f);
+            rt.anchoredPosition = Vector2.zero;
+            var label = CampUiRuntime.CreateText(
+                badge.transform, targeted ? "选择替换牌" : "初始牌", 14, FontStyle.Bold, TextAnchor.MiddleCenter);
+            CampUiRuntime.StretchFull(label.rectTransform);
+            label.color = targeted ? new Color(1f, 0.93f, 0.7f, 1f) : new Color(0.8f, 0.77f, 0.7f, 1f);
+            label.raycastTarget = false;
+        }
+
+        List<string> GetStarterCardIds(string characterId)
+        {
+            var result = new List<string>();
+            foreach (var character in _playableCharacters)
+            {
+                if (character == null || character.CharacterId != characterId)
+                    continue;
+
+                foreach (var card in character.Deck)
+                {
+                    if (card != null)
+                        result.Add(card.CardId);
+                }
+
+                break;
+            }
+
+            return result;
         }
 
         static HubNormRect GetTeamDeckSlotRect(int slot)
@@ -1563,7 +1627,9 @@ namespace Grimhand.Presentation.Camp
         void AssignCollectionEntryToFirstEmptySlot(int collectionEntryIndex)
         {
             var member = _roster.Members[_activeMemberIndex];
-            var slot = FindFirstEmptyDeckSlot(member);
+            var slot = _targetDeckSlot >= 0 && _targetDeckSlot < CampRosterState.DeckSize
+                ? _targetDeckSlot
+                : FindFirstEmptyDeckSlot(member);
             if (slot < 0)
                 return;
 
@@ -1577,6 +1643,7 @@ namespace Grimhand.Presentation.Camp
                     out _))
                 return;
 
+            _targetDeckSlot = -1;
             Rebuild();
         }
 

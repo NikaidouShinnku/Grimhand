@@ -436,7 +436,10 @@ namespace Grimhand.Presentation.Battle
         {
             slot.CardInstanceId = entry.Card?.InstanceId ?? 0;
             slot.IsGhost = entry.IsGhost;
+            var wasTriggered = slot.Triggered;
             slot.Triggered = !entry.IsHidden && !string.IsNullOrEmpty(entry.TriggeredOrderName);
+            if (slot.Triggered && !wasTriggered && !entry.IsGhost && !entry.IsEnemy)
+                Grimhand.Presentation.Audio.GameAudioService.Instance.PlayBattleOrderTrigger();
             slot.PlateColor = entry.IsEnemy ? EnemyPlate : PlayerPlate;
             slot.IndexLabel.text = entry.OrderIndex > 0 ? entry.OrderIndex.ToString() : "";
 

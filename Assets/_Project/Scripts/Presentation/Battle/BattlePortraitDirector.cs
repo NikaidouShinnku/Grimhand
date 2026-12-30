@@ -13,13 +13,13 @@ namespace Grimhand.Presentation.Battle
     /// <summary>消费战斗事件队列，按段落驱动立绘 idle / 出牌 / 受击 / 死亡动画。</summary>
     public sealed class BattlePortraitDirector : MonoBehaviour
     {
-        const float DefenseReactDuration = 1f;
-        const float DefenseCardHoldDuration = 1f;
-        const float NeutralCardHoldDuration = 1f;
-        const float PostActionPause = 0.15f;
-        const float AttackWindUpDuration = 0.18f;
-        const float ParryCounterDuration = 0.85f;
-        const float SameTargetMultiHitGap = 0.28f;
+        const float DefenseReactDuration = 0.45f;
+        const float DefenseCardHoldDuration = 0.5f;
+        const float NeutralCardHoldDuration = 0.55f;
+        const float PostActionPause = 0.1f;
+        const float AttackWindUpDuration = 0.14f;
+        const float ParryCounterDuration = 0.55f;
+        const float SameTargetMultiHitGap = 0.14f;
 
         BattleSession _session;
         BattleScreenView _screen;
@@ -193,7 +193,7 @@ namespace Grimhand.Presentation.Battle
                                 {
                                     yield return HandleDamage(damageWave[hit], card);
                                     if (hit < damageWave.Count - 1)
-                                        yield return new WaitForSeconds(SameTargetMultiHitGap);
+                                        yield return BattlePresentationSpeed.Wait(SameTargetMultiHitGap);
                                 }
                             }
                             else if (damageWave.Count > 1)
@@ -413,7 +413,10 @@ namespace Grimhand.Presentation.Battle
             PlayCardCastSfx(card);
             // 状态/防御牌：先完成施法姿态，再进入 StatusApplied，避免脚标早于卡面演出。
             if (pose == PortraitPoseKind.Attack)
+            {
                 yield return actor.HoldPose(AttackWindUpDuration);
+                actor.PlayLunge();
+            }
             else if (card.CardType is CardType.Status or CardType.Defense)
                 yield return actor.HoldPose(AttackWindUpDuration);
         }

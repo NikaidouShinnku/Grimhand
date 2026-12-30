@@ -17,7 +17,8 @@ namespace Grimhand.Presentation.Battle
     [DisallowMultipleComponent]
     public sealed class ExpeditionPostBattleOverlayView : MonoBehaviour
     {
-        const int LayoutVersion = 10;
+        const int LayoutVersion = 11;
+        static readonly Vector2 RouteMapSize = new(1660f, 640f);
         const float DoorWidth = 286f;
         const float DoorHeight = 364f;
         const float DoorLabelHeight = 36f;
@@ -69,6 +70,7 @@ namespace Grimhand.Presentation.Battle
         Coroutine _chestOpenRoutine;
         readonly List<Button> _rewardButtons = new();
         readonly List<Button> _doorButtons = new();
+        ExpeditionMapGraphView _routeMap;
         RectTransform _tutorialGoldClaimRect;
         RectTransform _tutorialPackClaimRect;
         bool _built;
@@ -152,6 +154,8 @@ namespace Grimhand.Presentation.Battle
                 _chestPanel.gameObject.SetActive(showChestStage);
             _rewardRow.gameObject.SetActive(showRewardClaims);
             _doorRow.gameObject.SetActive(phase == ExpeditionPhase.RouteSelect);
+            if (_routeMap != null && phase != ExpeditionPhase.RouteSelect)
+                _routeMap.gameObject.SetActive(false);
             if (_locationPlate != null)
                 _locationPlate.gameObject.SetActive(phase == ExpeditionPhase.RouteSelect);
             if (_headerText != null)
@@ -235,6 +239,7 @@ namespace Grimhand.Presentation.Battle
             _builtVersion = LayoutVersion;
             _rewardButtons.Clear();
             _doorButtons.Clear();
+            _routeMap = null;
 
             var overlayGo = new GameObject("ExpeditionPostBattleOverlay", typeof(RectTransform), typeof(Image));
             overlayGo.transform.SetParent(parent, false);
@@ -812,7 +817,30 @@ namespace Grimhand.Presentation.Battle
             if (_locationTitle != null)
                 _locationTitle.text = ExpeditionPathArt.ResolveRegionDisplayName(layer);
             if (_locationFloor != null)
-                _locationFloor.text = $"第 {layer} 层 / {total} 层";
+                _locationFloor.text = total == ExpeditionRegionRules.FullLayerCount
+                    ? $"第 {ExpeditionRegionRules.ChapterOf(layer)} 章 · 第 {ExpeditionRegionRules.LayerInChapter(layer)} / {ExpeditionRegionRules.LayersPerChapter} 层"
+                    : $"第 {layer} 层 / {total} 层";
+
+            // 教程仍用三扇门逐步讲解；正式远征直接在分支地图上选路。
+            var useMap = !run.IsTutorialRun && run.Map != null;
+            if (useMap)
+            {
+                if (_routeMap == null)
+                {
+                    _routeMap = ExpeditionMapGraphView.Create(_root, RouteMapSize);
+                    var mapRt = (RectTransform)_routeMap.transform;
+                    mapRt.anchorMin = mapRt.anchorMax = new Vector2(0.5f, 0f);
+                    mapRt.pivot = new Vector2(0.5f, 0f);
+                    mapRt.anchoredPosition = new Vector2(0f, 84f);
+                }
+
+                _routeMap.gameObject.SetActive(true);
+                _routeMap.Show(_session.Expedition, index => _session.SelectRoute(index));
+                return;
+            }
+
+            if (_routeMap != null)
+                _routeMap.gameObject.SetActive(false);
 
             var routes = run.PendingRoutes;
             var spacing = DoorSpacing;

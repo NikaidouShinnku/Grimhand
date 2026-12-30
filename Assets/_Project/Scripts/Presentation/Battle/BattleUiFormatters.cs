@@ -25,6 +25,11 @@ namespace Grimhand.Presentation.Battle
         public string OwnerArrowTarget;
         /// <summary>兼容旧用法；优先用 CardTitle。</summary>
         public string DisplayName;
+        public bool IsEnemy;
+        /// <summary>悬停手牌时的插入预览，尚未真正选择。</summary>
+        public bool IsGhost;
+        /// <summary>顺序牌在当前位置会触发时的条件名（先手 / 压轴 / 接力 / 截击），否则为空。</summary>
+        public string TriggeredOrderName;
     }
 
     /// <summary>战斗 UI 文本格式化。</summary>
@@ -2237,12 +2242,20 @@ namespace Grimhand.Presentation.Battle
                     OwnerArrowTarget = FormatActionOrderOwnerArrowTarget(state, owner, card, hidden, assignedId),
                     DisplayName = owner != null && owner.Team == TeamSide.Enemy
                         ? FormatEnemyActionOrderLabel(state, owner, card, hidden)
-                        : (hidden ? "?" : card.DisplayName)
+                        : (hidden ? "?" : card.DisplayName),
+                    IsEnemy = owner != null && owner.Team == TeamSide.Enemy,
+                    TriggeredOrderName = ResolveTriggeredOrderName(state, resolutionSteps, card)
                 });
             }
 
             return entries;
         }
+
+        static string ResolveTriggeredOrderName(
+            BattleState state, IReadOnlyList<ResolutionStep> steps, CardInstanceState card) =>
+            OrderCardRules.IsSatisfied(state, steps, card.InstanceId)
+                ? OrderCardRules.GetConditionName(OrderCardRules.GetCondition(card.DefinitionId))
+                : "";
 
         public static List<ActionOrderVisualEntry> BuildActionOrderVisualEntries(
             BattleState state,
@@ -2275,7 +2288,9 @@ namespace Grimhand.Presentation.Battle
                     OwnerArrowTarget = FormatActionOrderOwnerArrowTarget(state, owner, card, hidden, assignedId),
                     DisplayName = owner != null && owner.Team == TeamSide.Enemy
                         ? FormatEnemyActionOrderLabel(state, owner, card, hidden)
-                        : (hidden ? "?" : card.DisplayName)
+                        : (hidden ? "?" : card.DisplayName),
+                    IsEnemy = owner != null && owner.Team == TeamSide.Enemy,
+                    TriggeredOrderName = ResolveTriggeredOrderName(state, resolutionSteps, card)
                 });
             }
 
@@ -2311,7 +2326,8 @@ namespace Grimhand.Presentation.Battle
                     IsHidden = intent.IsHidden,
                     CardTitle = FormatActionOrderCardTitle(card, intent.IsHidden),
                     OwnerArrowTarget = FormatActionOrderOwnerArrowTarget(state, owner, card, intent.IsHidden),
-                    DisplayName = FormatEnemyActionOrderLabel(state, owner, card, intent.IsHidden)
+                    DisplayName = FormatEnemyActionOrderLabel(state, owner, card, intent.IsHidden),
+                    IsEnemy = true
                 });
             }
 
@@ -2587,7 +2603,7 @@ namespace Grimhand.Presentation.Battle
                 case ExpeditionNodeType.Treasure: return "宝箱";
                 case ExpeditionNodeType.Event: return "事件";
                 case ExpeditionNodeType.Shop: return "流浪商人";
-                case ExpeditionNodeType.Shrine: return "祭坛";
+                case ExpeditionNodeType.Shrine: return "营火祭坛";
                 case ExpeditionNodeType.Boss: return "Boss";
                 default: return type.ToString();
             }

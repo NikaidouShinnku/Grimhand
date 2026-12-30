@@ -128,6 +128,15 @@ namespace Grimhand.Battle
         }
 
         /// <summary>预览指定我方计划下的完整结算顺序（含应对插队）。</summary>
+        /// <summary>假设再选上这张手牌，行动条会变成什么顺序（不改动当前计划）。</summary>
+        public IReadOnlyList<ResolutionStep> PreviewResolutionStepsWith(int cardInstanceId)
+        {
+            var plan = Draft.CommitToPlan();
+            if (!plan.PlayQueue.Contains(cardInstanceId))
+                plan.PlayQueue.Add(cardInstanceId);
+            return PreviewResolutionSchedule(plan);
+        }
+
         public IReadOnlyList<ResolutionStep> PreviewResolutionSchedule(BattlePlan playerPlan)
         {
             var baseline = SpeedResolver.BuildResolutionOrder(

@@ -1007,6 +1007,26 @@ namespace Grimhand.Presentation.Battle
             return true;
         }
 
+        public bool RemoveCardAtShop(string memberId, string deckCardKey)
+        {
+            if (Expedition?.TryRemoveCardAtShop(memberId, deckCardKey) != true)
+                return false;
+
+            AddLog(Expedition.Run.LastEventMessage);
+            NotifyChanged();
+            return true;
+        }
+
+        public bool UseAltarCampfire()
+        {
+            if (Expedition?.TryUseAltarCampfire() != true)
+                return false;
+
+            AddLog(Expedition.Run.LastEventMessage);
+            NotifyChanged();
+            return true;
+        }
+
         public bool LeaveShop()
         {
             if (Expedition?.TryLeaveShop() != true)

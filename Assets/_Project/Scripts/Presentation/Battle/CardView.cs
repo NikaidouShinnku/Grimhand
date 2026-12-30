@@ -60,6 +60,7 @@ namespace Grimhand.Presentation.Battle
         Action<int> _onQuickStart;
         Action<CardInstanceState, RectTransform> _onHoverEnter;
         Action _onHoverExit;
+        Image _ownerBadge;
         string _statsBaseLine = "";
         bool _isQuickStart;
 
@@ -156,7 +157,9 @@ namespace Grimhand.Presentation.Battle
             if (artImage != null)
             {
                 // 诅咒牌无角色归属：禁止走 GetCardPortrait（空 Id 会落到怪物通用立绘/空图）
+                var ownArt = CardArtLibrary.Get(card.DefinitionId);
                 Sprite art = null;
+                Sprite ownerPortrait = null;
                 if (CardRules.IsCurseCard(card))
                 {
                     art = visual.Art;
@@ -168,13 +171,15 @@ namespace Grimhand.Presentation.Battle
                     var portrait = characterVisuals != null
                         ? characterVisuals.GetCardPortrait(card.OwnerCharacterId)
                         : null;
-                    art = portrait ?? visual.Art;
+                    art = ownArt ?? portrait ?? visual.Art;
+                    ownerPortrait = ownArt != null ? portrait : null;
                 }
 
                 artImage.enabled = true;
                 artImage.sprite = art;
                 artImage.color = art != null ? Color.white : new Color(0.25f, 0.27f, 0.35f, 1f);
                 ApplyPortraitPresentation();
+                ApplyOwnerBadge(ownerPortrait);
             }
 
             if (iconImage != null)
@@ -294,6 +299,32 @@ namespace Grimhand.Presentation.Battle
             ApplyCardDrawOrder();
             ApplyVisualState(immediate: true);
             SyncHoverWithPointer();
+        }
+
+        /// <summary>卡图改成技能画之后，用右上角的小头像标明这张牌属于谁。</summary>
+        void ApplyOwnerBadge(Sprite portrait)
+        {
+            if (_ownerBadge == null)
+            {
+                if (portrait == null)
+                    return;
+
+                var go = new GameObject("OwnerBadge", typeof(RectTransform), typeof(Image));
+                go.transform.SetParent(_scaleRoot != null ? _scaleRoot : transform, false);
+                _ownerBadge = go.GetComponent<Image>();
+                _ownerBadge.raycastTarget = false;
+                _ownerBadge.preserveAspect = true;
+                var rt = _ownerBadge.rectTransform;
+                rt.anchorMin = new Vector2(0.73f, 0.80f);
+                rt.anchorMax = new Vector2(0.99f, 0.985f);
+                rt.offsetMin = Vector2.zero;
+                rt.offsetMax = Vector2.zero;
+            }
+
+            _ownerBadge.gameObject.SetActive(portrait != null);
+            _ownerBadge.sprite = portrait;
+            if (portrait != null && artImage != null && artImage.transform.parent == _ownerBadge.transform.parent)
+                _ownerBadge.transform.SetSiblingIndex(artImage.transform.GetSiblingIndex() + 1);
         }
 
         void SyncHoverWithPointer()
@@ -587,6 +618,10 @@ namespace Grimhand.Presentation.Battle
             if (!hiddenIntent || artImage == null)
                 return;
 
+            // 未看破的意图只露出敌人头像的剪影，不能让卡图泄露是哪张牌。
+            if (_ownerBadge != null && _ownerBadge.sprite != null)
+                artImage.sprite = _ownerBadge.sprite;
+            ApplyOwnerBadge(null);
             artImage.color = new Color(0.12f, 0.12f, 0.14f, 1f);
             if (frameImage != null)
                 frameImage.color = new Color(0.55f, 0.55f, 0.6f, 1f);

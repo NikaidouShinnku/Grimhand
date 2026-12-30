@@ -15,12 +15,15 @@ namespace Grimhand.Presentation.Battle
         static readonly Color HitFlashTint = new(1f, 0.55f, 0.55f, 1f);
         static readonly Color HealFlashTint = new(0.45f, 1f, 0.55f, 1f);
 
-        const float MoveDuration = 0.35f;
-        const float PoseHoldDuration = 1f;
+        const float MoveDuration = 0.2f;
+        const float PoseHoldDuration = 0.6f;
         const float IdleFrameInterval = 0.13f;
-        const float HitFlashDuration = 1f;
+        const float HitFlashDuration = 0.4f;
+        const float WhiteFlashDuration = 0.07f;
+        const float FloaterDuration = 0.95f;
+        const float DeathDuration = 0.6f;
         const float DamageFloaterFontSize = 28f;
-        const float ActionEffectDuration = 0.55f;
+        const float ActionEffectDuration = 0.4f;
         const float ActionEffectAlpha = 0.6f;
         [SerializeField] RectTransform portraitRoot;
         [SerializeField] Image portraitImage;
@@ -47,6 +50,9 @@ namespace Grimhand.Presentation.Battle
         Coroutine _flashRoutine;
         Coroutine _damageHideRoutine;
         Text _damageFloater;
+        PortraitImpactEffect _impact;
+        static Material _whiteFlashMaterial;
+        float _floaterPunch = 1f;
 
         public bool IsAnimating => _isAnimating;
         public bool IsAwayFromHome => _awayFromHome;
@@ -84,6 +90,58 @@ namespace Grimhand.Presentation.Battle
             _team = team;
             EnsureDamageFloater();
             CaptureHomeIfNeeded();
+            EnsureImpact();
+        }
+
+        void EnsureImpact()
+        {
+            if (portraitImage == null || _impact != null && _impact.gameObject == portraitImage.gameObject)
+                return;
+
+            _impact = portraitImage.GetComponent<PortraitImpactEffect>()
+                      ?? portraitImage.gameObject.AddComponent<PortraitImpactEffect>();
+        }
+
+        /// <summary>攻击出手瞬间向对面冲一下。</summary>
+        public void PlayLunge()
+        {
+            EnsureImpact();
+            _impact?.Lunge(_team == TeamSide.Player ? 1f : -1f, 54f);
+        }
+
+        /// <summary>受击冲击：越疼抖得越狠，碎屑越多。</summary>
+        void PlayImpact(int damage, bool blocked)
+        {
+            EnsureImpact();
+            var strength = blocked ? 5f : Mathf.Clamp(6f + damage * 0.35f, 7f, 20f);
+            _impact?.Hit(strength, _team == TeamSide.Player ? -1f : 1f);
+            BattleHitBurst.Spawn(
+                portraitRoot,
+                Vector2.zero,
+                blocked ? new Color(0.45f, 0.75f, 1f) : new Color(0.88f, 0.12f, 0.12f),
+                blocked ? 8 : Mathf.Clamp(8 + damage / 3, 8, 22),
+                rising: false);
+        }
+
+        /// <summary>没有专门倒地图的小怪：尸体淡出，不留一个发灰的站姿。</summary>
+        bool HasDeathArt()
+        {
+            if (_visuals == null)
+                return true;
+
+            var death = _visuals.GetPoseSprite(_characterDefinitionId, PortraitPoseKind.Death);
+            return death != null && death != _visuals.GetPortrait(_characterDefinitionId);
+        }
+
+        /// <summary>死亡后的显示颜色；没有倒地图的小怪为全透明。</summary>
+        public Color DeadDisplayColor => DeadColor();
+
+        Color DeadColor()
+        {
+            var color = DeadTint;
+            if (_team == TeamSide.Enemy && !HasDeathArt())
+                color.a = 0f;
+            return color;
         }
 
         public void SetIdentity(string combatantId, string characterDefinitionId, bool isAlive, TeamSide team)
@@ -122,6 +180,9 @@ namespace Grimhand.Presentation.Battle
         /// </summary>
         public void ResetInterruptedPresentationState()
         {
+            _impact?.ResetMotion();
+            if (portraitImage != null)
+                portraitImage.material = null;
             if (_idleRoutine != null)
             {
                 StopCoroutine(_idleRoutine);
@@ -385,7 +446,10 @@ namespace Grimhand.Presentation.Battle
                 SetPoseSprite(PortraitPoseKind.Hit, faceCenter: true);
 
             if (damage > 0)
+            {
                 ShowDamageNumber(damage);
+                PlayImpact(damage, blocked: false);
+            }
 
             yield return FlashPortrait(HitFlashDuration);
 
@@ -406,14 +470,20 @@ namespace Grimhand.Presentation.Battle
 
         public void ShowBlockAbsorbedNumber(int blocked)
         {
-            if (blocked > 0)
-                ShowBlockAbsorbed(blocked);
+            if (blocked <= 0)
+                return;
+
+            ShowBlockAbsorbed(blocked);
+            PlayImpact(blocked, blocked: true);
         }
 
         public void ShowHealNumber(int amount)
         {
-            if (amount > 0)
-                ShowHeal(amount);
+            if (amount <= 0)
+                return;
+
+            ShowHeal(amount);
+            BattleHitBurst.Spawn(portraitRoot, new Vector2(0f, -20f), new Color(0.35f, 0.95f, 0.45f), 10, rising: true);
         }
 
         public void ShowDodgeNumber()
@@ -433,11 +503,11 @@ namespace Grimhand.Presentation.Battle
             {
                 elapsed += Time.deltaTime;
                 var t = Mathf.PingPong(elapsed * 3f, 1f);
-                portraitImage.color = Color.Lerp(_isDead ? DeadTint : Color.white, HealFlashTint, t * 0.65f);
+                portraitImage.color = Color.Lerp(_isDead ? DeadColor() : Color.white, HealFlashTint, t * 0.65f);
                 yield return null;
             }
 
-            portraitImage.color = _isDead ? DeadTint : Color.white;
+            portraitImage.color = _isDead ? DeadColor() : Color.white;
             _isAnimating = false;
         }
 
@@ -511,10 +581,42 @@ namespace Grimhand.Presentation.Battle
             ClearActionFocusLayer();
             RestoreHomePosition();
             EnsurePortraitImageStable();
+            EnsureImpact();
+            var hasDeathArt = HasDeathArt();
+            PlayImpact(30, blocked: false);
+            yield return WhiteFlash();
+
             SetPoseSprite(PortraitPoseKind.Death);
-            portraitImage.color = DeadTint;
+            var duration = BattlePresentationSpeed.ScaleDuration(DeathDuration);
+            var from = Color.white;
+            var to = DeadColor();
+            var elapsed = 0f;
+            while (elapsed < duration)
+            {
+                elapsed += Time.deltaTime;
+                var t = Mathf.Clamp01(elapsed / duration);
+                portraitImage.color = Color.Lerp(from, to, t);
+                if (!hasDeathArt)
+                    _impact?.SetCollapse(t * t);
+                yield return null;
+            }
+
+            portraitImage.color = to;
+            _impact?.ResetMotion();
             _isAnimating = false;
-            yield break;
+        }
+
+        IEnumerator WhiteFlash()
+        {
+            if (_whiteFlashMaterial == null)
+                _whiteFlashMaterial = Resources.Load<Material>("UI_GrimhandWhiteSilhouette");
+            if (_whiteFlashMaterial == null || portraitImage == null)
+                yield break;
+
+            portraitImage.material = _whiteFlashMaterial;
+            yield return BattlePresentationSpeed.Wait(WhiteFlashDuration);
+            if (portraitImage != null && portraitImage.material == _whiteFlashMaterial)
+                portraitImage.material = null;
         }
 
         void ShowDeathPoseImmediate()
@@ -525,7 +627,7 @@ namespace Grimhand.Presentation.Battle
             EnsurePortraitImageStable();
             SetPoseSprite(PortraitPoseKind.Death);
             if (portraitImage != null)
-                portraitImage.color = DeadTint;
+                portraitImage.color = DeadColor();
         }
 
         void ApplyIdleStill()
@@ -552,7 +654,7 @@ namespace Grimhand.Presentation.Battle
             // 玩家朝右、敌人朝左由原画决定，受击等 pose 也不再水平翻转
             _poseFlipX = false;
             ApplyPortraitSprite(_visuals.GetPoseSprite(_characterDefinitionId, pose));
-            portraitImage.color = _isDead ? DeadTint : Color.white;
+            portraitImage.color = _isDead ? DeadColor() : Color.white;
         }
 
         void RefreshReferenceSprite()
@@ -625,17 +727,18 @@ namespace Grimhand.Presentation.Battle
             if (_flashRoutine != null)
                 StopCoroutine(_flashRoutine);
 
+            yield return WhiteFlash();
             duration = BattlePresentationSpeed.ScaleDuration(duration);
             var elapsed = 0f;
             while (elapsed < duration)
             {
                 elapsed += Time.deltaTime;
-                var t = Mathf.PingPong(elapsed * 3f, 1f);
-                portraitImage.color = Color.Lerp(_isDead ? DeadTint : Color.white, HitFlashTint, t * 0.55f);
+                var t = 1f - Mathf.Clamp01(elapsed / duration);
+                portraitImage.color = Color.Lerp(_isDead ? DeadColor() : Color.white, HitFlashTint, t);
                 yield return null;
             }
 
-            portraitImage.color = _isDead ? DeadTint : Color.white;
+            portraitImage.color = _isDead ? DeadColor() : Color.white;
             _flashRoutine = null;
         }
 
@@ -850,6 +953,7 @@ namespace Grimhand.Presentation.Battle
 
             _damageFloater.color = new Color(1f, 0.35f, 0.35f, 1f);
             _damageFloater.text = $"-{damage}";
+            _floaterPunch = Mathf.Clamp(1.25f + damage * 0.015f, 1.3f, 2f);
             _damageFloater.gameObject.SetActive(true);
             if (!isActiveAndEnabled || !gameObject.activeInHierarchy)
                 return;
@@ -866,6 +970,7 @@ namespace Grimhand.Presentation.Battle
 
             _damageFloater.color = new Color(0.55f, 0.85f, 1f, 1f);
             _damageFloater.text = $"护甲 -{blocked}";
+            _floaterPunch = 1.25f;
             _damageFloater.gameObject.SetActive(true);
             if (!isActiveAndEnabled || !gameObject.activeInHierarchy)
                 return;
@@ -882,6 +987,7 @@ namespace Grimhand.Presentation.Battle
 
             _damageFloater.color = new Color(0.45f, 1f, 0.55f, 1f);
             _damageFloater.text = $"+{amount}";
+            _floaterPunch = 1.35f;
             _damageFloater.gameObject.SetActive(true);
             if (!isActiveAndEnabled || !gameObject.activeInHierarchy)
                 return;
@@ -909,9 +1015,32 @@ namespace Grimhand.Presentation.Battle
 
         IEnumerator HideDamageFloaterAfterDelay()
         {
-            yield return BattlePresentationSpeed.Wait(HitFlashDuration);
+            // 数字先弹大再回落，边上浮边淡出
+            var rt = _damageFloater.rectTransform;
+            var parent = rt.parent as RectTransform;
+            var home = new Vector2(0f, ResolveSpriteTopLocalY(parent) + 6f);
+            var color = _damageFloater.color;
+            var duration = BattlePresentationSpeed.ScaleDuration(FloaterDuration);
+            var elapsed = 0f;
+            while (elapsed < duration && _damageFloater != null)
+            {
+                elapsed += Time.deltaTime;
+                var t = Mathf.Clamp01(elapsed / duration);
+                var pop = t < 0.18f ? Mathf.Lerp(0.6f, _floaterPunch, t / 0.18f) : Mathf.Lerp(_floaterPunch, 1f, (t - 0.18f) / 0.25f);
+                rt.localScale = new Vector3(pop, pop, 1f);
+                rt.anchoredPosition = home + new Vector2(0f, 30f * Mathf.Sqrt(t));
+                color.a = t < 0.65f ? 1f : 1f - (t - 0.65f) / 0.35f;
+                _damageFloater.color = color;
+                yield return null;
+            }
+
             if (_damageFloater != null)
+            {
+                rt.localScale = Vector3.one;
+                rt.anchoredPosition = home;
                 _damageFloater.gameObject.SetActive(false);
+            }
+
             _damageHideRoutine = null;
         }
     }

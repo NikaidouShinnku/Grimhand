@@ -61,7 +61,7 @@ namespace Grimhand.Expedition.Map
             for (var r = 0; r < rows.Count; r++)
             {
                 var layerNumber = first + r;
-                var layer = new ExpeditionMapLayer { LayerNumber = layerNumber, IsRevealed = true };
+                var layer = new ExpeditionMapLayer { LayerNumber = layerNumber };
                 for (var i = 0; i < rows[r].Count; i++)
                 {
                     var option = CreateOption(types[r][i], layerNumber, i, config, run, rng);
@@ -73,7 +73,7 @@ namespace Grimhand.Expedition.Map
                 map.Layers.Add(layer);
             }
 
-            var bossLayer = new ExpeditionMapLayer { LayerNumber = boss, IsBoss = true, IsRevealed = true };
+            var bossLayer = new ExpeditionMapLayer { LayerNumber = boss, IsBoss = true };
             bossLayer.Options.Add(CreateBossOption(boss));
             map.Layers.Add(bossLayer);
         }

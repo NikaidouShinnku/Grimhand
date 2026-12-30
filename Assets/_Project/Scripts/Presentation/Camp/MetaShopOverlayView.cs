@@ -273,7 +273,7 @@ namespace Grimhand.Presentation.Camp
             if (offer.Kind == MetaShopOfferKind.CollectionCapacityUpgrade && _profile != null)
             {
                 hintText =
-                    $"花费金币将军营收藏上限 +1（当前 {_profile.CollectionCapacity}/{CampCollectionState.MaxCapacity}）。";
+                    $"花费金币将军营收藏上限 +5（当前 {_profile.CollectionCapacity}/{CampCollectionState.MaxCapacity}）。";
             }
 
             var hint = CampUiRuntime.CreateText(rowGo.transform, hintText, 16, FontStyle.Normal, TextAnchor.UpperLeft);

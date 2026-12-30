@@ -39,7 +39,29 @@ namespace Grimhand.Presentation.Battle
             public CardView Card;
             public Text TitleLabel;
             public Text RouteLabel;
+            public RectTransform Body;
+            public Image Plate;
+            public Image Flash;
+            public Text IndexLabel;
+            public CanvasGroup Group;
+            public int CardInstanceId;
+            public bool IsGhost;
+            public bool Triggered;
+            public Color PlateColor;
+            /// <summary>相对最终位置的偏移，逐帧收敛到 0，形成“让位 / 插入”的动画。</summary>
+            public Vector2 Offset;
+            public float Scale = 1f;
+            public float FlashAlpha;
         }
+
+        static readonly Color PlayerPlate = new(0.93f, 0.74f, 0.32f, 0.95f);
+        static readonly Color EnemyPlate = new(0.72f, 0.16f, 0.18f, 0.95f);
+        static readonly Color TriggerColor = new(1f, 0.87f, 0.30f, 1f);
+        const float SlideSharpness = 14f;
+        const float InsertDrop = -90f;
+
+        readonly Dictionary<int, Vector2> _previousPositions = new();
+        readonly HashSet<int> _previousGhosts = new();
 
         public void Initialize(
             Transform chromeRoot,
@@ -121,6 +143,7 @@ namespace Grimhand.Presentation.Battle
                 return;
 
             var count = entries?.Count ?? 0;
+            CapturePositions();
             EnsurePool(count);
 
             for (var i = 0; i < _pool.Count; i++)
@@ -144,6 +167,94 @@ namespace Grimhand.Presentation.Battle
                 _scroll.horizontalNormalizedPosition = 0f;
                 CenterScrollContentIfNeeded();
             }
+
+            StartTransitions(count);
+        }
+
+        void CapturePositions()
+        {
+            _previousPositions.Clear();
+            _previousGhosts.Clear();
+            foreach (var slot in _pool)
+            {
+                if (slot.Root == null || !slot.Root.activeInHierarchy || slot.CardInstanceId == 0)
+                    continue;
+
+                _previousPositions[slot.CardInstanceId] = PositionInPanel(slot) + slot.Offset;
+                if (slot.IsGhost)
+                    _previousGhosts.Add(slot.CardInstanceId);
+            }
+        }
+
+        Vector2 PositionInPanel(EntrySlot slot) =>
+            _panel.InverseTransformPoint(slot.Root.transform.position);
+
+        /// <summary>原有的牌从旧位置滑到新位置；新选的牌从下方插进来并闪一下。</summary>
+        void StartTransitions(int count)
+        {
+            Canvas.ForceUpdateCanvases();
+            var hadEntries = _previousPositions.Count > 0;
+            for (var i = 0; i < count && i < _pool.Count; i++)
+            {
+                var slot = _pool[i];
+                if (slot.CardInstanceId == 0)
+                    continue;
+
+                if (_previousPositions.TryGetValue(slot.CardInstanceId, out var from))
+                {
+                    slot.Offset = from - PositionInPanel(slot);
+                    if (_previousGhosts.Contains(slot.CardInstanceId) && !slot.IsGhost)
+                    {
+                        slot.Scale = 1.28f;
+                        slot.FlashAlpha = 0.9f;
+                    }
+                }
+                else
+                {
+                    slot.Offset = hadEntries ? new Vector2(0f, InsertDrop) : Vector2.zero;
+                    slot.Scale = hadEntries && !slot.IsGhost ? 1.28f : 1f;
+                    slot.FlashAlpha = hadEntries && !slot.IsGhost ? 0.9f : 0f;
+                }
+
+                ApplySlotMotion(slot);
+            }
+        }
+
+        void Update()
+        {
+            if (!_built || _panel == null || !_panel.gameObject.activeInHierarchy)
+                return;
+
+            var step = 1f - Mathf.Exp(-SlideSharpness * Time.unscaledDeltaTime);
+            foreach (var slot in _pool)
+            {
+                if (slot.Root == null || !slot.Root.activeSelf)
+                    continue;
+
+                slot.Offset = Vector2.Lerp(slot.Offset, Vector2.zero, step);
+                slot.Scale = Mathf.Lerp(slot.Scale, 1f, step * 0.7f);
+                slot.FlashAlpha = Mathf.Lerp(slot.FlashAlpha, 0f, step * 0.45f);
+                ApplySlotMotion(slot);
+            }
+        }
+
+        static void ApplySlotMotion(EntrySlot slot)
+        {
+            if (slot.Body == null)
+                return;
+
+            slot.Body.anchoredPosition = slot.Offset;
+            slot.Body.localScale = new Vector3(slot.Scale, slot.Scale, 1f);
+            if (slot.Flash != null)
+                slot.Flash.color = new Color(1f, 0.95f, 0.75f, slot.FlashAlpha);
+
+            var pulse = 0.5f + 0.5f * Mathf.Sin(Time.unscaledTime * 5f);
+            if (slot.Group != null)
+                slot.Group.alpha = slot.IsGhost ? 0.55f + 0.2f * pulse : 1f;
+            if (slot.Plate != null)
+                slot.Plate.color = slot.Triggered
+                    ? Color.Lerp(slot.PlateColor, TriggerColor, 0.35f + 0.65f * pulse)
+                    : slot.PlateColor;
         }
 
         void CenterScrollContentIfNeeded()
@@ -261,22 +372,46 @@ namespace Grimhand.Presentation.Battle
                 entryLe.preferredHeight = entryHeight;
                 entryLe.minHeight = entryHeight;
 
-                var card = Instantiate(_cardPrefab, entryGo.transform);
+                var bodyGo = new GameObject("Body", typeof(RectTransform), typeof(CanvasGroup));
+                bodyGo.transform.SetParent(entryGo.transform, false);
+                var bodyRt = bodyGo.GetComponent<RectTransform>();
+                bodyRt.anchorMin = bodyRt.anchorMax = bodyRt.pivot = new Vector2(0.5f, 0.5f);
+                bodyRt.sizeDelta = new Vector2(cardWidth + 16f, entryHeight);
+
+                var plate = CreatePlate(bodyRt, "TeamPlate", cardWidth + 10f, cardHeight + 10f);
+                var card = Instantiate(_cardPrefab, bodyRt);
                 CardView.ApplyHandPresentationScale(card, BattleUiLayoutRuntimeFix.ActionOrderBarMiniCardScale);
                 CenterCardInEntry(card.transform as RectTransform);
 
                 var titleGo = new GameObject("Title", typeof(RectTransform), typeof(Text));
-                titleGo.transform.SetParent(entryGo.transform, false);
+                titleGo.transform.SetParent(bodyRt, false);
                 var titleText = ConfigureLabel(titleGo.GetComponent<Text>(), TitleFontSize, TextAnchor.LowerCenter);
                 LayoutTitleAboveCard(titleText, cardWidth, cardHeight);
 
                 var routeGo = new GameObject("Route", typeof(RectTransform), typeof(Text));
-                routeGo.transform.SetParent(entryGo.transform, false);
+                routeGo.transform.SetParent(bodyRt, false);
                 var routeText = ConfigureLabel(routeGo.GetComponent<Text>(), RouteFontSize, TextAnchor.UpperCenter);
                 LayoutRouteBelowCard(routeText, cardWidth, cardHeight);
 
+                var flash = CreatePlate(bodyRt, "InsertFlash", cardWidth, cardHeight);
+                flash.color = Color.clear;
+
+                var indexPlate = CreatePlate(bodyRt, "IndexPlate", 24f, 22f);
+                indexPlate.color = new Color(0.07f, 0.06f, 0.08f, 0.92f);
+                indexPlate.rectTransform.anchoredPosition =
+                    new Vector2(-cardWidth * 0.5f + 6f, -cardHeight * 0.5f + 6f);
+                var indexGo = new GameObject("Index", typeof(RectTransform), typeof(Text));
+                indexGo.transform.SetParent(indexPlate.transform, false);
+                var indexText = ConfigureLabel(indexGo.GetComponent<Text>(), 14, TextAnchor.MiddleCenter);
+                StretchFull(indexText.rectTransform, 0f, 0f, 0f, 0f);
+
                 _pool.Add(new EntrySlot
                 {
+                    Body = bodyRt,
+                    Plate = plate,
+                    Flash = flash,
+                    IndexLabel = indexText,
+                    Group = bodyGo.GetComponent<CanvasGroup>(),
                     Root = entryGo,
                     Card = card,
                     TitleLabel = titleText,
@@ -285,8 +420,26 @@ namespace Grimhand.Presentation.Battle
             }
         }
 
+        static Image CreatePlate(Transform parent, string name, float width, float height)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(Image));
+            go.transform.SetParent(parent, false);
+            var rt = go.GetComponent<RectTransform>();
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(width, height);
+            var image = go.GetComponent<Image>();
+            image.raycastTarget = false;
+            return image;
+        }
+
         void BindEntry(EntrySlot slot, ActionOrderVisualEntry entry)
         {
+            slot.CardInstanceId = entry.Card?.InstanceId ?? 0;
+            slot.IsGhost = entry.IsGhost;
+            slot.Triggered = !entry.IsHidden && !string.IsNullOrEmpty(entry.TriggeredOrderName);
+            slot.PlateColor = entry.IsEnemy ? EnemyPlate : PlayerPlate;
+            slot.IndexLabel.text = entry.OrderIndex > 0 ? entry.OrderIndex.ToString() : "";
+
             var cardWidth = BattleUiLayoutRuntimeFix.ScaledOrderBarCardWidth;
             var cardHeight = BattleUiLayoutRuntimeFix.ScaledOrderBarCardHeight;
 
@@ -328,7 +481,8 @@ namespace Grimhand.Presentation.Battle
                 onHoverExit: hoverExit);
             slot.Card.SetOrderBarPresentation(compact: true, hiddenIntent: entry.IsHidden);
 
-            slot.TitleLabel.text = title ?? "";
+            slot.TitleLabel.text = slot.Triggered ? $"{entry.TriggeredOrderName}·{title}" : title ?? "";
+            slot.TitleLabel.color = slot.Triggered ? TriggerColor : Color.white;
             slot.RouteLabel.text = route ?? "";
             LayoutTitleAboveCard(slot.TitleLabel, cardWidth, cardHeight);
             LayoutRouteBelowCard(slot.RouteLabel, cardWidth, cardHeight);

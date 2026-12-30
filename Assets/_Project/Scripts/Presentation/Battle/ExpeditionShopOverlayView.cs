@@ -17,7 +17,7 @@ namespace Grimhand.Presentation.Battle
     [DisallowMultipleComponent]
     public sealed class ExpeditionShopOverlayView : MonoBehaviour
     {
-        const int LayoutVersion = 3;
+        const int LayoutVersion = 4;
         const int Columns = 3;
         const int Rows = 2;
         const float ButtonHoverScale = 1.08f;
@@ -36,6 +36,8 @@ namespace Grimhand.Presentation.Battle
         static readonly Vector4 ZoneInfo = new(0.62f, 0.255f, 0.94f, 0.545f);
         static readonly Vector4 ZoneLeave = new(0.03f, 0.04f, 0.20f, 0.13f);
         static readonly Vector4 ZoneRefresh = new(0.80f, 0.04f, 0.97f, 0.13f);
+
+        static readonly Vector4 ZoneRemoveCard = new(0.415f, 0.04f, 0.585f, 0.13f);
 
         static readonly Color TitleGold = new(0.95f, 0.85f, 0.55f, 1f);
         static readonly Color BodyText = new(0.88f, 0.90f, 0.94f, 1f);
@@ -63,6 +65,10 @@ namespace Grimhand.Presentation.Battle
         Button _refreshButton;
         CanvasGroup _refreshDim;
         Button _leaveButton;
+        Button _removeCardButton;
+        CanvasGroup _removeCardGroup;
+        Text _removeCardLabel;
+        DeckCardPickerView _picker;
         InventoryTooltipView _tooltip;
         readonly List<GameObject> _slotObjects = new();
         int _layoutVersion;
@@ -131,6 +137,7 @@ namespace Grimhand.Presentation.Battle
             if (_refreshLabel != null)
                 _refreshLabel.text = refreshCost <= 0 ? "刷新 免费" : $"刷新  {refreshCost}";
             ApplyRefreshAffordable(run.Gold >= refreshCost);
+            RefreshRemoveCardButton();
 
             var offers = run.Shop.Offers;
             for (var i = 0; i < offers.Count; i++)
@@ -475,6 +482,7 @@ namespace Grimhand.Presentation.Battle
             BuildInfoPanel();
             BuildLeaveButton();
             BuildRefreshButton();
+            BuildRemoveCardButton();
 
             overlayGo.SetActive(false);
 
@@ -595,6 +603,56 @@ namespace Grimhand.Presentation.Battle
             _refreshButton.onClick.AddListener(() => _session.RefreshShop());
             UiAudioHooks.WireButton(_refreshButton);
             WireHoverScale(_refreshButton.transform as RectTransform);
+        }
+
+        void BuildRemoveCardButton()
+        {
+            _picker = null;
+            _removeCardButton = CreateSpriteButton(_panel, "RemoveCard", ZoneRemoveCard,
+                _icons != null ? _icons.UiButton2 : null, "");
+            _removeCardGroup = _removeCardButton.gameObject.AddComponent<CanvasGroup>();
+            _removeCardLabel = CreateText(_removeCardButton.transform, "Label",
+                Vector2.zero, Vector2.one, 20, TextAnchor.MiddleCenter);
+            _removeCardLabel.raycastTarget = false;
+            _removeCardLabel.rectTransform.offsetMin = new Vector2(10f, 6f);
+            _removeCardLabel.rectTransform.offsetMax = new Vector2(-10f, -8f);
+            _removeCardButton.onClick.AddListener(OpenRemoveCardPicker);
+            UiAudioHooks.WireButton(_removeCardButton);
+            WireHoverScale(_removeCardButton.transform as RectTransform);
+        }
+
+        void RefreshRemoveCardButton()
+        {
+            var engine = _session.Expedition;
+            var allowed = engine.CanRemoveShopCard("", out _);
+            _removeCardLabel.text = engine.Run.Shop.CardRemovalUsed
+                ? "已移除卡牌"
+                : $"移除卡牌  {engine.CurrentCardRemovalPrice}";
+            _removeCardButton.interactable = allowed;
+            _removeCardGroup.alpha = allowed ? 1f : 0.4f;
+            _removeCardGroup.blocksRaycasts = allowed;
+        }
+
+        void OpenRemoveCardPicker()
+        {
+            var engine = _session.Expedition;
+            if (!engine.CanRemoveShopCard("", out _))
+                return;
+
+            if (_picker == null)
+                _picker = DeckCardPickerView.Create(_root, _icons);
+            _picker.Show(
+                "移除一张卡牌",
+                $"花费 {engine.CurrentCardRemovalPrice} 金币，永久移出本次远征卡组。每名角色至少保留 {ExpeditionShopPricing.MinimumDeckSizePerMember} 张。",
+                $"移除（{engine.CurrentCardRemovalPrice}）",
+                engine,
+                memberId => engine.CanRemoveShopCard(memberId, out _),
+                _cardPrefab,
+                _cardCatalog,
+                _characterVisuals,
+                _definitions,
+                (memberId, key) => _session.RemoveCardAtShop(memberId, key),
+                null);
         }
 
         void ApplyRefreshAffordable(bool canRefresh)

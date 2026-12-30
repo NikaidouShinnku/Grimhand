@@ -1296,7 +1296,7 @@ namespace Grimhand.Presentation.Battle
                 return;
 
             if (!_displayAlive)
-                portraitImage.color = DeadTint;
+                portraitImage.color = _portraitView != null ? _portraitView.DeadDisplayColor : DeadTint;
             else if (_hovered)
                 portraitImage.color = HoverTint;
             else

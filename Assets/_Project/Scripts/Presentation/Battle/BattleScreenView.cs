@@ -221,6 +221,8 @@ namespace Grimhand.Presentation.Battle
                 transform);
         }
 
+        int _orderPreviewCardId;
+
         void EnsureActionOrderBar()
         {
             if (_actionOrderBar != null || handPanel == null)
@@ -1878,12 +1880,65 @@ namespace Grimhand.Presentation.Battle
                 {
                     entries = BattleUiFormatters.BuildActionOrderVisualEntriesFromEnemyIntents(state);
                 }
+
+                entries = BuildOrderPreviewWithHoveredCard(state, draft) ?? entries;
             }
 
             var hasEntries = entries != null && entries.Count > 0;
             _actionOrderBar.SetVisible(hasEntries);
             if (hasEntries)
                 _actionOrderBar.RefreshEntries(entries);
+        }
+
+        /// <summary>悬停一张可选的手牌时，在行动条里预演它会插到哪个位置。</summary>
+        List<ActionOrderVisualEntry> BuildOrderPreviewWithHoveredCard(BattleState state, PlanningDraft draft)
+        {
+            if (_orderPreviewCardId <= 0 || draft == null || !_session.CanInteractWithBattle()
+                || draft.IsSelected(_orderPreviewCardId)
+                || draft.AwaitingTargetCardId.HasValue && draft.AwaitingTargetCardId != _orderPreviewCardId
+                || !draft.IsCardSelectable(_orderPreviewCardId) && draft.AwaitingTargetCardId != _orderPreviewCardId)
+                return null;
+
+            var card = state.GetCard(_orderPreviewCardId);
+            if (card == null || card.Keywords.Contains("quick_start") || !state.PlayerHand.Contains(card))
+                return null;
+
+            var steps = _session.Engine.PreviewResolutionStepsWith(_orderPreviewCardId);
+            var entries = BattleUiFormatters.BuildActionOrderVisualEntries(state, draft, steps);
+            for (var i = 0; i < entries.Count; i++)
+            {
+                if (entries[i].Card?.InstanceId != _orderPreviewCardId)
+                    continue;
+
+                var entry = entries[i];
+                entry.IsGhost = true;
+                entries[i] = entry;
+            }
+
+            return entries;
+        }
+
+        void HandleHandCardHoverEnter(CardInstanceState card, RectTransform anchor)
+        {
+            ShowKeywordTooltip(card, anchor);
+            SetOrderPreviewCard(card?.InstanceId ?? 0);
+        }
+
+        void HandleHandCardHoverExit()
+        {
+            HideKeywordTooltip();
+            SetOrderPreviewCard(0);
+        }
+
+        void SetOrderPreviewCard(int cardInstanceId)
+        {
+            if (_orderPreviewCardId == cardInstanceId)
+                return;
+
+            _orderPreviewCardId = cardInstanceId;
+            var state = _session?.Engine?.State;
+            if (state != null && state.Phase == TurnPhase.Planning && !_session.PresentationLocked)
+                RefreshActionOrderBar(state, _session.Engine.Draft);
         }
 
         void RefreshSelectedQueue(BattleState state, PlanningDraft draft)
@@ -2114,8 +2169,8 @@ namespace Grimhand.Presentation.Battle
                     _session.TryQuickStartCard(id);
                     Refresh();
                 },
-                ShowKeywordTooltip,
-                HideKeywordTooltip,
+                HandleHandCardHoverEnter,
+                HandleHandCardHoverExit,
                 damagePreviewTarget);
         }
 

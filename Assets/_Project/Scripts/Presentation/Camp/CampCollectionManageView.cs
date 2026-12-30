@@ -707,7 +707,7 @@ namespace Grimhand.Presentation.Camp
             else
                 img.color = new Color(0.2f, 0.24f, 0.32f, 0.98f);
 
-            var label = CampUiRuntime.CreateText(go.transform, "筛选", 14, FontStyle.Bold, TextAnchor.MiddleCenter);
+            var label = CampUiRuntime.CreateText(go.transform, "筛选", 19, FontStyle.Bold, TextAnchor.MiddleCenter);
             CampUiRuntime.StretchFull(label.rectTransform);
             label.color = new Color(0.96f, 0.92f, 0.78f, 1f);
             label.raycastTarget = false;

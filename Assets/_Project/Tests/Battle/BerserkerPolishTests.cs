@@ -80,7 +80,6 @@ namespace Grimhand.Battle.Tests
             engine.OnBattleFinished(state);
             Assert.AreEqual(won,profile.Meta.BerserkerUnlocked);
             Assert.AreEqual(won,profile.Meta.LichUnlocked);
-            Assert.AreEqual(won?2:1,ChapterStartRules.HighestUnlockedChapter(profile.Meta));
         }
         [Test] public void BlockFaceHasOneNumberAndColorsChangesWithoutDesignTooltip()
         {

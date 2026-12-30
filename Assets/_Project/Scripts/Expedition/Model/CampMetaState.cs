@@ -9,8 +9,6 @@ namespace Grimhand.Expedition.Model
         public Dictionary<string, CharacterMetaProgress> Characters { get; } = new();
         public bool BerserkerUnlocked { get; set; }
         public bool LichUnlocked { get; set; }
-        /// <summary>可以直接出发的最高章节（1-3）。</summary>
-        public int HighestChapterUnlocked { get; set; } = 1;
 
         public CharacterMetaProgress GetOrCreate(string characterId)
         {

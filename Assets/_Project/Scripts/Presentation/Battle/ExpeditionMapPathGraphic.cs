@@ -15,7 +15,11 @@ namespace Grimhand.Presentation.Battle
             public float Size;
         }
 
-        const float DotGap = 15f;
+        const float DotGap = 17f;
+        const float FlowSpeed = 26f;
+
+        /// <summary>虚线沿行进方向流动，用于指向当前可选的节点。</summary>
+        public bool Flowing { get; set; }
 
         readonly List<Path> _paths = new();
 
@@ -37,18 +41,24 @@ namespace Grimhand.Presentation.Battle
                 if (length < 1f)
                     continue;
 
-                var count = Mathf.Max(1, Mathf.FloorToInt(length / DotGap));
-                for (var i = 0; i <= count; i++)
+                var normal = new Vector2(-delta.y, delta.x) / length;
+                var start = Flowing ? Mathf.Repeat(Time.unscaledTime * FlowSpeed, DotGap) : 0f;
+                for (var distance = start; distance <= length; distance += DotGap)
                 {
-                    var t = i / (float)count;
+                    var t = distance / length;
                     // 轻微弯曲，路线看起来像手绘的行军线
-                    var normal = new Vector2(-delta.y, delta.x) / length;
                     var center = Vector2.Lerp(path.From, path.To, t)
                                  + normal * Mathf.Sin(t * Mathf.PI) * length * 0.05f;
                     AddQuad(vh, center + new Vector2(1.5f, -2f), path.Size + 2f, new Color(0f, 0f, 0f, path.Color.a * 0.7f));
                     AddQuad(vh, center, path.Size, path.Color);
                 }
             }
+        }
+
+        void Update()
+        {
+            if (Flowing && _paths.Count > 0)
+                SetVerticesDirty();
         }
 
         static void AddQuad(VertexHelper vh, Vector2 center, float size, Color32 color)

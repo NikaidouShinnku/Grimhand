@@ -85,7 +85,7 @@ namespace Grimhand.Presentation.Battle
                 return;
 
             text.raycastTarget = false;
-            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.font = Grimhand.Presentation.UiFonts.Body;
             text.text = label ?? "";
             text.fontSize = LabelFontSize;
             text.fontStyle = FontStyle.Bold;

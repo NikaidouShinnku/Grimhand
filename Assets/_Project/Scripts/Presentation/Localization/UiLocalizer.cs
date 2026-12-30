@@ -69,12 +69,17 @@ namespace Grimhand.Presentation.Localization
             if (_frame % ArtScanInterval == 1)
                 ScanArt();
 
-            if (!GameLanguage.IsEnglish)
-                return;
-
+            var english = GameLanguage.IsEnglish;
             var texts = FindObjectsByType<Text>(FindObjectsSortMode.None);
             foreach (var text in texts)
-                Localize(text);
+            {
+                if (english)
+                    Localize(text);
+                UiFonts.Apply(text);
+            }
+
+            if (!english)
+                return;
 
             if (_frame % 600 == 0)
                 Prune();

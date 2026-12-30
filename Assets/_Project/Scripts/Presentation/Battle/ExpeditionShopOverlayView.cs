@@ -69,7 +69,6 @@ namespace Grimhand.Presentation.Battle
         CanvasGroup _removeCardGroup;
         Text _removeCardLabel;
         DeckCardPickerView _picker;
-        InventoryTooltipView _tooltip;
         readonly List<GameObject> _slotObjects = new();
         int _layoutVersion;
         bool _built;
@@ -279,8 +278,6 @@ namespace Grimhand.Presentation.Battle
         void WireOfferInfo(GameObject slotGo, ShopOffer offer)
         {
             ResolveOfferInfo(offer, out var title, out var body);
-            _tooltip?.BindHover(slotGo, title, body);
-
             var trigger = slotGo.GetComponent<EventTrigger>() ?? slotGo.AddComponent<EventTrigger>();
             var enter = new EventTrigger.Entry { eventID = EventTriggerType.PointerEnter };
             enter.callback.AddListener(_ => ShowInfo(title, body));
@@ -440,8 +437,6 @@ namespace Grimhand.Presentation.Battle
         {
             if (_root != null)
                 _root.gameObject.SetActive(visible);
-            if (!visible)
-                _tooltip?.Hide();
         }
 
         void EnsureBuilt(Transform parent)
@@ -486,8 +481,6 @@ namespace Grimhand.Presentation.Battle
 
             overlayGo.SetActive(false);
 
-            _tooltip = overlayGo.AddComponent<InventoryTooltipView>();
-            _tooltip.Initialize(_root, _icons);
         }
 
         void FitPanelToScreen()
@@ -797,7 +790,7 @@ namespace Grimhand.Presentation.Battle
 
         static void StyleText(Text text, int fontSize, TextAnchor alignment)
         {
-            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.font = Grimhand.Presentation.UiFonts.Body;
             text.fontSize = fontSize;
             text.fontStyle = FontStyle.Bold;
             text.alignment = alignment;

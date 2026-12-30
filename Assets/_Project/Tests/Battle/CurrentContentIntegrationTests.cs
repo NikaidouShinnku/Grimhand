@@ -41,8 +41,7 @@ namespace Grimhand.Battle.Tests
             ExpeditionRegionRules.ApplyMapStartLayer(config, floor);
             var engine = new ExpeditionEngine(config);
             engine.StartRun();
-            // 第二、三章出发会先发先遣补给
-            engine.Run.PendingRewardPickup = null;
+            // 首领层起步会直接开战，这里改回选路阶段
             engine.Run.Phase = ExpeditionPhase.RouteSelect;
             engine.Run.PendingRoutes.Clear();
             engine.Run.PendingRoutes.Add(new ExpeditionRouteOption

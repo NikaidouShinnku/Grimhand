@@ -914,7 +914,7 @@ namespace Grimhand.Presentation.Battle
             rt.sizeDelta = new Vector2(160f, 40f);
 
             _damageFloater = go.GetComponent<Text>();
-            _damageFloater.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            _damageFloater.font = Grimhand.Presentation.UiFonts.Body;
             _damageFloater.fontSize = (int)DamageFloaterFontSize;
             _damageFloater.fontStyle = FontStyle.Bold;
             _damageFloater.alignment = TextAnchor.LowerCenter;

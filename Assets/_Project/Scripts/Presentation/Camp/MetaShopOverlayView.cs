@@ -19,7 +19,7 @@ namespace Grimhand.Presentation.Camp
     public sealed class MetaShopOverlayView : MonoBehaviour
     {
         const int LayoutVersion = 17;
-        const float CardScale = 1.05f;
+        const float CardScale = 1.75f;
         const float ButtonHoverScale = 1.08f;
         const float GoldIconSize = 20f;
         const float PickSkipButtonWidth = 280f;
@@ -537,7 +537,7 @@ namespace Grimhand.Presentation.Camp
             var holder = new GameObject($"Choice_{choiceIndex}", typeof(RectTransform));
             holder.transform.SetParent(_pickChoiceRow, false);
             var rt = holder.GetComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(220f, 320f);
+            rt.sizeDelta = new Vector2(CardPortraitLayout.CardWidth * CardScale, CardPortraitLayout.CardHeight * CardScale);
 
             var cardGo = Instantiate(_cardPrefab.gameObject, holder.transform);
             var cardRt = cardGo.GetComponent<RectTransform>();
@@ -545,7 +545,7 @@ namespace Grimhand.Presentation.Camp
             cardRt.anchorMax = new Vector2(0.5f, 0.5f);
             cardRt.pivot = new Vector2(0.5f, 0.5f);
             cardRt.anchoredPosition = Vector2.zero;
-            cardRt.localScale = Vector3.one * CardScale;
+            cardRt.localScale = Vector3.one;
 
             _definitions.TryGetValue(choice.Template.DefinitionId, out var definition);
             var preview = CardVisualResolver.CreatePreviewInstance(
@@ -563,7 +563,7 @@ namespace Grimhand.Presentation.Camp
                 visual,
                 selected: false,
                 polluted: false,
-                interactable: false,
+                interactable: true,
                 orderBadge: "",
                 statsLine: statsLine,
                 uiIcons: _uiIcons,
@@ -936,7 +936,7 @@ namespace Grimhand.Presentation.Camp
             _pickChoiceRow = rowGo.GetComponent<RectTransform>();
             CampUiRuntime.SetAnchored(_pickChoiceRow, 0.06f, 0.16f, 0.94f, 0.78f);
             var rowLayout = rowGo.AddComponent<HorizontalLayoutGroup>();
-            rowLayout.spacing = 28f;
+            rowLayout.spacing = 64f;
             rowLayout.childAlignment = TextAnchor.MiddleCenter;
             rowLayout.childControlWidth = false;
             rowLayout.childControlHeight = false;

@@ -671,7 +671,7 @@ namespace Grimhand.Presentation.Battle
                 var textGo = new GameObject("EnergyValue", typeof(RectTransform), typeof(Text));
                 textGo.transform.SetParent(energyRow, false);
                 energyValue = textGo.GetComponent<Text>();
-                energyValue.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                energyValue.font = Grimhand.Presentation.UiFonts.Body;
                 energyValue.fontSize = 24;
                 energyValue.fontStyle = FontStyle.Bold;
                 energyValue.color = Color.white;

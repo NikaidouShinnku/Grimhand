@@ -11,13 +11,12 @@ namespace Grimhand.Presentation.Battle
     [DisallowMultipleComponent]
     public sealed class ExpeditionMapPanelView : MonoBehaviour
     {
-        static readonly Vector2 GraphSize = new(1660f, 640f);
-
         BattleSession _session;
         Transform _parent;
         RectTransform _overlayRoot;
         ExpeditionMapGraphView _graph;
-        Text _titleText;
+        ExpeditionLocationPlate _location;
+        BattleUiIconCatalogSO _icons;
         bool _open;
 
         public bool IsOpen => _open;
@@ -26,6 +25,7 @@ namespace Grimhand.Presentation.Battle
         {
             _session = session;
             _parent = parent;
+            _icons = icons;
             EnsureBuilt();
         }
 
@@ -70,22 +70,8 @@ namespace Grimhand.Presentation.Battle
                 return;
 
             BringToFront();
-            var map = _session.Expedition.Run.Map;
-            _titleText.text = BuildTitle(map);
+            _location.Bind(_session.Expedition.Run);
             _graph.Show(_session.Expedition, null);
-        }
-
-        static string BuildTitle(ExpeditionMapState map)
-        {
-            if (map == null)
-                return "远征地图";
-
-            if (map.ChapterLayerCount != ExpeditionRegionRules.FullLayerCount)
-                return $"远征地图 · {map.NodesCompleted} / {map.ChapterLayerCount} 层";
-
-            var layer = Mathf.Clamp(map.NodesCompleted + 1, 1, map.ChapterLayerCount);
-            var chapter = ExpeditionRegionRules.ChapterOf(layer);
-            return $"第 {chapter} 章 · {ExpeditionRegionRules.ChapterName(chapter)}";
         }
 
         void BringToFront()
@@ -114,42 +100,46 @@ namespace Grimhand.Presentation.Battle
             blockerRt.anchorMax = Vector2.one;
             blockerRt.offsetMin = Vector2.zero;
             blockerRt.offsetMax = Vector2.zero;
-            blockerGo.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.72f);
+            blockerGo.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.86f);
             var blockerButton = blockerGo.GetComponent<Button>();
             blockerButton.transition = Selectable.Transition.None;
             blockerButton.onClick.AddListener(Toggle);
 
-            _graph = ExpeditionMapGraphView.Create(_overlayRoot, GraphSize);
-
-            _titleText = CreateLabel("Title", 34, new Color(0.95f, 0.85f, 0.55f, 1f));
-            var titleRt = _titleText.rectTransform;
-            titleRt.anchorMin = titleRt.anchorMax = new Vector2(0.5f, 0.5f);
-            titleRt.sizeDelta = new Vector2(900f, 56f);
-            titleRt.anchoredPosition = new Vector2(0f, GraphSize.y * 0.5f + 40f);
-
-            var hint = CreateLabel("Hint", 18, new Color(0.75f, 0.71f, 0.66f, 1f));
-            hint.text = "点击空白处关闭";
-            var hintRt = hint.rectTransform;
-            hintRt.anchorMin = hintRt.anchorMax = new Vector2(0.5f, 0.5f);
-            hintRt.sizeDelta = new Vector2(600f, 34f);
-            hintRt.anchoredPosition = new Vector2(0f, -GraphSize.y * 0.5f - 30f);
+            _location = new ExpeditionLocationPlate(_overlayRoot, _icons);
+            _graph = ExpeditionMapGraphView.Create(_overlayRoot);
+            BuildCloseButton();
 
             _overlayRoot.gameObject.SetActive(false);
         }
 
-        Text CreateLabel(string name, int size, Color color)
+        void BuildCloseButton()
         {
-            var go = new GameObject(name, typeof(RectTransform), typeof(Text), typeof(Outline));
-            go.transform.SetParent(_overlayRoot, false);
+            var image = UiSkin.Create("Close", _overlayRoot, "square", raycast: true);
+            var rt = image.rectTransform;
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0f);
+            rt.sizeDelta = new Vector2(64f, 59f);
+            rt.anchoredPosition = new Vector2(
+                ExpeditionMapGraphView.Size.x * 0.5f - 14f,
+                ExpeditionMapGraphView.BottomOffset + ExpeditionMapGraphView.Size.y - 40f);
+            var go = new GameObject("X", typeof(RectTransform), typeof(Text));
+            go.transform.SetParent(rt, false);
             var text = go.GetComponent<Text>();
-            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            text.fontSize = size;
+            text.font = UiFonts.Body;
+            text.fontSize = 30;
             text.fontStyle = FontStyle.Bold;
             text.alignment = TextAnchor.MiddleCenter;
-            text.color = color;
+            text.color = UiSkin.Gold;
+            text.text = "×";
             text.raycastTarget = false;
-            go.GetComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.85f);
-            return text;
+            var textRt = text.rectTransform;
+            textRt.anchorMin = Vector2.zero;
+            textRt.anchorMax = Vector2.one;
+            textRt.offsetMin = textRt.offsetMax = Vector2.zero;
+            var button = image.gameObject.AddComponent<Button>();
+            button.targetGraphic = image;
+            button.onClick.AddListener(Toggle);
+            BattleButtonPressFeedback.Apply(button);
+            UiAudioHooks.WireButton(button);
         }
     }
 }

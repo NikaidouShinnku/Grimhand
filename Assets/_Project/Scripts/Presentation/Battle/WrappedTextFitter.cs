@@ -10,7 +10,7 @@ namespace Grimhand.Presentation.Battle
     [RequireComponent(typeof(Text))]
     public sealed class WrappedTextFitter : MonoBehaviour
     {
-        const float UsableHeight = 0.86f;
+        const float UsableHeight = 0.90f;
         static readonly TextGenerator Generator = new();
 
         Text _text;
@@ -51,6 +51,7 @@ namespace Grimhand.Presentation.Battle
             _fittedSize = size;
             var settings = _text.GetGenerationSettings(new Vector2(size.x, 0f));
             settings.resizeTextForBestFit = false;
+            settings.verticalOverflow = VerticalWrapMode.Overflow;
             var chosen = _min;
             for (var candidate = _max; candidate > _min; candidate--)
             {
@@ -63,6 +64,43 @@ namespace Grimhand.Presentation.Battle
             }
 
             _text.fontSize = chosen;
+            settings.fontSize = chosen;
+            KeepPunctuationOffLineStart(settings);
+        }
+
+        /// <summary>中文标点不放在行首：把上一行最后一个字一起带到下一行。</summary>
+        void KeepPunctuationOffLineStart(TextGenerationSettings settings)
+        {
+            const string closing = "，。、；：！？）】」%";
+            const int maxFixes = 4;
+            settings.updateBounds = false;
+            var value = _text.text;
+            for (var pass = 0; pass < maxFixes; pass++)
+            {
+                Generator.Populate(value, settings);
+                var at = -1;
+                for (var i = 1; i < Generator.lineCount; i++)
+                {
+                    var start = Generator.lines[i].startCharIdx;
+                    if (start < 2 || start >= value.Length || closing.IndexOf(value[start]) < 0
+                        || value[start - 1] is '\n' or '>' || value[start - 2] == '\n')
+                        continue;
+
+                    at = start - 1;
+                    break;
+                }
+
+                if (at < 0)
+                    break;
+
+                value = value.Insert(at, "\n");
+            }
+
+            if (value == _text.text)
+                return;
+
+            _text.text = value;
+            _fittedText = value;
         }
     }
 }

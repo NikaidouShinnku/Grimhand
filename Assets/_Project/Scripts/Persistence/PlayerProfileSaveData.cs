@@ -30,6 +30,7 @@ namespace Grimhand.Persistence
         public string[] achievementIds = Array.Empty<string>();
         public int completedEngravings;
         public string achievementSteamAccountId = "";
+        /// <summary>已不使用；仅为兼容 v9 存档的签名格式保留。</summary>
         public int highestChapterUnlocked = 1;
     }
 

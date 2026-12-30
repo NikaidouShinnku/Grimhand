@@ -29,7 +29,7 @@ namespace Grimhand.Presentation.Battle
         const float CharacterCardHeight = 318f;
         const float CharacterPortraitSize = 168f;
 
-        const int InventoryLayoutVersion = 11;
+        const int InventoryLayoutVersion = 12;
         const int RelicsPerRow = 8;
 
         BattleSession _session;
@@ -43,6 +43,7 @@ namespace Grimhand.Presentation.Battle
         Dictionary<string, CardDefinitionSO> _definitions = new();
 
         RectTransform _panel;
+        RectTransform _dim;
         int _layoutVersion;
         RectTransform _goldRow;
         Text _goldText;
@@ -157,6 +158,8 @@ namespace Grimhand.Presentation.Battle
             _tooltip?.Hide();
             if (_panel != null)
                 _panel.gameObject.SetActive(false);
+            if (_dim != null)
+                _dim.gameObject.SetActive(false);
         }
 
         public void Refresh()
@@ -185,7 +188,28 @@ namespace Grimhand.Presentation.Battle
         {
             _panel.gameObject.SetActive(true);
             CombatantTooltipLayer.MountToFront(_panel, _battleRoot);
+            ShowDim();
             Rebuild();
+        }
+
+        void ShowDim()
+        {
+            if (_dim == null)
+            {
+                var go = new GameObject("InventoryDim", typeof(RectTransform), typeof(Image));
+                _dim = go.GetComponent<RectTransform>();
+                var image = go.GetComponent<Image>();
+                image.color = new Color(0f, 0f, 0f, 0.72f);
+                image.raycastTarget = false;
+            }
+
+            _dim.SetParent(_panel.parent, false);
+            _dim.anchorMin = Vector2.zero;
+            _dim.anchorMax = Vector2.one;
+            _dim.offsetMin = Vector2.zero;
+            _dim.offsetMax = Vector2.zero;
+            _dim.gameObject.SetActive(true);
+            _dim.SetSiblingIndex(_panel.GetSiblingIndex());
         }
 
         void RefreshCurrency()
@@ -617,30 +641,9 @@ namespace Grimhand.Presentation.Battle
                 if (canvasGroup != null)
                     canvasGroup.alpha = 1f;
 
-                BindCardTooltip(view.gameObject, preview, null);
                 ScrollRectNavigation.WireForwarding(holder);
                 _dynamicObjects.Add(holder);
             }
-        }
-
-        void BindCardTooltip(GameObject target, CardInstanceState card, BattleState state)
-        {
-            if (_tooltip == null || target == null || card == null)
-                return;
-
-            var descCard = CardVisualResolver.ResolveForDescription(card, _definitions);
-            var stats = BattleUiFormatters.BuildCardStatsLinePreview(descCard, _definitions);
-            var keywords = StripRichText(BattleUiFormatters.BuildCardKeywordTooltip(state, descCard, _definitions));
-            var body = string.IsNullOrWhiteSpace(keywords) ? stats : $"{stats}\n\n{keywords}";
-            _tooltip.BindHover(target, card.DisplayName, body, showTitle: false);
-        }
-
-        static string StripRichText(string value)
-        {
-            if (string.IsNullOrEmpty(value))
-                return "";
-
-            return value.Replace("<b>", "").Replace("</b>", "");
         }
 
         void AddCardGroup(string label, IReadOnlyList<CardInstanceState> cards)
@@ -688,7 +691,6 @@ namespace Grimhand.Presentation.Battle
                 if (canvasGroup != null)
                     canvasGroup.alpha = 1f;
 
-                BindCardTooltip(view.gameObject, card, state);
                 ScrollRectNavigation.WireForwarding(holder);
                 _dynamicObjects.Add(holder);
             }
@@ -919,8 +921,8 @@ namespace Grimhand.Presentation.Battle
             var bodyRt = bodyGo.GetComponent<RectTransform>();
             bodyRt.anchorMin = new Vector2(0f, 0f);
             bodyRt.anchorMax = new Vector2(1f, 1f);
-            bodyRt.offsetMin = new Vector2(48f, 16f);
-            bodyRt.offsetMax = new Vector2(-16f, -140f);
+            bodyRt.offsetMin = new Vector2(48f, 44f);
+            bodyRt.offsetMax = new Vector2(-28f, -140f);
 
             var scrollGo = new GameObject("MainScroll", typeof(RectTransform), typeof(ScrollRect), typeof(Image));
             scrollGo.transform.SetParent(bodyGo.transform, false);
@@ -1009,17 +1011,7 @@ namespace Grimhand.Presentation.Battle
             boxRt.sizeDelta = new Vector2(UiInfoPlateMetrics.MaxWidth, 260f);
             boxRt.anchoredPosition = new Vector2(180f, 40f);
             var boxImg = boxGo.GetComponent<Image>();
-            if (_icons != null && _icons.UiInformationPlate != null)
-            {
-                boxImg.sprite = _icons.UiInformationPlate;
-                boxImg.type = Image.Type.Simple;
-                boxImg.preserveAspect = false;
-                boxImg.color = Color.white;
-            }
-            else
-            {
-                boxImg.color = new Color(0.09f, 0.1f, 0.14f, 0.98f);
-            }
+            UiSkin.ApplyInfoPlate(boxImg);
 
             // 阻断点击落到宿主 Button，避免点框内文字区域也关闭。
             boxGo.AddComponent<Button>().transition = Selectable.Transition.None;
@@ -1032,7 +1024,7 @@ namespace Grimhand.Presentation.Battle
             titleRt.offsetMin = Vector2.zero;
             titleRt.offsetMax = Vector2.zero;
             _consumableDetailTitle = titleGo.GetComponent<Text>();
-            _consumableDetailTitle.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            _consumableDetailTitle.font = Grimhand.Presentation.UiFonts.Body;
             _consumableDetailTitle.fontSize = 22;
             _consumableDetailTitle.fontStyle = FontStyle.Bold;
             _consumableDetailTitle.alignment = TextAnchor.MiddleCenter;
@@ -1047,7 +1039,7 @@ namespace Grimhand.Presentation.Battle
             bodyRt.offsetMin = Vector2.zero;
             bodyRt.offsetMax = Vector2.zero;
             _consumableDetailBody = bodyGo.GetComponent<Text>();
-            _consumableDetailBody.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            _consumableDetailBody.font = Grimhand.Presentation.UiFonts.Body;
             _consumableDetailBody.fontSize = 16;
             _consumableDetailBody.alignment = TextAnchor.UpperCenter;
             _consumableDetailBody.color = Color.white;
@@ -1090,7 +1082,7 @@ namespace Grimhand.Presentation.Battle
             discardLabelRt.offsetMin = new Vector2(4f, 4f);
             discardLabelRt.offsetMax = new Vector2(-4f, -6f);
             var discardLabel = discardLabelGo.GetComponent<Text>();
-            discardLabel.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            discardLabel.font = Grimhand.Presentation.UiFonts.Body;
             discardLabel.fontSize = 18;
             discardLabel.fontStyle = FontStyle.Bold;
             discardLabel.alignment = TextAnchor.MiddleCenter;
@@ -1109,9 +1101,8 @@ namespace Grimhand.Presentation.Battle
             rt.anchorMin = new Vector2(0f, 1f);
             rt.anchorMax = new Vector2(1f, 1f);
             rt.pivot = new Vector2(0.5f, 1f);
-            // 标题落入大框内，略下移
-            rt.anchoredPosition = new Vector2(0f, -18f);
-            rt.sizeDelta = new Vector2(-40f, 40f);
+            rt.anchoredPosition = new Vector2(0f, -30f);
+            rt.sizeDelta = new Vector2(-120f, 48f);
             var bg = go.GetComponent<Image>();
             bg.color = Color.clear;
             bg.raycastTarget = true;
@@ -1121,10 +1112,12 @@ namespace Grimhand.Presentation.Battle
             var textRt = textGo.GetComponent<RectTransform>();
             textRt.anchorMin = Vector2.zero;
             textRt.anchorMax = Vector2.one;
-            textRt.offsetMin = new Vector2(56f, 0f);
-            textRt.offsetMax = new Vector2(-16f, 0f);
+            textRt.offsetMin = Vector2.zero;
+            textRt.offsetMax = Vector2.zero;
             var text = textGo.GetComponent<Text>();
-            StyleText(text, 22, TextAnchor.MiddleLeft);
+            StyleText(text, 32, TextAnchor.MiddleCenter);
+            text.fontStyle = FontStyle.Bold;
+            text.color = UiSkin.Gold;
             text.text = "背包";
             return rt;
         }
@@ -1137,18 +1130,16 @@ namespace Grimhand.Presentation.Battle
             rt.anchorMin = new Vector2(0f, 1f);
             rt.anchorMax = new Vector2(1f, 1f);
             rt.pivot = new Vector2(0.5f, 1f);
-            // 图标×2 后整体略下移
-            rt.anchoredPosition = new Vector2(0f, -58f);
-            rt.sizeDelta = new Vector2(-24f, 72f);
+            rt.anchoredPosition = new Vector2(0f, -80f);
+            rt.sizeDelta = new Vector2(-120f, 48f);
             var bg = go.GetComponent<Image>();
             bg.color = Color.clear;
             bg.raycastTarget = false;
 
             var layout = go.GetComponent<HorizontalLayoutGroup>();
             layout.spacing = 40f;
-            layout.padding = new RectOffset(16, 16, 4, 4);
-            layout.childAlignment = TextAnchor.MiddleLeft;
-            layout.childControlWidth = false;
+            layout.childAlignment = TextAnchor.MiddleCenter;
+            layout.childControlWidth = true;
             layout.childControlHeight = true;
             layout.childForceExpandWidth = false;
             layout.childForceExpandHeight = true;
@@ -1163,28 +1154,26 @@ namespace Grimhand.Presentation.Battle
             var slotGo = new GameObject("Currency", typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
             slotGo.transform.SetParent(parent, false);
             var slotLe = slotGo.GetComponent<LayoutElement>();
-            slotLe.preferredWidth = 260f;
-            slotLe.minHeight = 64f;
+            slotLe.minHeight = 48f;
 
             var slotLayout = slotGo.GetComponent<HorizontalLayoutGroup>();
             slotLayout.spacing = 12f;
             slotLayout.childAlignment = TextAnchor.MiddleLeft;
-            slotLayout.childControlWidth = false;
+            slotLayout.childControlWidth = true;
             slotLayout.childControlHeight = true;
             slotLayout.childForceExpandWidth = false;
             slotLayout.childForceExpandHeight = true;
 
             var iconGo = new GameObject("Icon", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
             iconGo.transform.SetParent(slotGo.transform, false);
-            iconGo.GetComponent<LayoutElement>().preferredWidth = 64f;
-            iconGo.GetComponent<LayoutElement>().preferredHeight = 64f;
+            iconGo.GetComponent<LayoutElement>().preferredWidth = 44f;
+            iconGo.GetComponent<LayoutElement>().preferredHeight = 44f;
             icon = iconGo.GetComponent<Image>();
             icon.preserveAspect = true;
             icon.raycastTarget = false;
 
             var textGo = new GameObject("Amount", typeof(RectTransform), typeof(Text), typeof(LayoutElement));
             textGo.transform.SetParent(slotGo.transform, false);
-            textGo.GetComponent<LayoutElement>().preferredWidth = 160f;
             amount = textGo.GetComponent<Text>();
             StyleText(amount, 24, TextAnchor.MiddleLeft);
             amount.raycastTarget = false;
@@ -1248,7 +1237,8 @@ namespace Grimhand.Presentation.Battle
             go.transform.SetParent(parent, false);
             go.GetComponent<LayoutElement>().preferredHeight = 28f;
             var text = go.GetComponent<Text>();
-            StyleText(text, 18, TextAnchor.MiddleLeft);
+            StyleText(text, 20, TextAnchor.MiddleLeft);
+            text.fontStyle = FontStyle.Bold;
             text.text = label;
             text.color = new Color(0.92f, 0.82f, 0.55f, 1f);
             return text;
@@ -1433,7 +1423,7 @@ namespace Grimhand.Presentation.Battle
 
         static void StyleText(Text text, int size, TextAnchor anchor)
         {
-            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.font = Grimhand.Presentation.UiFonts.Body;
             text.fontSize = size;
             text.fontStyle = FontStyle.Bold;
             text.color = Color.white;

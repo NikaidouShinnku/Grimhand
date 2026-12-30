@@ -18,7 +18,6 @@ namespace Grimhand.Presentation.Battle
     public sealed class ExpeditionPostBattleOverlayView : MonoBehaviour
     {
         const int LayoutVersion = 11;
-        static readonly Vector2 RouteMapSize = new(1660f, 640f);
         const float DoorWidth = 286f;
         const float DoorHeight = 364f;
         const float DoorLabelHeight = 36f;
@@ -36,8 +35,6 @@ namespace Grimhand.Presentation.Battle
         const float ChestRevealDelaySeconds = 1f;
         const float ChestArtWidth = 280f;
         const float ChestArtHeight = 240f;
-        static readonly Color LocationTitleColor = new(0.93f, 0.86f, 0.68f, 1f);
-        static readonly Color LocationFloorColor = new(0.82f, 0.78f, 0.72f, 1f);
         static readonly Color PathTitleColor = new(0.90f, 0.78f, 0.42f, 1f);
         static readonly Color HeaderGold = new(0.95f, 0.85f, 0.55f, 1f);
         static readonly Color ButtonLabel = new(0.96f, 0.92f, 0.78f, 1f);
@@ -55,8 +52,7 @@ namespace Grimhand.Presentation.Battle
         RectTransform _rewardRow;
         RectTransform _doorRow;
         RectTransform _locationPlate;
-        Text _locationTitle;
-        Text _locationFloor;
+        ExpeditionLocationPlate _location;
         RectTransform _chestPanel;
         RectTransform _chestClosedLayer;
         Image _closedChestImage;
@@ -266,7 +262,9 @@ namespace Grimhand.Presentation.Battle
             StyleText(_headerText, 28, TextAnchor.MiddleCenter);
             _headerText.color = HeaderGold;
 
-            BuildLocationPlate(_root);
+            _location = new ExpeditionLocationPlate(_root, _icons);
+            _locationPlate = _location.Rect;
+            _locationPlate.gameObject.SetActive(false);
 
             var rewardGo = new GameObject("RewardRow", typeof(RectTransform));
             rewardGo.transform.SetParent(_root, false);
@@ -291,56 +289,6 @@ namespace Grimhand.Presentation.Battle
 
             _tooltip = overlayGo.AddComponent<InventoryTooltipView>();
             _tooltip.Initialize(_root, _icons);
-        }
-
-        void BuildLocationPlate(RectTransform parent)
-        {
-            var plateGo = new GameObject("LocationPlate", typeof(RectTransform), typeof(Image));
-            plateGo.transform.SetParent(parent, false);
-            _locationPlate = plateGo.GetComponent<RectTransform>();
-            _locationPlate.anchorMin = new Vector2(0.5f, 1f);
-            _locationPlate.anchorMax = new Vector2(0.5f, 1f);
-            _locationPlate.pivot = new Vector2(0.5f, 1f);
-            // 框位保持原位；只把字往上提
-            _locationPlate.anchoredPosition = new Vector2(0f, -18f);
-            _locationPlate.sizeDelta = new Vector2(620f, 320f);
-
-            var plateImage = plateGo.GetComponent<Image>();
-            plateImage.sprite = _icons?.UiChoosingPathLocationPlate;
-            plateImage.preserveAspect = true;
-            plateImage.type = Image.Type.Simple;
-            plateImage.color = plateImage.sprite != null ? Color.white : new Color(0.12f, 0.1f, 0.14f, 0.92f);
-            plateImage.raycastTarget = false;
-
-            var titleGo = new GameObject("RegionTitle", typeof(RectTransform), typeof(Text));
-            titleGo.transform.SetParent(plateGo.transform, false);
-            var titleRt = titleGo.GetComponent<RectTransform>();
-            titleRt.anchorMin = new Vector2(0.18f, 0.62f);
-            titleRt.anchorMax = new Vector2(0.82f, 0.90f);
-            titleRt.offsetMin = Vector2.zero;
-            titleRt.offsetMax = Vector2.zero;
-            _locationTitle = titleGo.GetComponent<Text>();
-            StyleText(_locationTitle, 40, TextAnchor.MiddleCenter);
-            _locationTitle.color = LocationTitleColor;
-            foreach (var fx in _locationTitle.GetComponents<Shadow>())
-                Destroy(fx);
-
-            var floorGo = new GameObject("FloorText", typeof(RectTransform), typeof(Text));
-            floorGo.transform.SetParent(plateGo.transform, false);
-            var floorRt = floorGo.GetComponent<RectTransform>();
-            // 层数上移，落入下方小框内（不动「洞窟」等地图名）
-            floorRt.anchorMin = new Vector2(0.22f, 0.40f);
-            floorRt.anchorMax = new Vector2(0.78f, 0.58f);
-            floorRt.offsetMin = Vector2.zero;
-            floorRt.offsetMax = Vector2.zero;
-            _locationFloor = floorGo.GetComponent<Text>();
-            StyleText(_locationFloor, 22, TextAnchor.MiddleCenter);
-            _locationFloor.fontStyle = FontStyle.Normal;
-            _locationFloor.color = LocationFloorColor;
-            foreach (var fx in _locationFloor.GetComponents<Shadow>())
-                Destroy(fx);
-
-            plateGo.SetActive(false);
         }
 
         /// <summary>
@@ -836,14 +784,7 @@ namespace Grimhand.Presentation.Battle
         {
             ClearDoorRow();
             var run = _session.Expedition.Run;
-            var layer = ExpeditionPathArt.ResolvePresentationLayer(run);
-            var total = run.Map?.ChapterLayerCount ?? run.TargetBattleCount;
-            if (_locationTitle != null)
-                _locationTitle.text = ExpeditionPathArt.ResolveRegionDisplayName(layer);
-            if (_locationFloor != null)
-                _locationFloor.text = total == ExpeditionRegionRules.FullLayerCount
-                    ? $"第 {ExpeditionRegionRules.ChapterOf(layer)} 章 · 第 {ExpeditionRegionRules.LayerInChapter(layer)} / {ExpeditionRegionRules.LayersPerChapter} 层"
-                    : $"第 {layer} 层 / {total} 层";
+            _location?.Bind(run);
 
             // 教程仍用三扇门逐步讲解；正式远征直接在分支地图上选路。
             var useMap = !run.IsTutorialRun && run.Map != null;
@@ -851,11 +792,7 @@ namespace Grimhand.Presentation.Battle
             {
                 if (_routeMap == null)
                 {
-                    _routeMap = ExpeditionMapGraphView.Create(_root, RouteMapSize);
-                    var mapRt = (RectTransform)_routeMap.transform;
-                    mapRt.anchorMin = mapRt.anchorMax = new Vector2(0.5f, 0f);
-                    mapRt.pivot = new Vector2(0.5f, 0f);
-                    mapRt.anchoredPosition = new Vector2(0f, 84f);
+                    _routeMap = ExpeditionMapGraphView.Create(_root);
                 }
 
                 _routeMap.gameObject.SetActive(true);
@@ -993,7 +930,6 @@ namespace Grimhand.Presentation.Battle
                 onHoverExit: null);
 
             ForceRewardCardOpaque(cardView);
-            BindCardRewardTooltip(go, preview);
 
             var button = cardView.GetComponent<Button>();
             if (button == null)
@@ -1139,20 +1075,6 @@ namespace Grimhand.Presentation.Battle
                 return;
 
             _tooltip.BindHover(target, title, body);
-        }
-
-        void BindCardRewardTooltip(GameObject target, CardInstanceState preview)
-        {
-            if (_tooltip == null || target == null || preview == null)
-                return;
-
-            var stats = BattleUiFormatters.BuildCardStatsLinePreview(preview, _definitions);
-            var keywords = BattleUiFormatters.BuildCardKeywordTooltip(null, preview, _definitions);
-            var body = string.IsNullOrWhiteSpace(keywords) ? stats : $"{stats}\n\n{keywords}";
-            if (string.IsNullOrWhiteSpace(body))
-                return;
-
-            _tooltip.BindHover(target, preview.DisplayName, body, showTitle: false);
         }
 
         static void AttachRewardBadge(RectTransform parent)
@@ -1468,7 +1390,7 @@ namespace Grimhand.Presentation.Battle
 
         static void StyleText(Text text, int size, TextAnchor anchor)
         {
-            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.font = Grimhand.Presentation.UiFonts.Body;
             text.fontSize = size;
             text.fontStyle = FontStyle.Bold;
             text.color = Color.white;

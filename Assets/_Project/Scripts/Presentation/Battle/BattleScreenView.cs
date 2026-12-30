@@ -44,10 +44,6 @@ namespace Grimhand.Presentation.Battle
 
         [Header("Tooltip")]
         [SerializeField] GameObject keywordTooltipPanel;
-        [SerializeField] Text keywordTooltipText;
-        RectTransform _keywordTooltipAnchor;
-        float _keywordTooltipLeftAt = -1f;
-        const float KeywordTooltipStaleHideSeconds = 1f;
 
         [Header("Expedition Overlay")]
         [SerializeField] GameObject expeditionOverlay;
@@ -168,8 +164,9 @@ namespace Grimhand.Presentation.Battle
                 slot?.SetHoverPreviewCallbacks(OnDamagePreviewEnter, OnDamagePreviewExit);
             }
 
-            HideKeywordTooltip();
-            ConfigureKeywordTooltipRaycast();
+            // 关键词说明统一由 CardKeywordPanel 显示，场景里的旧面板不再使用
+            if (keywordTooltipPanel != null)
+                keywordTooltipPanel.SetActive(false);
             EnsureTargetPromptPresentation();
             ApplyTypographyPolish();
             ResolveHudReferences();
@@ -240,9 +237,7 @@ namespace Grimhand.Presentation.Battle
                 _catalog,
                 _characterVisuals,
                 _uiIcons,
-                _definitions,
-                ShowKeywordTooltip,
-                HideKeywordTooltip);
+                _definitions);
             BattleUiLayoutRuntimeFix.EnsureInteractiveHudAboveActionOrderBar(chromeRoot);
         }
 
@@ -326,8 +321,6 @@ namespace Grimhand.Presentation.Battle
                 targetPromptText.fontSize = Mathf.Max(targetPromptText.fontSize, 19);
             if (selectedQueueText != null)
                 selectedQueueText.fontSize = Mathf.Max(selectedQueueText.fontSize, 14);
-            if (keywordTooltipText != null)
-                keywordTooltipText.fontSize = Mathf.Max(keywordTooltipText.fontSize, 16);
             if (energyValueText != null)
                 energyValueText.fontSize = Mathf.Max(energyValueText.fontSize, 24);
             FixEnergyIconLayout(hudEnergyIcon);
@@ -432,7 +425,7 @@ namespace Grimhand.Presentation.Battle
                 var textGo = new GameObject("EnergyValue", typeof(RectTransform), typeof(Text));
                 textGo.transform.SetParent(energyRow, false);
                 energyValueText = textGo.GetComponent<Text>();
-                energyValueText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                energyValueText.font = Grimhand.Presentation.UiFonts.Body;
                 energyValueText.alignment = TextAnchor.MiddleLeft;
             }
 
@@ -490,7 +483,7 @@ namespace Grimhand.Presentation.Battle
                 var labelGo = new GameObject("Label", typeof(RectTransform), typeof(Text));
                 labelGo.transform.SetParent(go.transform, false);
                 _inventoryFallbackLabel = labelGo.GetComponent<Text>();
-                _inventoryFallbackLabel.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                _inventoryFallbackLabel.font = Grimhand.Presentation.UiFonts.Body;
                 _inventoryFallbackLabel.fontSize = 18;
                 _inventoryFallbackLabel.fontStyle = FontStyle.Bold;
                 _inventoryFallbackLabel.alignment = TextAnchor.MiddleCenter;
@@ -699,7 +692,7 @@ namespace Grimhand.Presentation.Battle
             var labelGo = new GameObject("Label", typeof(RectTransform), typeof(Text));
             labelGo.transform.SetParent(go.transform, false);
             var label = labelGo.GetComponent<Text>();
-            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.font = Grimhand.Presentation.UiFonts.Body;
             label.fontSize = 16;
             label.fontStyle = FontStyle.Bold;
             label.alignment = TextAnchor.MiddleCenter;
@@ -763,7 +756,7 @@ namespace Grimhand.Presentation.Battle
             var labelGo = new GameObject("Label", typeof(RectTransform), typeof(Text));
             labelGo.transform.SetParent(go.transform, false);
             var label = labelGo.GetComponent<Text>();
-            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.font = Grimhand.Presentation.UiFonts.Body;
             label.fontSize = 15;
             label.fontStyle = FontStyle.Bold;
             label.alignment = TextAnchor.MiddleCenter;
@@ -808,7 +801,7 @@ namespace Grimhand.Presentation.Battle
             var labelGo = new GameObject("Label", typeof(RectTransform), typeof(Text));
             labelGo.transform.SetParent(go.transform, false);
             var label = labelGo.GetComponent<Text>();
-            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.font = Grimhand.Presentation.UiFonts.Body;
             label.fontSize = 15;
             label.fontStyle = FontStyle.Bold;
             label.alignment = TextAnchor.MiddleCenter;
@@ -1152,8 +1145,21 @@ namespace Grimhand.Presentation.Battle
             ApplyMapButtonLayout();
         }
 
+        /// <summary>选路时整个界面就是地图，地图按钮不再叠一层。</summary>
+        bool IsRouteMapShowing() =>
+            _session != null && _session.IsExpeditionMode
+            && _session.Expedition.Run.Phase == ExpeditionPhase.RouteSelect
+            && !_session.Expedition.Run.IsTutorialRun;
+
         void ToggleMapPanel()
         {
+            if (IsRouteMapShowing())
+            {
+                _mapPanel?.Hide();
+                CloseOtherOverlays(null);
+                return;
+            }
+
             var willOpen = _mapPanel == null || !_mapPanel.IsOpen;
             if (willOpen)
                 CloseOtherOverlays(_mapPanel);
@@ -1571,40 +1577,6 @@ namespace Grimhand.Presentation.Battle
                 enemySlots[i]?.Configure(SlotOrder[i], TeamSide.Enemy, "敌方", mirror: false);
         }
 
-        void ConfigureKeywordTooltipRaycast()
-        {
-            if (keywordTooltipPanel == null)
-                return;
-
-            foreach (var graphic in keywordTooltipPanel.GetComponentsInChildren<Graphic>(true))
-                graphic.raycastTarget = false;
-
-            ApplyKeywordTooltipPlate();
-        }
-
-        void ApplyKeywordTooltipPlate()
-        {
-            if (keywordTooltipPanel == null)
-                return;
-
-            var img = keywordTooltipPanel.GetComponent<Image>();
-            if (img == null)
-                img = keywordTooltipPanel.AddComponent<Image>();
-
-            var plate = _uiIcons != null ? _uiIcons.UiInformationPlate : null;
-            if (plate != null)
-            {
-                img.sprite = plate;
-                img.type = Image.Type.Simple;
-                img.preserveAspect = false;
-                img.color = Color.white;
-            }
-
-            foreach (var fx in keywordTooltipPanel.GetComponents<Outline>())
-                Destroy(fx);
-            img.raycastTarget = false;
-        }
-
         public void Refresh()
         {
             if (_session == null)
@@ -1897,25 +1869,29 @@ namespace Grimhand.Presentation.Battle
         /// <summary>悬停一张可选的手牌时，在行动条里预演它会插到哪个位置。</summary>
         List<ActionOrderVisualEntry> BuildOrderPreviewWithHoveredCard(BattleState state, PlanningDraft draft)
         {
-            if (_orderPreviewCardId <= 0 || draft == null || !_session.CanInteractWithBattle()
-                || draft.IsSelected(_orderPreviewCardId)
-                || draft.AwaitingTargetCardId.HasValue && draft.AwaitingTargetCardId != _orderPreviewCardId
-                || !draft.IsCardSelectable(_orderPreviewCardId) && draft.AwaitingTargetCardId != _orderPreviewCardId)
+            // 选目标期间鼠标离开了手牌，仍然保留这张牌的插入位置。
+            var previewId = draft?.AwaitingTargetCardId ?? _orderPreviewCardId;
+            if (previewId <= 0 || draft == null || !_session.CanInteractWithBattle()
+                || draft.IsSelected(previewId)
+                || !draft.IsCardSelectable(previewId) && draft.AwaitingTargetCardId != previewId)
                 return null;
 
-            var card = state.GetCard(_orderPreviewCardId);
+            var card = state.GetCard(previewId);
             if (card == null || card.Keywords.Contains("quick_start") || !state.PlayerHand.Contains(card))
                 return null;
 
-            var steps = _session.Engine.PreviewResolutionStepsWith(_orderPreviewCardId);
+            var steps = _session.Engine.PreviewResolutionStepsWith(previewId);
             var entries = BattleUiFormatters.BuildActionOrderVisualEntries(state, draft, steps);
             for (var i = 0; i < entries.Count; i++)
             {
-                if (entries[i].Card?.InstanceId != _orderPreviewCardId)
+                if (entries[i].Card?.InstanceId != previewId)
                     continue;
 
                 var entry = entries[i];
                 entry.IsGhost = true;
+                if (!string.IsNullOrEmpty(_damagePreviewCombatantId))
+                    entry.Target = BattleUiFormatters.DescribeActionOrderTarget(
+                        state, state.GetCombatant(entry.OwnerCombatantId), card, false, _damagePreviewCombatantId);
                 entries[i] = entry;
             }
 
@@ -1924,7 +1900,6 @@ namespace Grimhand.Presentation.Battle
 
         void HandleHandCardHoverEnter(CardInstanceState card, RectTransform anchor)
         {
-            ShowHandKeywordTooltip(card, anchor);
             SetOrderPreviewCard(card?.InstanceId ?? 0);
             HighlightCardOwner(card);
         }
@@ -1941,7 +1916,6 @@ namespace Grimhand.Presentation.Battle
 
         void HandleHandCardHoverExit()
         {
-            HideKeywordTooltip();
             SetOrderPreviewCard(0);
             HighlightCardOwner(null);
         }
@@ -1984,19 +1958,7 @@ namespace Grimhand.Presentation.Battle
             if (img == null)
                 img = targetPromptPanel.AddComponent<Image>();
 
-            var plate = _uiIcons != null ? _uiIcons.UiInformationPlate : null;
-            if (plate != null)
-            {
-                img.sprite = plate;
-                img.type = Image.Type.Simple;
-                img.preserveAspect = false;
-                img.color = Color.white;
-            }
-            else
-            {
-                img.sprite = null;
-                img.color = new Color(0.08f, 0.08f, 0.1f, 0.92f);
-            }
+            UiSkin.ApplyInfoPlate(img);
 
             img.raycastTarget = false;
             foreach (var fx in targetPromptPanel.GetComponents<Outline>())
@@ -2136,6 +2098,7 @@ namespace Grimhand.Presentation.Battle
 
             _damagePreviewCombatantId = unit.Id;
             RefreshHand(_session?.Engine?.State);
+            RefreshActionOrderBar(_session.Engine.State, draft);
         }
 
         void OnDamagePreviewExit() => ClearDamagePreviewTarget();
@@ -2146,8 +2109,13 @@ namespace Grimhand.Presentation.Battle
                 return;
 
             _damagePreviewCombatantId = null;
-            if (!silent)
-                RefreshHand(_session?.Engine?.State);
+            if (silent)
+                return;
+
+            RefreshHand(_session?.Engine?.State);
+            var state = _session?.Engine?.State;
+            if (state != null && state.Phase == TurnPhase.Planning && !_session.PresentationLocked)
+                RefreshActionOrderBar(state, _session.Engine.Draft);
         }
 
         void RefreshHand(BattleState state)
@@ -2274,7 +2242,6 @@ namespace Grimhand.Presentation.Battle
                 expeditionOverlay.SetActive(false);
 
             ClearCombatantHoverDetails();
-            HideKeywordTooltip();
             SetEscUiSuppressed(false);
         }
 
@@ -2363,7 +2330,6 @@ namespace Grimhand.Presentation.Battle
             if (_session.Expedition?.Run?.Phase is ExpeditionPhase.RewardPickup
                 or ExpeditionPhase.RouteSelect)
             {
-                HideKeywordTooltip();
                 ClearCombatantHoverDetails();
             }
         }
@@ -2677,7 +2643,7 @@ namespace Grimhand.Presentation.Battle
             var valueRt = valueGo.GetComponent<RectTransform>();
             valueRt.sizeDelta = new Vector2(110f, 48f);
             value = valueGo.GetComponent<Text>();
-            value.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            value.font = Grimhand.Presentation.UiFonts.Body;
             value.fontSize = 28;
             value.fontStyle = FontStyle.Bold;
             value.alignment = TextAnchor.MiddleLeft;
@@ -2708,202 +2674,6 @@ namespace Grimhand.Presentation.Battle
             var text = runRestartButton.GetComponentInChildren<Text>();
             if (text != null)
                 text.text = label;
-        }
-
-        /// <summary>手牌牌面已写明效果，悬停只补充关键词解释，并放在牌的上方，不遮住旁边的牌。</summary>
-        void ShowHandKeywordTooltip(CardInstanceState card, RectTransform anchor) =>
-            ShowKeywordTooltip(card, anchor, handCard: true);
-
-        void ShowKeywordTooltip(CardInstanceState card, RectTransform anchor) =>
-            ShowKeywordTooltip(card, anchor, handCard: false);
-
-        void ShowKeywordTooltip(CardInstanceState card, RectTransform anchor, bool handCard)
-        {
-            if (keywordTooltipPanel == null || keywordTooltipText == null || card == null || anchor == null)
-            {
-                HideKeywordTooltip();
-                return;
-            }
-
-            var descCard = CardVisualResolver.ResolveForDescription(card, _definitions);
-            var stats = BattleUiFormatters.BuildCardStatsLine(
-                _session?.Engine?.State, _session?.Engine?.Draft, descCard, definitions: _definitions);
-            var keywords = BattleUiFormatters.BuildCardKeywordTooltip(_session?.Engine?.State, descCard, _definitions);
-            var body = handCard ? keywords?.Trim()
-                : string.IsNullOrWhiteSpace(keywords) ? stats : $"{stats}\n\n{keywords}";
-            if (string.IsNullOrWhiteSpace(body))
-            {
-                HideKeywordTooltip();
-                return;
-            }
-
-            keywordTooltipText.supportRichText = true;
-            keywordTooltipText.fontStyle = FontStyle.Normal;
-            keywordTooltipText.alignment = TextAnchor.UpperLeft;
-            keywordTooltipText.horizontalOverflow = HorizontalWrapMode.Wrap;
-            keywordTooltipText.verticalOverflow = VerticalWrapMode.Overflow;
-            keywordTooltipText.text = body;
-
-            ApplyKeywordTooltipPlate();
-
-            var panel = keywordTooltipPanel.transform as RectTransform;
-            if (panel == null)
-                return;
-
-            // 固定较窄宽度，高度按正文撑开（information plate 上下内边距）
-            const float tooltipWidth = UiInfoPlateMetrics.MaxWidth;
-            var innerW = UiInfoPlateMetrics.InnerWidth(tooltipWidth);
-
-            keywordTooltipPanel.SetActive(true);
-            var preferred = UiInfoPlateMetrics.MeasureHeight(keywordTooltipText, body, innerW);
-            panel.sizeDelta = new Vector2(tooltipWidth, Mathf.Max(72f, preferred + UiInfoPlateMetrics.PadY * 2f));
-            UiInfoPlateMetrics.ApplyTextInsets(keywordTooltipText.rectTransform);
-            LayoutRebuilder.ForceRebuildLayoutImmediate(panel);
-            // 二次测量：避免富文本首次 preferred 偏低
-            preferred = UiInfoPlateMetrics.MeasureHeight(keywordTooltipText, body, innerW);
-            panel.sizeDelta = new Vector2(tooltipWidth, Mathf.Max(72f, preferred + UiInfoPlateMetrics.PadY * 2f));
-            UiInfoPlateMetrics.ApplyTextInsets(keywordTooltipText.rectTransform);
-            LayoutRebuilder.ForceRebuildLayoutImmediate(panel);
-            if (handCard)
-                PositionTooltipAboveCard(panel, anchor);
-            else
-                PositionTooltipBesideCard(panel, anchor);
-
-            var battleRoot = transform;
-            CombatantTooltipLayer.MountToFront(panel, battleRoot);
-            _keywordTooltipAnchor = anchor;
-            _keywordTooltipLeftAt = -1f;
-        }
-
-        void PositionTooltipBesideCard(RectTransform panel, RectTransform anchor)
-        {
-            var canvasRt = panel.GetComponentInParent<Canvas>()?.transform as RectTransform;
-            if (canvasRt == null)
-                return;
-
-            var anchorCorners = new Vector3[4];
-            anchor.GetWorldCorners(anchorCorners);
-            var anchorRightX = anchorCorners[2].x;
-            var anchorCenterY = (anchorCorners[0].y + anchorCorners[1].y) * 0.5f;
-
-            var canvasCorners = new Vector3[4];
-            canvasRt.GetWorldCorners(canvasCorners);
-            var canvasLeft = canvasCorners[0].x;
-            var canvasRight = canvasCorners[2].x;
-            var canvasTop = canvasCorners[1].y;
-            var canvasBottom = canvasCorners[0].y;
-
-            panel.pivot = new Vector2(0f, 0.5f);
-            panel.position = new Vector3(anchorRightX + 16f, anchorCenterY, panel.position.z);
-            LayoutRebuilder.ForceRebuildLayoutImmediate(panel);
-            ClampTooltipX(panel, canvasLeft, canvasRight);
-
-            var panelCorners = new Vector3[4];
-            panel.GetWorldCorners(panelCorners);
-
-            if (panelCorners[2].x > canvasRight - 12f)
-            {
-                var anchorLeftX = anchorCorners[0].x;
-                panel.pivot = new Vector2(1f, 0.5f);
-                panel.position = new Vector3(anchorLeftX - 16f, anchorCenterY, panel.position.z);
-                LayoutRebuilder.ForceRebuildLayoutImmediate(panel);
-                ClampTooltipX(panel, canvasLeft, canvasRight);
-                panel.GetWorldCorners(panelCorners);
-            }
-
-            if (panelCorners[1].y > canvasTop - 8f)
-            {
-                var shift = canvasTop - 8f - panelCorners[1].y;
-                panel.position += new Vector3(0f, shift, 0f);
-            }
-            else if (panelCorners[0].y < canvasBottom + 8f)
-            {
-                var shift = canvasBottom + 8f - panelCorners[0].y;
-                panel.position += new Vector3(0f, shift, 0f);
-            }
-        }
-
-        void PositionTooltipAboveCard(RectTransform panel, RectTransform anchor)
-        {
-            var canvasRt = panel.GetComponentInParent<Canvas>()?.transform as RectTransform;
-            if (canvasRt == null)
-                return;
-
-            var anchorCorners = new Vector3[4];
-            anchor.GetWorldCorners(anchorCorners);
-            var anchorCenterX = (anchorCorners[0].x + anchorCorners[2].x) * 0.5f;
-            var anchorTopY = anchorCorners[1].y;
-            var anchorBottomY = anchorCorners[0].y;
-
-            var canvasCorners = new Vector3[4];
-            canvasRt.GetWorldCorners(canvasCorners);
-            var canvasLeft = canvasCorners[0].x;
-            var canvasRight = canvasCorners[2].x;
-            var canvasTop = canvasCorners[1].y;
-
-            panel.pivot = new Vector2(0.5f, 0f);
-            panel.position = new Vector3(anchorCenterX, anchorTopY + 40f * canvasRt.lossyScale.y, panel.position.z);
-            LayoutRebuilder.ForceRebuildLayoutImmediate(panel);
-            ClampTooltipX(panel, canvasLeft, canvasRight);
-
-            var panelCorners = new Vector3[4];
-            panel.GetWorldCorners(panelCorners);
-
-            if (panelCorners[1].y > canvasTop - 8f)
-            {
-                panel.pivot = new Vector2(0.5f, 1f);
-                panel.position = new Vector3(panel.position.x, anchorBottomY - 14f, panel.position.z);
-                LayoutRebuilder.ForceRebuildLayoutImmediate(panel);
-                panel.GetWorldCorners(panelCorners);
-            }
-        }
-
-        static void ClampTooltipX(RectTransform panel, float canvasLeft, float canvasRight)
-        {
-            var corners = new Vector3[4];
-            panel.GetWorldCorners(corners);
-            var shift = 0f;
-            if (corners[2].x > canvasRight - 12f)
-                shift = canvasRight - 12f - corners[2].x;
-            else if (corners[0].x < canvasLeft + 12f)
-                shift = canvasLeft + 12f - corners[0].x;
-
-            if (Mathf.Abs(shift) > 0.01f)
-                panel.position += new Vector3(shift, 0f, 0f);
-        }
-
-        public void HideKeywordTooltip()
-        {
-            if (keywordTooltipPanel != null)
-                keywordTooltipPanel.SetActive(false);
-            _keywordTooltipAnchor = null;
-            _keywordTooltipLeftAt = -1f;
-        }
-
-        void LateUpdate()
-        {
-            if (keywordTooltipPanel == null || !keywordTooltipPanel.activeSelf)
-                return;
-
-            if (_keywordTooltipAnchor == null || !_keywordTooltipAnchor.gameObject.activeInHierarchy)
-            {
-                HideKeywordTooltip();
-                return;
-            }
-
-            if (UiPointerUtility.IsOverRectTransform(
-                    _keywordTooltipAnchor,
-                    UiPointerUtility.GetEventCamera(_keywordTooltipAnchor)))
-            {
-                _keywordTooltipLeftAt = -1f;
-                return;
-            }
-
-            if (_keywordTooltipLeftAt < 0f)
-                _keywordTooltipLeftAt = Time.unscaledTime;
-
-            if (Time.unscaledTime - _keywordTooltipLeftAt >= KeywordTooltipStaleHideSeconds)
-                HideKeywordTooltip();
         }
 
         void RefreshFelskullChoice(BattleState state)

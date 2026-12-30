@@ -91,19 +91,6 @@ namespace Grimhand.Battle.Tests
         }
 
         [Test]
-        public void BossVictoriesUnlockChaptersInOrder()
-        {
-            var meta = CampMetaState.CreateNewProfile();
-            Assert.IsFalse(ChapterStartRules.IsUnlocked(meta, 2));
-            Assert.IsFalse(ChapterStartRules.RecordBossVictory(meta, 7));
-            Assert.IsTrue(ChapterStartRules.RecordBossVictory(meta, ExpeditionRegionRules.CaveBossLayer));
-            Assert.IsTrue(ChapterStartRules.IsUnlocked(meta, 2));
-            Assert.IsFalse(ChapterStartRules.IsUnlocked(meta, 3));
-            Assert.IsTrue(ChapterStartRules.RecordBossVictory(meta, ExpeditionRegionRules.DungeonBossLayer));
-            Assert.IsTrue(ChapterStartRules.IsUnlocked(meta, 3));
-        }
-
-        [Test]
         public void VictoryRecoveryRevivesTheFallenAndBossesFullyHeal()
         {
             var run = new ExpeditionRunState();

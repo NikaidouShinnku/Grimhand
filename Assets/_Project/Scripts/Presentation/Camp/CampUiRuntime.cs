@@ -7,7 +7,7 @@ namespace Grimhand.Presentation.Camp
     internal static class CampUiRuntime
     {
         internal static Font DefaultFont =>
-            Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            Grimhand.Presentation.UiFonts.Body;
 
         internal static GameObject CreateRect(string name, Transform parent)
         {

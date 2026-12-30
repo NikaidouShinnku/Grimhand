@@ -2122,7 +2122,7 @@ namespace Grimhand.Presentation.Battle
             textGo.transform.SetParent(rowGo.transform, false);
             textGo.GetComponent<LayoutElement>().preferredWidth = 96f;
             var amountText = textGo.GetComponent<Text>();
-            amountText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            amountText.font = Grimhand.Presentation.UiFonts.Body;
             amountText.fontSize = 28;
             amountText.fontStyle = FontStyle.Bold;
             amountText.alignment = TextAnchor.MiddleLeft;
@@ -2351,6 +2351,7 @@ namespace Grimhand.Presentation.Battle
             var visual = CardVisualResolver.Resolve(preview, _cardCatalog, _characterVisuals, _definitions);
             var statsLine = BattleUiFormatters.BuildCardStatsLinePreview(preview, _definitions);
             cardView.BindWithCard(preview, visual, false, false, false, "", statsLine, _uiIcons, _characterVisuals, null, null, null);
+            CardKeywordHover.Attach(parent.gameObject, cardView);
             var cg = cardView.GetComponent<CanvasGroup>();
             if (cg != null)
                 cg.blocksRaycasts = false;
@@ -2682,7 +2683,8 @@ namespace Grimhand.Presentation.Battle
             if (_titleLeftText != null)
             {
                 ApplyHubNormRect(_titleLeftText.rectTransform, HubZoneTitleLeft);
-                _titleLeftText.gameObject.SetActive(!secondaryChrome);
+                // 祭坛图上已有标题
+                _titleLeftText.gameObject.SetActive(false);
             }
 
             if (_xpHeaderIcon != null)
@@ -3177,7 +3179,7 @@ namespace Grimhand.Presentation.Battle
             var go = new GameObject("Text", typeof(RectTransform), typeof(Text));
             go.transform.SetParent(parent, false);
             var label = go.GetComponent<Text>();
-            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.font = Grimhand.Presentation.UiFonts.Body;
             label.fontSize = size;
             label.fontStyle = style;
             label.alignment = anchor;

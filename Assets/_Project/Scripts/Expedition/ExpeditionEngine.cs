@@ -420,24 +420,7 @@ namespace Grimhand.Expedition
             TalentDatabase.ApplyRunStartEffects(_run, _config);
             ExpeditionPartyStatsRules.SyncPartyEffectiveMaxHp(_run.Party, _run.Relics, _run.RelicGrowthTiers);
             LoadRoutesForNextLayer();
-            GrantSkippedChapterSupplies();
             TryBeginBossTestJump();
-        }
-
-        /// <summary>从第二、三章直接出发：补发经验、金币、遗物和卡包；补发金币不计入局外黄金。</summary>
-        void GrantSkippedChapterSupplies()
-        {
-            var skipped = ChapterStartRules.SkippedChapters(_config.MapStartLayer);
-            if (skipped <= 0)
-                return;
-
-            _run.SharedXpPool += ChapterStartRules.SupplyXpPerSkippedChapter * skipped;
-            _run.Gold += ChapterStartRules.SupplyGoldPerSkippedChapter * skipped;
-            for (var i = 0; i < ChapterStartRules.SupplyRelicsPerSkippedChapter * skipped; i++)
-                TryAddRelic(ExpeditionRewardRoller.PickRandomRelicId(_run.Relics, _run, _rng));
-
-            _run.PendingRewardPickup = ChapterStartRules.BuildSupplyPickup(skipped);
-            _run.Phase = ExpeditionPhase.RewardPickup;
         }
 
         /// <summary>新手教程：固定 5 节点短途远征。</summary>
@@ -816,8 +799,6 @@ namespace Grimhand.Expedition
             {
                 CharacterUnlockRules.RecordFloorReached(
                     unlockProfile.Meta, _run.LastBattleFloor, _run.IsTrainingGround, _run.IsTutorialRun);
-                if (_run.LastBattleWasBoss)
-                    ChapterStartRules.RecordBossVictory(unlockProfile.Meta, _run.LastBattleFloor);
             }
 
             ClearCurrentBattleIdentity();

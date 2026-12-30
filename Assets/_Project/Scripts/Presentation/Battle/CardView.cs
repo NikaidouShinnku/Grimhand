@@ -17,7 +17,7 @@ namespace Grimhand.Presentation.Battle
         const float NormalScale = 1f;
         const float HoverScale = 1.14f;
         const float ScaleLerpDuration = 0.1f;
-        const int CostFontSize = 20;
+        const int CostFontSize = 30;
 
         static readonly Color SelectedOutlineColor = new(1f, 0.86f, 0.28f, 1f);
 
@@ -38,15 +38,23 @@ namespace Grimhand.Presentation.Battle
 
         const string ScaleRootName = "CardScaleRoot";
         const string LegacyPortraitClipName = "PortraitClip";
-        static readonly Vector2 NamePanelAnchorMin = new(0.10f, 0.36f);
-        static readonly Vector2 NamePanelAnchorMax = new(0.90f, 0.47f);
-        static readonly Vector2 StatsPanelAnchorMin = new(0.10f, 0.06f);
-        static readonly Vector2 StatsPanelAnchorMax = new(0.90f, 0.36f);
+        static readonly Vector2 NamePanelAnchorMin = new(0.08f, 0.322f);
+        static readonly Vector2 NamePanelAnchorMax = new(0.92f, 0.410f);
+        static readonly Vector2 StatsPanelAnchorMin = new(0.10f, 0.085f);
+        static readonly Vector2 StatsPanelAnchorMax = new(0.90f, 0.322f);
 
         const int NameFontSize = 15;
         const int DescriptionFontNormal = 13;
         const int DescriptionFontHover = 15;
 
+        static readonly Vector2 CostAnchorMin = new(-0.035f, 0.775f);
+        static readonly Vector2 CostAnchorMax = new(0.315f, 1.005f);
+        static readonly Color CostReduced = new(0.52f, 1f, 0.50f, 1f);
+        static readonly Color CostRaised = new(1f, 0.50f, 0.42f, 1f);
+
+        bool _artBehindFrame;
+        bool _keywordsHidden;
+        bool _compact;
         int _instanceId;
         bool _selected;
         bool _hovered;
@@ -155,7 +163,9 @@ namespace Grimhand.Presentation.Battle
             if (frameImage != null)
             {
                 frameImage.enabled = true;
-                frameImage.sprite = visual.Frame;
+                var openFrame = CardFrameLibrary.WithOpenWindow(visual.Frame);
+                _artBehindFrame = openFrame != null;
+                frameImage.sprite = _artBehindFrame ? openFrame : visual.Frame;
                 frameImage.preserveAspect = false;
                 frameImage.color = visual.Frame != null ? Color.white : new Color(0.18f, 0.2f, 0.28f, 1f);
             }
@@ -201,10 +211,9 @@ namespace Grimhand.Presentation.Battle
                 costIconImage.enabled = energyIcon != null;
                 costIconImage.preserveAspect = true;
                 costIconImage.color = Color.white;
-                // 略放大费用水晶，便于看清数字
                 var costRt = costIconImage.rectTransform;
-                costRt.anchorMin = new Vector2(0.01f, 0.82f);
-                costRt.anchorMax = new Vector2(0.30f, 1f);
+                costRt.anchorMin = CostAnchorMin;
+                costRt.anchorMax = CostAnchorMax;
                 costRt.offsetMin = Vector2.zero;
                 costRt.offsetMax = Vector2.zero;
             }
@@ -223,16 +232,10 @@ namespace Grimhand.Presentation.Battle
                 if (card != null && card.BaseCost == 0 && card.Cost > 0)
                     baseCost = card.Cost;
 
-                costText.fontStyle = FontStyle.Bold;
-                costText.fontSize = CostFontSize;
-                costText.resizeTextForBestFit = false;
-
-                if (shownCost < baseCost)
-                    costText.color = new Color(0.12f, 0.62f, 0.22f, 1f);
-                else if (shownCost > baseCost)
-                    costText.color = new Color(0.82f, 0.18f, 0.18f, 1f);
-                else
-                    costText.color = Color.black;
+                StyleCostText();
+                costText.color = shownCost < baseCost ? CostReduced
+                    : shownCost > baseCost ? CostRaised
+                    : Color.white;
             }
 
             if (nameText != null)
@@ -248,7 +251,7 @@ namespace Grimhand.Presentation.Battle
                     nameText.text = "[再战] " + name;
                 nameText.color = Color.white;
                 nameText.fontStyle = FontStyle.Bold;
-                nameText.fontSize = NameFontSize;
+                nameText.fontSize = FontSize(NameFontSize);
             }
 
             if (statsText != null)
@@ -327,8 +330,11 @@ namespace Grimhand.Presentation.Battle
 
             if (artImage != null && artImage.transform.parent == _ownerDisc.transform.parent)
             {
-                _ownerDisc.transform.SetSiblingIndex(artImage.transform.GetSiblingIndex() + 1);
-                _ownerRibbon.transform.SetSiblingIndex(artImage.transform.GetSiblingIndex() + 1);
+                var below = Mathf.Max(
+                    artImage.transform.GetSiblingIndex(),
+                    frameImage != null ? frameImage.transform.GetSiblingIndex() : 0);
+                _ownerDisc.transform.SetSiblingIndex(below + 1);
+                _ownerRibbon.transform.SetSiblingIndex(below + 1);
             }
         }
 
@@ -355,19 +361,20 @@ namespace Grimhand.Presentation.Battle
             _ownerDisc.preserveAspect = true;
             _ownerBadge = CreateOwnerImage("Portrait", _ownerDisc.transform, new Vector2(0.09f, 0.09f), new Vector2(0.91f, 0.91f));
             _ownerBadge.preserveAspect = true;
-            _ownerRibbon = CreateOwnerImage("OwnerRibbon", parent, new Vector2(0.14f, 0.462f), new Vector2(0.86f, 0.545f));
-            var edge = _ownerRibbon.gameObject.AddComponent<Outline>();
-            edge.effectColor = new Color(0.05f, 0.04f, 0.05f, 1f);
-            edge.effectDistance = new Vector2(2f, -2f);
+            _ownerRibbon = CreateOwnerImage("OwnerRibbon", parent, new Vector2(0.13f, 0.412f), new Vector2(0.87f, 0.503f));
+            UiSkin.Slice(_ownerRibbon, "ribbon", 1.6f);
             var textGo = new GameObject("Text", typeof(RectTransform), typeof(Text));
             textGo.transform.SetParent(_ownerRibbon.transform, false);
             _ownerRibbonText = textGo.GetComponent<Text>();
-            _ownerRibbonText.font = nameText != null ? nameText.font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            _ownerRibbonText.fontSize = 15;
+            _ownerRibbonText.font = nameText != null ? nameText.font : Grimhand.Presentation.UiFonts.Body;
+            _ownerRibbonText.fontSize = FontSize(NameFontSize);
             _ownerRibbonText.fontStyle = FontStyle.Bold;
             _ownerRibbonText.alignment = TextAnchor.MiddleCenter;
             _ownerRibbonText.color = Color.white;
             _ownerRibbonText.raycastTarget = false;
+            var ribbonShadow = textGo.AddComponent<Shadow>();
+            ribbonShadow.effectColor = new Color(0f, 0f, 0f, 0.65f);
+            ribbonShadow.effectDistance = new Vector2(1f, -1f);
             _ownerRibbonText.horizontalOverflow = HorizontalWrapMode.Overflow;
             _ownerRibbonText.verticalOverflow = VerticalWrapMode.Overflow;
             var textRt = _ownerRibbonText.rectTransform;
@@ -392,6 +399,74 @@ namespace Grimhand.Presentation.Battle
             return image;
         }
 
+        /// <summary>牌面尺寸 / 手牌尺寸。字号跟着牌一起放大，缩小时只略微缩小以保证能读。</summary>
+        float _layoutScale = 1f;
+
+        int FontSize(int handSize) => Mathf.RoundToInt(handSize * Mathf.Max(0.8f, _layoutScale));
+
+        /// <summary>费用：白字粗黑边，压在放大的水晶上，远看也能一眼读出。</summary>
+        void StyleCostText()
+        {
+            costText.font = UiFonts.Body;
+            costText.fontStyle = FontStyle.Bold;
+            costText.fontSize = Mathf.Max(16, Mathf.RoundToInt(CostFontSize * _layoutScale));
+            costText.resizeTextForBestFit = false;
+            costText.alignment = TextAnchor.MiddleCenter;
+            costText.horizontalOverflow = HorizontalWrapMode.Overflow;
+            costText.verticalOverflow = VerticalWrapMode.Overflow;
+            if (_costOutlined)
+                return;
+
+            _costOutlined = true;
+            foreach (var old in costText.GetComponents<Shadow>())
+                Destroy(old);
+            foreach (var distance in new[] { new Vector2(2f, -2f), new Vector2(1f, -1f) })
+            {
+                var outline = costText.gameObject.AddComponent<Outline>();
+                outline.effectColor = new Color(0.10f, 0.03f, 0.16f, 1f);
+                outline.effectDistance = distance;
+                outline.useGraphicAlpha = true;
+            }
+        }
+
+        bool _costOutlined;
+
+        internal void ShowKeywords()
+        {
+            var card = CurrentCard;
+            if (card == null || _keywordsHidden || card.DisplayName != null && card.DisplayName.StartsWith("？"))
+                return;
+
+            var text = string.IsNullOrEmpty(_statsBaseLine)
+                ? BattleUiFormatters.BuildCardStatsLinePreview(card)
+                : _statsBaseLine;
+            var entries = CardGlossary.Collect(card, text);
+            // 牌太小看不清描述时，把牌名和效果放在第一条。
+            var visual = _scaleRoot != null ? _scaleRoot : (RectTransform)transform;
+            if (_compact || IsTooSmallToRead())
+                entries.Insert(0, new CardGlossary.Entry(card.DisplayName, text));
+            CardKeywordPanel.Show(this, visual, entries, _inHand && !_compact);
+        }
+
+        internal void HideKeywords() => CardKeywordPanel.Hide(this);
+
+        bool IsTooSmallToRead()
+        {
+            var canvas = GetComponentInParent<Canvas>();
+            if (canvas == null)
+                return false;
+
+            var rootScale = canvas.rootCanvas.transform.lossyScale.y;
+            return rootScale > 0f
+                   && ((RectTransform)transform).rect.height * transform.lossyScale.y / rootScale < 190f;
+        }
+
+        void OnDisable()
+        {
+            HideKeywords();
+            _hovered = false;
+        }
+
         void SyncHoverWithPointer()
         {
             if (!_hovered)
@@ -405,6 +480,7 @@ namespace Grimhand.Presentation.Battle
                 return;
 
             _hovered = false;
+            HideKeywords();
             ApplyVisualState(immediate: true);
             _onHoverExit?.Invoke();
         }
@@ -472,7 +548,7 @@ namespace Grimhand.Presentation.Battle
 
             EnsureScaleRoot();
             RemoveLegacyPortraitHierarchy();
-            CardPortraitLayout.ApplyProfileOverlay(artImage, _scaleRoot, artImage.sprite);
+            CardPortraitLayout.ApplyProfileOverlay(artImage, _scaleRoot, artImage.sprite, _artBehindFrame);
             ApplyCardDrawOrder();
         }
 
@@ -510,10 +586,14 @@ namespace Grimhand.Presentation.Battle
 
             var order = 0;
 
+            // 新卡框的圆窗是镂空的：卡图垫在框下面，正好填满圆窗。
+            if (_artBehindFrame && artImage != null)
+                artImage.transform.SetSiblingIndex(order++);
+
             if (frameImage != null)
                 frameImage.transform.SetSiblingIndex(order++);
 
-            if (artImage != null)
+            if (!_artBehindFrame && artImage != null)
                 artImage.transform.SetSiblingIndex(order++);
 
             if (iconImage != null)
@@ -568,6 +648,13 @@ namespace Grimhand.Presentation.Battle
                 rt.sizeDelta = new Vector2(width, height);
             }
 
+            view._layoutScale = scale / BattleUiLayoutRuntimeFix.HandCardScale;
+            if (view.costText != null)
+                view.StyleCostText();
+            if (view._ownerRibbonText != null)
+                view._ownerRibbonText.fontSize = view.FontSize(NameFontSize);
+            view.EnsureNameLayout();
+            view.EnsureDescriptionLayout();
             view.EnsureScaleRootForLayout();
             ConfigureScaleRoot(view._scaleRoot);
             if (view._scaleRoot != null)
@@ -613,9 +700,6 @@ namespace Grimhand.Presentation.Battle
             if (view.statsText == null)
                 return;
 
-            if (view.nameText != null)
-                view.nameText.fontSize = 13;
-            view.SetDescriptionFont(12);
             view.statsText.lineSpacing = 1f;
         }
 
@@ -627,30 +711,36 @@ namespace Grimhand.Presentation.Battle
 
             view.EnsureLowerPanelLayout();
             if (view.nameText != null)
-                view.nameText.fontSize = 18;
+                view.nameText.fontSize = view.FontSize(NameFontSize);
             if (view.statsText != null)
             {
-                view.SetDescriptionFont(15);
+                view.SetDescriptionFont(DescriptionFontNormal);
                 view.statsText.lineSpacing = 1.05f;
             }
 
             if (view.ownerText != null)
                 view.ownerText.fontSize = 14;
             if (view.costText != null)
-                view.costText.fontSize = 20;
+                view.StyleCostText();
         }
 
         public static void ApplyHandPresentationScaleCentered(CardView view, float scale)
         {
             ApplyHandPresentationScale(view, scale);
             if (view != null && view._scaleRoot != null)
+            {
                 view._scaleRoot.pivot = GridHoverPivot;
+                view._inHand = false;
+            }
+
             CenterInParent(view);
         }
 
         /// <summary>顶部顺序条：隐藏描述/归属，可选隐藏未知意图。</summary>
         public void SetOrderBarPresentation(bool compact, bool hiddenIntent = false)
         {
+            _compact = compact;
+            _keywordsHidden = hiddenIntent;
             if (statsText != null)
                 statsText.gameObject.SetActive(!compact);
 
@@ -835,13 +925,14 @@ namespace Grimhand.Presentation.Battle
             nameText.horizontalOverflow = HorizontalWrapMode.Wrap;
             nameText.verticalOverflow = VerticalWrapMode.Truncate;
             nameText.fontStyle = FontStyle.Bold;
-            nameText.fontSize = NameFontSize;
+            nameText.fontSize = FontSize(NameFontSize);
         }
 
         /// <summary>短描述用大字，长描述自动缩小到框内。</summary>
         void SetDescriptionFont(int size)
         {
-            WrappedTextFitter.Apply(statsText, Mathf.Max(7, size - 5), size + 2);
+            size = FontSize(size);
+            WrappedTextFitter.Apply(statsText, Mathf.Max(7, Mathf.RoundToInt(size * 0.6f)), size + 2);
         }
 
         internal void EnsureDescriptionLayout()
@@ -970,6 +1061,7 @@ namespace Grimhand.Presentation.Battle
 
         public void OnPointerEnter(PointerEventData eventData)
         {
+            ShowKeywords();
             if (_hovered)
                 return;
 
@@ -990,6 +1082,7 @@ namespace Grimhand.Presentation.Battle
 
         public void OnPointerExit(PointerEventData eventData)
         {
+            HideKeywords();
             if (!_hovered)
                 return;
 

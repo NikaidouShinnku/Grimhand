@@ -258,23 +258,12 @@ namespace Grimhand.Presentation.Battle
             if (_plateBg == null)
                 return;
 
-            var plate = _icons != null ? _icons.UiInformationPlate : null;
-            if (plate != null)
-            {
-                _plateBg.sprite = plate;
-                _plateBg.type = Image.Type.Sliced;
-                _plateBg.color = Color.white;
-            }
-            else
-            {
-                _plateBg.sprite = null;
-                _plateBg.color = new Color(0.12f, 0.13f, 0.18f, 0.96f);
-            }
+            UiSkin.ApplyInfoPlate(_plateBg);
         }
 
         static void ConfigureText(Text text, int size, FontStyle style, Color color)
         {
-            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.font = Grimhand.Presentation.UiFonts.Body;
             text.fontSize = size;
             text.fontStyle = style;
             text.color = color;

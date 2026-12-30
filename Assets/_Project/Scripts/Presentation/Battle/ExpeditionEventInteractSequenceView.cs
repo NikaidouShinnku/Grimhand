@@ -1137,7 +1137,7 @@ namespace Grimhand.Presentation.Battle
 
         static void StyleText(Text text, int size, TextAnchor anchor)
         {
-            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.font = Grimhand.Presentation.UiFonts.Body;
             text.fontSize = size;
             text.fontStyle = FontStyle.Bold;
             text.color = Color.white;

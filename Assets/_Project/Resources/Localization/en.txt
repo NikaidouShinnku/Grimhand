@@ -926,15 +926,15 @@ Boss特性	Boss Trait
 鬼灵海盗船长	Phantom Captain
 深渊怪物	Abyss Creature
 王座倾覆	Throne Toppled
-击败第一章的骷髅王。	Defeat the Skeleton King of Chapter 1.
+击败洞窟的骷髅王。	Defeat the Skeleton King in the Cave.
 幽魂落幕	Final Curtain
-击败第一章的幽灵女王。	Defeat the Ghost Queen of Chapter 1.
+击败洞窟的幽灵女王。	Defeat the Ghost Queen in the Cave.
 越狱时刻	Jailbreak
-击败第二章的典狱长。	Defeat the Warden of Chapter 2.
+击败地牢的典狱长。	Defeat the Warden in the Dungeon.
 折断黑刃	Broken Black Blade
-击败第二章的黑暗骑士。	Defeat the Dark Knight of Chapter 2.
+击败地牢的黑暗骑士。	Defeat the Dark Knight in the Dungeon.
 深海弑神	Godslayer of the Deep
-击败第三章的腐化海洋女神。	Defeat the Corrupted Ocean Goddess of Chapter 3.
+击败海渊的腐化海洋女神。	Defeat the Corrupted Ocean Goddess in the Abyss.
 一段旅途	One Journey
 完成一次远征。	Complete an expedition.
 初露锋芒	First Taste of Steel
@@ -2093,7 +2093,7 @@ Boss·腐化海洋女神	Boss · Corrupted Ocean Goddess
 卡牌预制体未就绪，无法展示卡牌。	The card view is not ready.
 遗物（0）	Relics (0)
 暂无遗物数据。	No relic data.
-遗物（{}）— 点击选择成长等级后获取（+0=第1章）	Relics ({}): choose a growth level to gain (+0 = Chapter 1)
+遗物（{}）— 点击选择成长等级后获取（+0=洞窟）	Relics ({}): choose a growth level to gain (+0 = Cave)
 消耗品（0）	Consumables (0)
 暂无消耗品数据。	No consumable data.
 消耗品（{}）— 点击立即获取	Consumables ({}): click to gain
@@ -2280,7 +2280,6 @@ Boss·腐化海洋女神	Boss · Corrupted Ocean Goddess
 敌人：	Enemies: 
 远征地图	Expedition Map
 远征地图 · {} / {} 层	Expedition Map · layer {} / {}
-第 {} 章 · {}	Chapter {} · {}
 点击空白处关闭	Click outside to close
 特殊事件	Special Event
 事件结果	Outcome
@@ -2295,7 +2294,6 @@ Boss·腐化海洋女神	Boss · Corrupted Ocean Goddess
 每场战斗开始随机 1 人 -3% HP	A random 1 hero loses -3% HP at the start of each battle
 下场战斗敌人 +20% 增伤（永久）	Enemies in the next battle: +20% DMG Up (permanent)
 属性奖励	Stat Reward
-第 {} 章 · 第 {} / {} 层	Chapter {} · Layer {} / {}
 第 {} 层 / {} 层	Layer {} / {}
 金币	Gold
 放弃剩余奖励	Give Up the Rest
@@ -2453,10 +2451,6 @@ B · 抑能增伤	B · Restrained Power
 请先过目并收下卡牌，才能离开商店。	Look over and collect your cards before leaving.
 离开商店	Leave Shop
 收下全部	Collect All
-第{}章	Chapter {}
-直接从此章出发：队伍携带先遣补给（经验、金币、遗物与卡包）。	Start here directly: the team brings vanguard supplies (XP, gold, relics and packs).
-击败第{}章首领，可解锁从第{}章直接出发。	Defeat the boss of Chapter {} to start directly from Chapter {}.
-三章已全部解锁，可从任意一章出发。	All three chapters are unlocked. Start from any of them.
 开始远征	Set Out
 未配置	Empty
 初始卡组	Starter deck
@@ -2515,7 +2509,6 @@ B · 抑能增伤	B · Restrained Power
 第 {} 层 · {}	Layer {} · {}
 第{}回合	Turn {}
 第 {} 回合	Turn {}
-第 {} 章	Chapter {}
 敌人：{}	Enemies: {}
 造成{}伤害	Deal {} damage
 造成 {} 伤害	Deal {} damage
@@ -2657,3 +2650,16 @@ C / {}：{}	C / {}: {}
 伤害提高60%	60% more damage
 护甲提高60%	60% more Block
 角色卡牌	Hero Cards
+回合开始时每层造成2伤害，会先扣除护甲	Deals 2 damage per stack at the start of the turn. Block absorbs it first.
+全体	All
+选择目标	Pick target
+携带卡牌	Carried Cards
+未携带收藏卡牌，以初始卡组出征	No collection cards carried. Setting out with starter decks.
+裂斧的专属资源，上限4点；从第2回合起，每回合开始时流失1点	Riftaxe's own resource, up to 4. From turn 2 on, 1 is lost at the start of each turn.
+每回合开始时受到伤害，期间可能无法出牌	Takes damage at the start of each turn and may be unable to play cards.
+每层使角色增加1点SPD	Each stack gives the unit +1 SPD.
+每层提供15%减伤和10%增伤；层数叠满后全部消耗并转为退潮	Each stack gives 15% damage reduction and 10% more damage. At full stacks all are spent and turn into Ebbing Tide.
+按概率完全躲开一次攻击	Has a chance to fully avoid an attack.
+无视护甲、减伤和易伤，直接扣除生命	Ignores Block, damage reduction and Vulnerable, and takes HP directly.
+复活	Revive
+HP归零时恢复25%HP，每场限1次	Restores 25% HP on reaching 0 HP. Once per battle.

@@ -85,7 +85,6 @@ namespace Grimhand.Persistence
             dto.achievementIds = ToIdArray(profile.Achievements?.Unlocked);
             dto.completedEngravings = profile.Achievements?.CompletedEngravings ?? 0;
             dto.achievementSteamAccountId = profile.Achievements?.SteamAccountId ?? "";
-            dto.highestChapterUnlocked = profile.Meta?.HighestChapterUnlocked ?? 1;
 
             return dto;
         }
@@ -234,9 +233,6 @@ namespace Grimhand.Persistence
             // collection, currencies, party, progress and active run stay intact.
             profile.Meta.BerserkerUnlocked = dto.saveVersion < 7 || dto.berserkerUnlocked;
             profile.Meta.LichUnlocked = dto.saveVersion < 7 || dto.lichUnlocked;
-            profile.Meta.HighestChapterUnlocked = dto.saveVersion >= 9
-                ? Math.Max(1, Math.Min(ExpeditionRegionRules.ChapterCount, dto.highestChapterUnlocked))
-                : InferHighestChapterFromAchievements(profile.Achievements);
             if(dto.saveVersion<7)
             {
                 profile.Meta.GetOrCreate(TalentCatalog.BerserkerId);
@@ -244,21 +240,6 @@ namespace Grimhand.Persistence
             }
 
             return profile;
-        }
-
-        /// <summary>旧档没有章节字段：打过第一、二章 Boss 的玩家直接保留进度。</summary>
-        static int InferHighestChapterFromAchievements(AchievementProgressState achievements)
-        {
-            var unlocked = achievements?.Unlocked;
-            if (unlocked == null)
-                return 1;
-
-            if (unlocked.Contains("ACH_DEFEAT_WARDEN") || unlocked.Contains("ACH_DEFEAT_DARK_KNIGHT"))
-                return 3;
-
-            return unlocked.Contains("ACH_DEFEAT_SKELETON_KING") || unlocked.Contains("ACH_DEFEAT_GHOST_QUEEN")
-                ? 2
-                : 1;
         }
 
         static bool[] ToEngravedFlagsArray(CampCollectionState collection)

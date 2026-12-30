@@ -54,7 +54,7 @@ namespace Grimhand.Presentation.Battle
                 textRt.offsetMax = new Vector2(-UiInfoPlateMetrics.PadX, -UiInfoPlateMetrics.PadY);
 
                 _bodyText = textGo.GetComponent<Text>();
-                _bodyText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                _bodyText.font = Grimhand.Presentation.UiFonts.Body;
                 _bodyText.fontSize = FontSize;
                 _bodyText.fontStyle = FontStyle.Normal;
                 _bodyText.color = Color.white;
@@ -102,7 +102,7 @@ namespace Grimhand.Presentation.Battle
             labelRt.sizeDelta = new Vector2(72f, 18f);
 
             _expLabel = labelGo.GetComponent<Text>();
-            _expLabel.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            _expLabel.font = Grimhand.Presentation.UiFonts.Body;
             _expLabel.fontSize = FontSize;
             _expLabel.fontStyle = FontStyle.Bold;
             _expLabel.color = Color.white;
@@ -152,7 +152,7 @@ namespace Grimhand.Presentation.Battle
             textRt.offsetMax = new Vector2(-UiInfoPlateMetrics.PadX, -UiInfoPlateMetrics.PadY);
 
             _statusText = textGo.GetComponent<Text>();
-            _statusText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            _statusText.font = Grimhand.Presentation.UiFonts.Body;
             _statusText.fontSize = FontSize;
             _statusText.fontStyle = FontStyle.Normal;
             _statusText.color = new Color(0.92f, 0.95f, 1f, 1f);
@@ -374,14 +374,7 @@ namespace Grimhand.Presentation.Battle
             if (image == null)
                 return;
 
-            var plate = icons != null ? icons.UiInformationPlate : null;
-            if (plate != null)
-            {
-                image.sprite = plate;
-                image.type = Image.Type.Simple;
-                image.preserveAspect = false;
-                image.color = Color.white;
-            }
+            UiSkin.ApplyInfoPlate(image);
 
             foreach (var fx in target.GetComponents<Outline>())
                 Destroy(fx);

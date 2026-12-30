@@ -191,7 +191,7 @@ namespace Grimhand.Presentation.Battle
             titleRt.offsetMin = new Vector2(28f, -4f);
             titleRt.offsetMax = new Vector2(-12f, -8f);
             var title = titleTextGo.GetComponent<Text>();
-            title.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            title.font = Grimhand.Presentation.UiFonts.Body;
             title.fontSize = 20;
             title.fontStyle = FontStyle.Bold;
             title.alignment = TextAnchor.MiddleLeft;
@@ -244,7 +244,7 @@ namespace Grimhand.Presentation.Battle
             bodyRt.sizeDelta = new Vector2(-16f, 0f);
 
             _bodyText = bodyGo.GetComponent<Text>();
-            _bodyText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            _bodyText.font = Grimhand.Presentation.UiFonts.Body;
             _bodyText.fontSize = 16;
             _bodyText.fontStyle = FontStyle.Normal;
             _bodyText.alignment = TextAnchor.UpperLeft;

@@ -383,7 +383,7 @@ namespace Grimhand.Presentation.Battle
                     rt.anchoredPosition = new Vector2(0f, -4f);
                     rt.sizeDelta = new Vector2(220f, 36f);
                     _slotGhostLabel = go.GetComponent<Text>();
-                    _slotGhostLabel.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                    _slotGhostLabel.font = Grimhand.Presentation.UiFonts.Body;
                     _slotGhostLabel.fontSize = 18;
                     _slotGhostLabel.fontStyle = FontStyle.Bold;
                     _slotGhostLabel.alignment = TextAnchor.UpperCenter;

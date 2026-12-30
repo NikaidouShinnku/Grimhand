@@ -265,7 +265,7 @@ namespace Grimhand.Presentation.Battle
             var textGo = new GameObject("Value", typeof(RectTransform), typeof(Text));
             textGo.transform.SetParent(root.transform, false);
             var text = textGo.GetComponent<Text>();
-            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.font = Grimhand.Presentation.UiFonts.Body;
             text.fontSize = FontSize;
             text.fontStyle = FontStyle.Bold;
             text.color = Color.white;

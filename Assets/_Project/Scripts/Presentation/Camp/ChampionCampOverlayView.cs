@@ -1025,7 +1025,7 @@ namespace Grimhand.Presentation.Camp
             else
                 swapImg.color = new Color(0.45f, 0.28f, 0.12f, 0.95f);
 
-            var swapLabel = CampUiRuntime.CreateText(swapGo.transform, "换人", 12, FontStyle.Bold, TextAnchor.MiddleCenter);
+            var swapLabel = CampUiRuntime.CreateText(swapGo.transform, "换人", 16, FontStyle.Bold, TextAnchor.MiddleCenter);
             CampUiRuntime.StretchFull(swapLabel.rectTransform);
             swapLabel.color = new Color(0.96f, 0.92f, 0.78f, 1f);
             swapLabel.raycastTarget = false;
@@ -1466,7 +1466,6 @@ namespace Grimhand.Presentation.Camp
                         },
                         null,
                         null);
-                    BindCardTooltip(view.gameObject, preview);
                     if (isStarter)
                         AddStarterBadge(cardHostRt, _targetDeckSlot == slotIndex);
                 }
@@ -1600,7 +1599,6 @@ namespace Grimhand.Presentation.Camp
                     _ => AssignCollectionEntryToFirstEmptySlot(capturedIndex),
                     null,
                     null);
-                BindCardTooltip(view.gameObject, preview);
                 ScrollRectNavigation.WireForwarding(holder, _poolScroll);
 
                 _dynamicObjects.Add(holder);
@@ -1609,19 +1607,6 @@ namespace Grimhand.Presentation.Camp
             LayoutRebuilder.ForceRebuildLayoutImmediate(_poolGrid);
             ScrollRectNavigation.RestoreVertical(_poolScroll, scrollY);
             UpdateHint();
-        }
-
-        void BindCardTooltip(GameObject target, CardInstanceState card)
-        {
-            if (_tooltip == null || target == null || card == null)
-                return;
-
-            var descCard = CardVisualResolver.ResolveForDescription(card, _definitions);
-            var stats = BattleUiFormatters.BuildCardStatsLinePreview(descCard, _definitions);
-            var keywords = BattleUiFormatters.BuildCardKeywordTooltip(null, descCard, _definitions)
-                .Replace("<b>", "").Replace("</b>", "");
-            var body = string.IsNullOrWhiteSpace(keywords) ? stats : $"{stats}\n\n{keywords}";
-            _tooltip.BindHover(target, card.DisplayName, body, showTitle: false);
         }
 
         void AssignCollectionEntryToFirstEmptySlot(int collectionEntryIndex)

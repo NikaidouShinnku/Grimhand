@@ -13,20 +13,18 @@ namespace Grimhand.Presentation.Battle
     {
         const float EntrySpacing = 14f;
         const int TitleFontSize = 16;
-        const int RouteFontSize = 14;
+        const int ChipFontSize = 15;
+        const float ChipDiscSize = 40f;
         const float TitleLabelHeight = 28f;
-        const float RouteLabelHeight = 26f;
+        const float RouteLabelHeight = 34f;
         const float NameGapAboveCard = 2f;
-        const float RouteGapBelowCard = 2f;
+        const float RouteGapBelowCard = 5f;
 
         CardView _cardPrefab;
         CardVisualCatalogSO _catalog;
         CharacterVisualCatalogSO _characterVisuals;
         BattleUiIconCatalogSO _uiIcons;
         Dictionary<string, CardDefinitionSO> _definitions = new();
-        Action<CardInstanceState, RectTransform> _onHoverEnter;
-        Action _onHoverExit;
-
         RectTransform _panel;
         RectTransform _content;
         ScrollRect _scroll;
@@ -38,7 +36,11 @@ namespace Grimhand.Presentation.Battle
             public GameObject Root;
             public CardView Card;
             public Text TitleLabel;
-            public Text RouteLabel;
+            public RectTransform Chip;
+            public Image ChipEdge;
+            public Image ChipDisc;
+            public Image ChipPortrait;
+            public Text ChipLabel;
             public RectTransform Body;
             public Image Plate;
             public Image Flash;
@@ -88,26 +90,14 @@ namespace Grimhand.Presentation.Battle
             CardVisualCatalogSO catalog,
             CharacterVisualCatalogSO characterVisuals,
             BattleUiIconCatalogSO uiIcons,
-            Dictionary<string, CardDefinitionSO> definitions,
-            Action<CardInstanceState, RectTransform> onHoverEnter = null,
-            Action onHoverExit = null)
+            Dictionary<string, CardDefinitionSO> definitions)
         {
             _cardPrefab = cardPrefab;
             _catalog = catalog;
             _characterVisuals = characterVisuals;
             _uiIcons = uiIcons;
             _definitions = definitions ?? new Dictionary<string, CardDefinitionSO>();
-            _onHoverEnter = onHoverEnter;
-            _onHoverExit = onHoverExit;
             EnsureBuilt(chromeRoot);
-        }
-
-        public void SetHoverHandlers(
-            Action<CardInstanceState, RectTransform> onHoverEnter,
-            Action onHoverExit)
-        {
-            _onHoverEnter = onHoverEnter;
-            _onHoverExit = onHoverExit;
         }
 
         public RectTransform PanelRect => _panel;
@@ -139,8 +129,8 @@ namespace Grimhand.Presentation.Battle
                     into.Add(cardRt);
             }
 
-            if (slot.RouteLabel != null)
-                into.Add(slot.RouteLabel.rectTransform);
+            if (slot.Chip != null)
+                into.Add(slot.Chip);
 
             if (into.Count == 0)
             {
@@ -399,9 +389,10 @@ namespace Grimhand.Presentation.Battle
                 bodyRt.anchorMin = bodyRt.anchorMax = bodyRt.pivot = new Vector2(0.5f, 0.5f);
                 bodyRt.sizeDelta = new Vector2(cardWidth + 16f, entryHeight);
 
-                var plate = CreatePlate(bodyRt, "TeamPlate", cardWidth + 10f, cardHeight + 10f);
+                var plate = CreatePlate(bodyRt, "TeamPlate", cardWidth + 14f, cardHeight + 14f);
+                UiSkin.Slice(plate, "card_edge", 2f);
                 var backing = CreatePlate(bodyRt, "Backing", cardWidth, cardHeight);
-                backing.color = new Color(0.10f, 0.08f, 0.09f, 1f);
+                backing.color = new Color(0.07f, 0.055f, 0.07f, 0.92f);
                 var card = Instantiate(_cardPrefab, bodyRt);
                 CardView.ApplyHandPresentationScale(card, BattleUiLayoutRuntimeFix.ActionOrderBarMiniCardScale);
                 CenterCardInEntry(card.transform as RectTransform);
@@ -410,11 +401,6 @@ namespace Grimhand.Presentation.Battle
                 titleGo.transform.SetParent(bodyRt, false);
                 var titleText = ConfigureLabel(titleGo.GetComponent<Text>(), TitleFontSize, TextAnchor.LowerCenter);
                 LayoutTitleAboveCard(titleText, cardWidth, cardHeight);
-
-                var routeGo = new GameObject("Route", typeof(RectTransform), typeof(Text));
-                routeGo.transform.SetParent(bodyRt, false);
-                var routeText = ConfigureLabel(routeGo.GetComponent<Text>(), RouteFontSize, TextAnchor.UpperCenter);
-                LayoutRouteBelowCard(routeText, cardWidth, cardHeight);
 
                 var flash = CreatePlate(bodyRt, "InsertFlash", cardWidth, cardHeight);
                 flash.color = Color.clear;
@@ -437,9 +423,9 @@ namespace Grimhand.Presentation.Battle
                     Group = bodyGo.GetComponent<CanvasGroup>(),
                     Root = entryGo,
                     Card = card,
-                    TitleLabel = titleText,
-                    RouteLabel = routeText
+                    TitleLabel = titleText
                 });
+                BuildChip(_pool[_pool.Count - 1], bodyRt, cardWidth, cardHeight);
             }
         }
 
@@ -474,7 +460,7 @@ namespace Grimhand.Presentation.Battle
             {
                 slot.Card.gameObject.SetActive(false);
                 slot.TitleLabel.text = "";
-                slot.RouteLabel.text = "";
+                slot.Chip.gameObject.SetActive(false);
                 return;
             }
 
@@ -485,13 +471,6 @@ namespace Grimhand.Presentation.Battle
             var title = !string.IsNullOrEmpty(entry.CardTitle)
                 ? entry.CardTitle
                 : (entry.IsHidden ? "?" : card.DisplayName);
-            var route = !string.IsNullOrEmpty(entry.OwnerArrowTarget)
-                ? entry.OwnerArrowTarget
-                : (entry.DisplayName ?? "");
-
-            var hoverEnter = entry.IsHidden ? null : _onHoverEnter;
-            var hoverExit = entry.IsHidden ? null : _onHoverExit;
-
             slot.Card.BindWithCard(
                 card,
                 visual,
@@ -503,18 +482,15 @@ namespace Grimhand.Presentation.Battle
                 _uiIcons,
                 _characterVisuals,
                 onClick: null,
-                onHoverEnter: hoverEnter,
-                onHoverExit: hoverExit);
+                onHoverEnter: null,
+                onHoverExit: null);
             slot.Card.SetOrderBarPresentation(compact: true, hiddenIntent: entry.IsHidden);
-            var arrow = route?.IndexOf('→') ?? -1;
-            if (arrow > 0)
-                slot.Card.SetOwnerName(route.Substring(0, arrow));
+            slot.Card.SetOwnerName(entry.OwnerName);
 
             slot.TitleLabel.text = slot.Triggered ? $"{entry.TriggeredOrderName}·{title}" : title ?? "";
             slot.TitleLabel.color = slot.Triggered ? TriggerColor : Color.white;
-            slot.RouteLabel.text = route ?? "";
+            BindChip(slot, entry.Target, entry.IsGhost);
             LayoutTitleAboveCard(slot.TitleLabel, cardWidth, cardHeight);
-            LayoutRouteBelowCard(slot.RouteLabel, cardWidth, cardHeight);
         }
 
         static void CenterCardInEntry(RectTransform cardRt)
@@ -541,17 +517,54 @@ namespace Grimhand.Presentation.Battle
             rt.sizeDelta = new Vector2(cardWidth + 20f, TitleLabelHeight);
         }
 
-        static void LayoutRouteBelowCard(Text label, float cardWidth, float cardHeight)
+        /// <summary>目标标签：目标的头像 + 名字，边框是目标的识别色。</summary>
+        static void BuildChip(EntrySlot slot, RectTransform body, float cardWidth, float cardHeight)
         {
-            if (label == null)
-                return;
+            var plate = UiSkin.Create("Target", body, "chip");
+            UiSkin.Slice(plate, "chip", 1.5f);
+            slot.Chip = plate.rectTransform;
+            slot.Chip.anchorMin = slot.Chip.anchorMax = new Vector2(0.5f, 0.5f);
+            slot.Chip.pivot = new Vector2(0.5f, 1f);
+            slot.Chip.sizeDelta = new Vector2(cardWidth + 8f, RouteLabelHeight);
+            slot.Chip.anchoredPosition = new Vector2(0f, -cardHeight * 0.5f - RouteGapBelowCard);
 
-            var rt = label.rectTransform;
-            rt.anchorMin = new Vector2(0.5f, 0.5f);
-            rt.anchorMax = new Vector2(0.5f, 0.5f);
-            rt.pivot = new Vector2(0.5f, 1f);
-            rt.anchoredPosition = new Vector2(0f, -cardHeight * 0.5f - RouteGapBelowCard);
-            rt.sizeDelta = new Vector2(cardWidth + 28f, RouteLabelHeight);
+            slot.ChipEdge = UiSkin.Create("Edge", plate.transform, "chip_edge");
+            UiSkin.Slice(slot.ChipEdge, "chip_edge", 1.5f);
+            StretchFull(slot.ChipEdge.rectTransform, 0f, 0f, 0f, 0f);
+
+            slot.ChipDisc = UiSkin.Create("Disc", plate.transform, "chip");
+            slot.ChipDisc.sprite = CharacterIdentity.Disc;
+            var discRt = slot.ChipDisc.rectTransform;
+            discRt.anchorMin = discRt.anchorMax = new Vector2(0f, 0.5f);
+            discRt.pivot = new Vector2(0.5f, 0.5f);
+            discRt.sizeDelta = new Vector2(ChipDiscSize, ChipDiscSize);
+            discRt.anchoredPosition = new Vector2(ChipDiscSize * 0.42f, 0f);
+            slot.ChipPortrait = UiSkin.Create("Portrait", discRt, "chip");
+            slot.ChipPortrait.preserveAspect = true;
+            StretchFull(slot.ChipPortrait.rectTransform, 4f, 4f, -4f, -4f);
+
+            var textGo = new GameObject("Name", typeof(RectTransform), typeof(Text));
+            textGo.transform.SetParent(plate.transform, false);
+            slot.ChipLabel = ConfigureLabel(textGo.GetComponent<Text>(), ChipFontSize, TextAnchor.MiddleCenter);
+        }
+
+        void BindChip(EntrySlot slot, ActionOrderTarget target, bool isGhost)
+        {
+            slot.Chip.gameObject.SetActive(true);
+            var isUnit = target.Kind is ActionOrderTargetKind.Unit or ActionOrderTargetKind.Self;
+            var portrait = isUnit ? _characterVisuals?.GetCardPortrait(target.CharacterDefinitionId) : null;
+            var color = isUnit
+                ? CharacterIdentity.ColorOf(target.CharacterDefinitionId)
+                : target.Kind == ActionOrderTargetKind.AllFoes
+                    ? new Color(0.86f, 0.52f, 0.20f, 1f)
+                    : isGhost ? TriggerColor : new Color(0.42f, 0.38f, 0.42f, 1f);
+            slot.ChipDisc.gameObject.SetActive(portrait != null);
+            slot.ChipDisc.color = color;
+            slot.ChipPortrait.sprite = portrait;
+            slot.ChipEdge.color = color;
+            slot.ChipLabel.text = target.Name ?? "";
+            slot.ChipLabel.color = target.Kind == ActionOrderTargetKind.Unknown && isGhost ? TriggerColor : UiSkin.Cream;
+            StretchFull(slot.ChipLabel.rectTransform, portrait != null ? ChipDiscSize * 0.86f : 6f, 2f, -5f, -2f);
         }
 
         static Text ConfigureLabel(Text text, int fontSize, TextAnchor alignment)
@@ -559,7 +572,7 @@ namespace Grimhand.Presentation.Battle
             if (text == null)
                 return null;
 
-            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.font = Grimhand.Presentation.UiFonts.Body;
             text.fontSize = fontSize;
             text.fontStyle = FontStyle.Bold;
             text.alignment = alignment;

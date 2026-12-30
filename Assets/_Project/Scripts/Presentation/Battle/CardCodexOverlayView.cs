@@ -26,7 +26,7 @@ namespace Grimhand.Presentation.Battle
         const int ConsumableColumns = 5;
         const float ConsumablePlateW = 168f;
         const float ConsumablePlateH = 182f;
-        /// <summary>遗物成长可选上限（+0=第1章，+1=第2章…）。</summary>
+        /// <summary>遗物成长可选上限（+0=洞窟，+1=地牢…）。</summary>
         const int MaxRelicGrowthTierPicker = 10;
 
         CardView _cardPrefab;
@@ -436,7 +436,7 @@ namespace Grimhand.Presentation.Battle
                 return string.CompareOrdinal(a.DisplayName, b.DisplayName);
             });
 
-            AddCategoryHeader($"遗物（{relics.Count}）— 点击选择成长等级后获取（+0=第1章）");
+            AddCategoryHeader($"遗物（{relics.Count}）— 点击选择成长等级后获取（+0=洞窟）");
             var grid = CreateRelicGrid(_content);
 
             foreach (var relic in relics)
@@ -1021,12 +1021,9 @@ namespace Grimhand.Presentation.Battle
 
             var descCard = CardVisualResolver.ResolveForDescription(card, _definitions);
             var stats = BattleUiFormatters.BuildCardStatsLinePreview(descCard, _definitions);
-            var keywords = BattleUiFormatters.BuildCardKeywordTooltip(null, descCard, _definitions);
             var maxLevel = CardUpgradeRules.GetMaxLevel(card.DisplayName);
             var upgradeHint = maxLevel > 0 ? $"\n可升级 0~{maxLevel}（点选后选择等级）" : "\n不可升级（仅 +0）";
-            var body = string.IsNullOrWhiteSpace(keywords)
-                ? stats + upgradeHint
-                : $"{stats}\n\n{keywords}{upgradeHint}";
+            var body = stats + upgradeHint;
             var costLabel = (card.Keywords != null && card.Keywords.Contains("x_cost")) ? "X" : card.Cost.ToString();
             var header = $"{card.DisplayName}  [{card.DefinitionId}]  费用 {costLabel}";
             _tooltip.BindHover(target, header, body.Replace("<b>", "").Replace("</b>", ""), showTitle: true);
@@ -1034,7 +1031,7 @@ namespace Grimhand.Presentation.Battle
 
         static void StyleText(Text text, int size, TextAnchor anchor)
         {
-            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.font = Grimhand.Presentation.UiFonts.Body;
             text.fontSize = size;
             text.alignment = anchor;
             text.color = Color.white;

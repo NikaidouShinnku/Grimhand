@@ -157,7 +157,8 @@ namespace Grimhand.Presentation.Camp
                 uiIcons,
                 OnMetaSaved,
                 OnOverlayClosed);
-            portalOverlay?.Initialize(charCatalog, uiIcons, BeginExpedition, OnOverlayClosed);
+            portalOverlay?.Initialize(
+                charCatalog, uiIcons, cardPrefab, cardCatalog, _definitions, BeginExpedition, OnOverlayClosed);
             metaShop?.Initialize(
                 expeditionSetup,
                 battleSetup,
@@ -822,7 +823,8 @@ namespace Grimhand.Presentation.Camp
                 return;
             }
 
-            _activeMapStartLayer = portalOverlay?.SelectedStartLayer ?? 1;
+            // 每趟远征都从第 1 层出发，沿同一张图越走越深
+            _activeMapStartLayer = 1;
             battleController.SetCampRoster(_roster);
             battleController.SetCampMeta(_meta);
             ShowBattle();

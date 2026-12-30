@@ -14,11 +14,11 @@ namespace Grimhand.Expedition
     {
         public static readonly IReadOnlyList<AchievementDefinition> All = new AchievementDefinition[]
         {
-            new(1, "ACH_DEFEAT_SKELETON_KING", "王座倾覆", "击败第一章的骷髅王。"),
-            new(2, "ACH_DEFEAT_GHOST_QUEEN", "幽魂落幕", "击败第一章的幽灵女王。"),
-            new(3, "ACH_DEFEAT_WARDEN", "越狱时刻", "击败第二章的典狱长。"),
-            new(4, "ACH_DEFEAT_DARK_KNIGHT", "折断黑刃", "击败第二章的黑暗骑士。"),
-            new(5, "ACH_DEFEAT_OCEAN_GODDESS", "深海弑神", "击败第三章的腐化海洋女神。"),
+            new(1, "ACH_DEFEAT_SKELETON_KING", "王座倾覆", "击败洞窟的骷髅王。"),
+            new(2, "ACH_DEFEAT_GHOST_QUEEN", "幽魂落幕", "击败洞窟的幽灵女王。"),
+            new(3, "ACH_DEFEAT_WARDEN", "越狱时刻", "击败地牢的典狱长。"),
+            new(4, "ACH_DEFEAT_DARK_KNIGHT", "折断黑刃", "击败地牢的黑暗骑士。"),
+            new(5, "ACH_DEFEAT_OCEAN_GODDESS", "深海弑神", "击败海渊的腐化海洋女神。"),
             new(6, "ACH_FINISH_EXPEDITION", "一段旅途", "完成一次远征。"),
             new(7, "ACH_FIRST_VICTORY", "初露锋芒", "首次赢得一场远征战斗。"),
             new(8, "ACH_ELITE_VICTORY", "硬骨头", "赢得一场精英战。"),

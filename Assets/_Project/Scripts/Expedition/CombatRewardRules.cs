@@ -29,19 +29,19 @@ namespace Grimhand.Expedition
         {
             if (isBoss)
             {
-                if (floor >= 60)
+                if (floor >= ExpeditionRegionRules.AbyssBossLayer)
                     return ExpeditionRegion.Abyss;
 
-                if (floor >= 40)
+                if (floor >= ExpeditionRegionRules.DungeonBossLayer)
                     return ExpeditionRegion.Dungeon;
 
                 return ExpeditionRegion.Cave;
             }
 
-            if (floor >= 41)
+            if (floor >= ExpeditionRegionRules.AbyssStartLayer)
                 return ExpeditionRegion.Abyss;
 
-            if (floor >= 21)
+            if (floor >= ExpeditionRegionRules.DungeonStartLayer)
                 return ExpeditionRegion.Dungeon;
 
             return ExpeditionRegion.Cave;
@@ -64,11 +64,11 @@ namespace Grimhand.Expedition
             var regionNormal = ResolveRegion(floor, false);
             return regionNormal switch
             {
-                ExpeditionRegion.Abyss when elite => NormalEliteProfile(36, 46, 38, 45, 50, 50, 100, 50),
+                ExpeditionRegion.Abyss when elite => NormalEliteProfile(36, 46, 38, 45, 100, 50, 100, 50),
                 ExpeditionRegion.Abyss => NormalEliteProfile(24, 30, 28, 35, 10, 20, 100, 20),
-                ExpeditionRegion.Dungeon when elite => NormalEliteProfile(30, 35, 30, 38, 50, 50, 100, 50),
+                ExpeditionRegion.Dungeon when elite => NormalEliteProfile(30, 35, 30, 38, 100, 50, 100, 50),
                 ExpeditionRegion.Dungeon => NormalEliteProfile(17, 22, 20, 25, 10, 20, 100, 20),
-                _ when elite => NormalEliteProfile(18, 25, 20, 28, 50, 50, 100, 50),
+                _ when elite => NormalEliteProfile(18, 25, 20, 28, 100, 50, 100, 50),
                 _ => NormalEliteProfile(10, 13, 15, 20, 10, 20, 100, 20)
             };
         }

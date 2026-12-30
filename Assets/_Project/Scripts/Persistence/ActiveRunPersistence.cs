@@ -26,7 +26,7 @@ namespace Grimhand.Persistence
         public static void Clear(PlayerProfileState profile) => profile.ActiveRun = null;
 
         /// <summary>
-        /// 主菜单放弃未完成远征：结算局外经验（层数×5）并同步尚未入账的局外黄金，然后清除远征存档。
+        /// 主菜单放弃未完成远征：结算局外经验并同步尚未入账的局外黄金，然后清除远征存档。
         /// </summary>
         public static bool TryAbandonAndSettle(
             PlayerProfileState profile,
@@ -59,7 +59,8 @@ namespace Grimhand.Persistence
                 MapStartLayer = mapStartLayer,
                 RunSeed = engine.Config.RunSeed,
                 RngState = engine.RngState,
-                MetaGoldSyncedRunGold = engine.Run.Gold,
+                MetaGoldSyncedRunGold =
+                    DifficultyRules.ScaleCarriedGold(engine.Run.TotalGoldGained, engine.Run.Difficulty),
                 RunJson = ExpeditionRunSaveCodec.Serialize(engine.Run, engine.RngState)
             };
     }

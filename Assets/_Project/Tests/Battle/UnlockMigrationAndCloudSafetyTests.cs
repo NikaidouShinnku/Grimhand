@@ -39,14 +39,14 @@ namespace Grimhand.Battle.Tests
             roundTrip.berserkerUnlocked=dto.berserkerUnlocked;roundTrip.lichUnlocked=dto.lichUnlocked;
             Assert.AreEqual(JsonUtility.ToJson(dto),JsonUtility.ToJson(roundTrip));
         }
-        [TestCase("char_skeleton_king",true,false)]
-        [TestCase("char_ghost_queen",false,true)]
-        [TestCase("char_warden",false,false)]
-        [TestCase(null,false,false)]
-        public void OnlyTheSpecifiedBossUnlocksTheCorrespondingCharacter(string boss,bool berserker,bool lich)
+        [TestCase(4,false,false)]
+        [TestCase(5,true,false)]
+        [TestCase(9,true,false)]
+        [TestCase(10,true,true)]
+        public void ReachingFloorsUnlocksCharactersInOrder(int floor,bool berserker,bool lich)
         {
             var meta=CampMetaState.CreateNewProfile();
-            CharacterUnlockRules.RecordVictory(meta,20,true,false,false,boss);
+            CharacterUnlockRules.RecordFloorReached(meta,floor,false,false);
             Assert.AreEqual(berserker,meta.BerserkerUnlocked);Assert.AreEqual(lich,meta.LichUnlocked);
         }
         [Test] public void NewProfilesStayLockedAcrossRoundTripAndBothFlagsAreSigned()

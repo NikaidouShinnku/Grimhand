@@ -17,7 +17,7 @@ namespace Grimhand.Presentation.Battle
             colors.highlightedColor = new Color(0.92f, 0.92f, 0.95f, 1f);
             colors.pressedColor = new Color(0.52f, 0.52f, 0.56f, 1f);
             colors.selectedColor = Color.white;
-            colors.disabledColor = new Color(0.42f, 0.42f, 0.46f, 0.55f);
+            colors.disabledColor = new Color(0.50f, 0.48f, 0.50f, 0.80f);
             colors.colorMultiplier = 1f;
             colors.fadeDuration = 0.06f;
             button.colors = colors;

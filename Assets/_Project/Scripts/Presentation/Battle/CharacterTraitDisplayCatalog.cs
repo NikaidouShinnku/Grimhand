@@ -34,6 +34,30 @@ namespace Grimhand.Presentation.Battle
             var map = new Dictionary<string, Entry>
             {
                 ["berserker_soul"] = new("狂战之魂", BerserkerSoulRules.Description),
+                [MonsterVariantCatalog.Flame] = new(
+                    "赤焰变种",
+                    "每回合第一次打掉英雄生命时，使其获得1层灼烧（2回合）。"),
+                [MonsterVariantCatalog.Frost] = new(
+                    "寒霜变种",
+                    "每回合第一次打掉英雄生命时，使其获得2层减速（2回合）。"),
+                [MonsterVariantCatalog.Venom] = new(
+                    "剧毒变种",
+                    "死亡时毒雾炸开，所有英雄获得3层中毒（2回合）。"),
+                [MonsterVariantCatalog.Gold] = new(
+                    "黄金变种",
+                    "前3回合内将其击杀，胜利时额外获得20金币。"),
+                [MonsterVariantCatalog.Stone] = new(
+                    "磐石变种",
+                    "每回合第一次受到的伤害减半。"),
+                [MonsterVariantCatalog.Shadow] = new(
+                    "暗影变种",
+                    "同伴全部倒下后，获得40%增伤和3层加速。"),
+                [DifficultyTraitRules.Ambush] = new(
+                    "伏击",
+                    "战斗第一回合速度+3。"),
+                [DifficultyTraitRules.SecondWind] = new(
+                    "首领余烬",
+                    "生命首次低于一半时，清除自身减益并获得护甲。"),
                 [MinionTraitCatalog.SlimeRegen] = new(
                     "黏液再生",
                     "若回合内没受到伤害，在回合开始时回复2HP。"),
@@ -100,7 +124,7 @@ namespace Grimhand.Presentation.Battle
                     "存活时每回合开始将自爆牌加入手牌（不占抽牌上限）。"),
                 [CharacterTraitCatalog.GhostQueenEnrage] = new(
                     "女王之怒",
-                    "首次HP低于120时虚化，并在下回合获得「幽灵女王之怒」。"),
+                    "首次生命低于上限三分之一时虚化，并在下回合获得「幽灵女王之怒」。"),
                 [CharacterTraitCatalog.WardenCageMaster] = new(
                     "典狱长",
                     "开战召唤囚笼；场上无囚笼时永久获得50%增伤。"),

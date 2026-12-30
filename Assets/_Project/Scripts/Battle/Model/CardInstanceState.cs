@@ -14,6 +14,8 @@ namespace Grimhand.Battle.Model
         /// <summary>印刷/创建时费用，用于 UI 费用变色对比。</summary>
         public int BaseCost { get; set; }
         public CardType CardType { get; set; }
+        /// <summary>出牌怪物的变种，只用于显示。</summary>
+        public Grimhand.Battle.Rules.MonsterVariant OwnerVariant { get; set; }
         public bool IsUsable { get; set; } = true;
         /// <summary>Only death pollution is removed by revival; other locks remain intact.</summary>
         public bool DisabledByDeath { get; set; }

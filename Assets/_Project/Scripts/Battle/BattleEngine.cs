@@ -128,6 +128,15 @@ namespace Grimhand.Battle
         }
 
         /// <summary>预览指定我方计划下的完整结算顺序（含应对插队）。</summary>
+        /// <summary>假设再选上这张手牌，行动条会变成什么顺序（不改动当前计划）。</summary>
+        public IReadOnlyList<ResolutionStep> PreviewResolutionStepsWith(int cardInstanceId)
+        {
+            var plan = Draft.CommitToPlan();
+            if (!plan.PlayQueue.Contains(cardInstanceId))
+                plan.PlayQueue.Add(cardInstanceId);
+            return PreviewResolutionSchedule(plan);
+        }
+
         public IReadOnlyList<ResolutionStep> PreviewResolutionSchedule(BattlePlan playerPlan)
         {
             var baseline = SpeedResolver.BuildResolutionOrder(
@@ -214,7 +223,7 @@ namespace Grimhand.Battle
 
             _state.PlayerHand.Remove(card);
 
-            ResolveCardImmediately(owner, card);
+            GuardCard(owner, card, () => ResolveCardImmediately(owner, card));
             Draft.RevalidateAfterQuickStart();
 
             foreach (var c in _state.Combatants)
@@ -438,6 +447,7 @@ namespace Grimhand.Battle
             var baseline = SpeedResolver.BuildResolutionOrder(
                 _state, _state.PlayerPlan, _state.EnemyPlan, _rng);
             var schedule = RespondResolutionPlanner.BuildSchedule(_state, baseline);
+            Guard(() => OrderCardRules.RecordTurnOrder(_state, schedule.ConvertAll(entry => entry.Step)));
 
             foreach (var entry in schedule)
             {
@@ -651,7 +661,13 @@ namespace Grimhand.Battle
             }
         }
 
-        void ResolveStep(ResolutionStep step)
+        void ResolveStep(ResolutionStep step) =>
+            GuardCard(
+                _state.GetCombatant(step.CombatantId),
+                _state.GetCard(step.CardInstanceId),
+                () => ResolveStepCore(step));
+
+        void ResolveStepCore(ResolutionStep step)
         {
             var actor = _state.GetCombatant(step.CombatantId);
             var card = _state.GetCard(step.CardInstanceId);
@@ -813,7 +829,8 @@ namespace Grimhand.Battle
             _state.AchievementTelemetry.BeginCard(actor, card);
             RelicBattleRules.BeginCardResolution(_state, actor, card);
             TalentBattleRules.OnCardAboutToResolve(_state, actor, card, _events);
-            return BerserkerRules.Prepare(_state, actor, card, _events);
+            card = BerserkerRules.Prepare(_state, actor, card, _events);
+            return OrderCardRules.Prepare(_state, actor, card, _events);
         }
 
         void TrySelfDestructAfterCard(CombatantState actor, CardInstanceState card)
@@ -826,16 +843,68 @@ namespace Grimhand.Battle
             SummonRules.SelfDestruct(_state, actor, _events);
         }
 
+        /// <summary>结算出错时的上报口；表现层把它接到日志。引擎自身不依赖 Unity。</summary>
+        public static Action<Exception> ErrorSink { get; set; }
+
+        /// <summary>测试与自动模拟打开后直接抛出，正式游戏保持关闭。</summary>
+        public static bool RethrowErrors { get; set; }
+
+        /// <summary>单条规则出错时跳过它继续结算，不让整场战斗卡死。</summary>
+        static void Guard(Action rule)
+        {
+            try
+            {
+                rule();
+            }
+            catch (Exception e) when (!RethrowErrors)
+            {
+                ErrorSink?.Invoke(e);
+            }
+        }
+
+        /// <summary>单张牌结算出错时：上报、把牌送进弃牌堆、补齐结束事件，后续行动照常进行。</summary>
+        void GuardCard(CombatantState actor, CardInstanceState card, Action resolve)
+        {
+            try
+            {
+                resolve();
+            }
+            catch (Exception e) when (!RethrowErrors)
+            {
+                ErrorSink?.Invoke(e);
+                if (actor == null || card == null)
+                    return;
+
+                Guard(() =>
+                {
+                    var discard = actor.Team == TeamSide.Player ? _state.PlayerDiscardPile : _state.EnemyDiscardPile;
+                    var exhaust = actor.Team == TeamSide.Player ? _state.PlayerExhaustPile : _state.EnemyExhaustPile;
+                    if (!discard.Contains(card) && !exhaust.Contains(card))
+                        DeckRules.MovePlayedCardToDiscard(_state, actor.Team, card, _events);
+                });
+                _events.Add(new BattleEvent(BattleEventKind.CardResolvedEnded, card.DisplayName)
+                {
+                    CombatantId = actor.Id,
+                    CardInstanceId = card.InstanceId
+                });
+                _events.Add(new BattleEvent(BattleEventKind.PortraitIdleRestored, actor.DisplayName)
+                {
+                    CombatantId = actor.Id
+                });
+                Guard(EvaluateOutcome);
+            }
+        }
+
         void ProcessEndOfTurn()
         {
             SetPhase(TurnPhase.EndOfTurn);
 
             ArchiveLastTurnAttackForConsumables();
 
-            MinionTraitRules.PrepareTurnEndArmorRetain(_state);
+            Guard(() => MinionTraitRules.PrepareTurnEndArmorRetain(_state));
 
             // 养精蓄锐等：依赖清甲前的护甲值
-            TalentBattleRules.ProcessEndOfTurnBeforeBlockClear(_state, _events);
+            Guard(() => TalentBattleRules.ProcessEndOfTurnBeforeBlockClear(_state, _events));
 
             foreach (var c in _state.Combatants)
             {
@@ -848,13 +917,13 @@ namespace Grimhand.Battle
             }
 
             DeckRules.DiscardHandAtEndOfTurn(_state, TeamSide.Player, _events);
-            BerserkerRules.AfterDiscard(_state);
+            Guard(() => BerserkerRules.AfterDiscard(_state));
             DeckRules.DiscardHandAtEndOfTurn(_state, TeamSide.Enemy, _events);
 
-            StatusRules.ProcessTurnEndStatuses(_state, _events, _rng);
-            StatusRules.ProcessEndOfTurnDurations(_state, _events);
-            RelicEffectRules.ProcessEndOfTurn(_state, _events);
-            DefenderRespondArmRules.ExpireArmsAtEndOfTurn(_state);
+            Guard(() => StatusRules.ProcessTurnEndStatuses(_state, _events, _rng));
+            Guard(() => StatusRules.ProcessEndOfTurnDurations(_state, _events));
+            Guard(() => RelicEffectRules.ProcessEndOfTurn(_state, _events));
+            Guard(() => DefenderRespondArmRules.ExpireArmsAtEndOfTurn(_state));
             _state.ConsumableDodgeBonusThisTurn = 0f;
             EvaluateOutcome();
             if (_state.Outcome != BattleOutcome.Ongoing)
@@ -871,33 +940,35 @@ namespace Grimhand.Battle
 
         void ProcessDrawPhase()
         {
-            BerserkerSoulRules.ClearTurn(_state);
-            BerserkerRules.TurnStart(_state, _events);
+            Guard(() => BerserkerSoulRules.ClearTurn(_state));
+            Guard(() => BerserkerRules.TurnStart(_state, _events));
             var energyBeforeRegen = _state.EnergyCurrent;
             var isFirstPlayerTurn = _state.IsFirstPlayerTurn;
-            EnergyRules.ApplyTurnStartRegen(_state);
-            StatusRules.ProcessTurnStartStatuses(_state, _events, _rng);
-            RelicEffectRules.ProcessTurnStart(_state, _rng, _events);
-            BossTraitRules.ProcessTurnStart(_state, _events, _rng);
-            MinionTraitRules.ProcessTurnStart(_state, _events);
+            Guard(() => EnergyRules.ApplyTurnStartRegen(_state));
+            Guard(() => StatusRules.ProcessTurnStartStatuses(_state, _events, _rng));
+            Guard(() => RelicEffectRules.ProcessTurnStart(_state, _rng, _events));
+            Guard(() => BossTraitRules.ProcessTurnStart(_state, _events, _rng));
+            Guard(() => MinionTraitRules.ProcessTurnStart(_state, _events));
             // v0.9 腐朽化身：回合开始给所有敌人2层中毒（永久）
-            PassiveCardMechanicsRules.TryTriggerRotAvatarOnTurnStart(_state, _events);
+            Guard(() => PassiveCardMechanicsRules.TryTriggerRotAvatarOnTurnStart(_state, _events));
             // v0.9 毒蛇/巫妖新机制：缠绕/延迟伤害/永恒虚无/祈求远古蛇神
-            V09NewMechanicsRules.ProcessTurnStart(_state, _events, _rng);
-            V091MechanicsRules.ProcessTurnStart(_state, _events, _rng);
+            Guard(() => V09NewMechanicsRules.ProcessTurnStart(_state, _events, _rng));
+            Guard(() => V091MechanicsRules.ProcessTurnStart(_state, _events, _rng));
             // v0.9 天赋：蛇 s1_lv4/s2_lv4、巫妖 s1_lv7 / 封印武装交付
-            TalentBattleRules.ProcessTurnStartV09Talents(
-                _state, _events, energyBeforeRegen, isFirstPlayerTurn);
+            Guard(() => TalentBattleRules.ProcessTurnStartV09Talents(
+                _state, _events, energyBeforeRegen, isFirstPlayerTurn));
             foreach (var combatant in _state.Combatants)
                 AnubisAvatarRules.ProcessTurnStart(combatant);
+            // 久战不决：深渊侵蚀逐回合加重，保证任何战斗都会结束
+            Guard(() => OvertimeRules.ProcessTurnStart(_state, _events, _rng));
             // 持续回合在跳伤/缠绕/延迟伤害之后结算：先生效，再扣减并到期移除
-            StatusRules.ProcessTurnStartDurations(_state, _events);
+            Guard(() => StatusRules.ProcessTurnStartDurations(_state, _events));
             // 蓄能等：持续扣减之后再挂状态，避免当回合立刻少 1 回合
-            V09NewMechanicsRules.ProcessPendingStatusesNextTurn(_state, _events);
+            Guard(() => V09NewMechanicsRules.ProcessPendingStatusesNextTurn(_state, _events));
             // 绝望之魂：战斗中获虚化时延迟到下回合开始回收
-            V09NewMechanicsRules.ProcessPendingDespairSoulRecall(_state, _events);
+            Guard(() => V09NewMechanicsRules.ProcessPendingDespairSoulRecall(_state, _events));
             // 启动状态到期后再发【蛇神的回应】，与禁出牌解除同一拍
-            V09NewMechanicsRules.ProcessSnakeGodResponseHand(_state, _events);
+            Guard(() => V09NewMechanicsRules.ProcessSnakeGodResponseHand(_state, _events));
             EvaluateOutcome();
             if (_state.Outcome != BattleOutcome.Ongoing)
             {
@@ -978,11 +1049,11 @@ namespace Grimhand.Battle
             }
             _state.PendingDrawBatches.Clear();
 
-            TalentBattleRules.ProcessAfterHandDrawn(_state, _rng, _events);
+            Guard(() => TalentBattleRules.ProcessAfterHandDrawn(_state, _rng, _events));
 
             DeckRules.DrawCards(_state, TeamSide.Enemy, _rng, ResolveEnemyDrawCount(), _events);
-            SummonRules.GrantSkullSelfDestructHands(_state, _events);
-            BossBonusHandRules.GrantPendingBonusHands(_state, _events);
+            Guard(() => SummonRules.GrantSkullSelfDestructHands(_state, _events));
+            Guard(() => BossBonusHandRules.GrantPendingBonusHands(_state, _events));
         }
 
         int ResolveEnemyDrawCount()
@@ -1028,15 +1099,20 @@ namespace Grimhand.Battle
             }
             else
             {
-                var enemyTurn = EnemyTurnPlanner.PrepareEnemyTurn(_state, _rng);
+                // 敌方规划出错时按「本回合不行动」处理，玩家仍可继续出牌
                 _state.EnemyPlan.PlayQueue.Clear();
-                _state.EnemyPlan.PlayQueue.AddRange(enemyTurn.Plan.PlayQueue);
-                _state.EnemyPlan.EnergySpent = enemyTurn.Plan.EnergySpent;
+                _state.EnemyPlan.EnergySpent = 0;
                 _state.EnemyIntents.Clear();
-                _state.EnemyIntents.AddRange(enemyTurn.Intents);
+                Guard(() =>
+                {
+                    var enemyTurn = EnemyTurnPlanner.PrepareEnemyTurn(_state, _rng);
+                    _state.EnemyPlan.PlayQueue.AddRange(enemyTurn.Plan.PlayQueue);
+                    _state.EnemyPlan.EnergySpent = enemyTurn.Plan.EnergySpent;
+                    _state.EnemyIntents.AddRange(enemyTurn.Intents);
+                });
             }
 
-            TargetRules.PrerollEnemyAutoTargets(_state, _state.EnemyPlan, _rng);
+            Guard(() => TargetRules.PrerollEnemyAutoTargets(_state, _state.EnemyPlan, _rng));
 
             _state.EnergySpentByCardInstanceId.Clear();
             _state.PlayerPlan.EnergySpentPerCard.Clear();
@@ -1149,7 +1225,9 @@ namespace Grimhand.Battle
                     BaseAttack = cc.BaseAttack,
                     BaseDefense = cc.BaseDefense,
                     Speed = cc.Speed,
-                    EnteredFromExpeditionDeath = cc.EnteredFromExpeditionDeath
+                    EnteredFromExpeditionDeath = cc.EnteredFromExpeditionDeath,
+                    PersistentOutgoingDamageFlatBonus = cc.OutgoingDamageFlatBonus,
+                    PersistentBlockGainFlatBonus = cc.BlockGainFlatBonus
                 };
                 var startHp = cc.StartHp ?? cc.MaxHp;
                 combatant.Hp = System.Math.Max(0, System.Math.Min(startHp, cc.MaxHp));
@@ -1187,6 +1265,8 @@ namespace Grimhand.Battle
                 MinionTraitRules.RefreshLowHpSpeed(_state, combatant);
 
             ApplyBattleStartRelicEffects(config.RunModifiers);
+            MonsterVariantRules.ProcessTurnStart(_state);
+            DifficultyTraitRules.OnBattleStart(_state, _events);
 
             foreach (var combatant in _state.Combatants)
             {
@@ -1310,6 +1390,7 @@ namespace Grimhand.Battle
                 CardType = template.CardType,
                 DisplayName = template.DisplayName,
                 UpgradeLevel = template.UpgradeLevel,
+                OwnerVariant = MonsterVariantCatalog.Of(_state.GetCombatant(ownerCombatantId ?? "")),
                 IsUsable = true
             };
             foreach (var action in template.Actions)

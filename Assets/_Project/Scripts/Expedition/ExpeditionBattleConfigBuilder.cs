@@ -51,6 +51,8 @@ namespace Grimhand.Expedition
                     Xp = cc.Xp,
                     MaxHp = cc.MaxHp,
                     BaseAttack = cc.BaseAttack,
+                    OutgoingDamageFlatBonus = cc.OutgoingDamageFlatBonus,
+                    BlockGainFlatBonus = cc.BlockGainFlatBonus,
                     BaseDefense = cc.BaseDefense,
                     Speed = cc.Speed,
                     StartHp = cc.StartHp,
@@ -91,6 +93,8 @@ namespace Grimhand.Expedition
                 Xp = cc.Xp,
                 MaxHp = cc.MaxHp,
                 BaseAttack = cc.BaseAttack,
+                OutgoingDamageFlatBonus = cc.OutgoingDamageFlatBonus,
+                BlockGainFlatBonus = cc.BlockGainFlatBonus,
                 BaseDefense = cc.BaseDefense,
                 Speed = cc.Speed,
                 StartHp = cc.StartHp,
@@ -159,7 +163,9 @@ namespace Grimhand.Expedition
                 runWideBonusCards);
 
             if (!encounterTemplate.SkipFloorScaling)
-                ApplyEnemyFloorScaling(config, floor, battleSeed);
+                ApplyEnemyFloorScaling(config, floor, battleSeed, isBossBattle, linearGrowth: true);
+            else if (isBossBattle)
+                ApplyEnemyFloorScaling(config, floor, battleSeed, true, linearGrowth: false);
 
             // 层数缩放只应作用于敌人；再次刷新玩家数值以防模板被误改。
             ApplyPlayerPartyProgress(
@@ -285,19 +291,21 @@ namespace Grimhand.Expedition
             }
         }
 
-        static void ApplyEnemyFloorScaling(BattleConfig config, int floor, int battleSeed)
+        static void ApplyEnemyFloorScaling(
+            BattleConfig config, int floor, int battleSeed, bool isBossBattle, bool linearGrowth)
         {
-            if (floor <= 1)
-                return;
-
             var rng = new Core.BattleRng(battleSeed ^ unchecked((int)0xE11E0001));
             foreach (var cc in config.Combatants)
             {
                 if (cc.Team != TeamSide.Enemy)
                     continue;
 
-                EnemyFloorScaling.Apply(cc, floor, rng);
+                EnemyFloorScaling.Apply(cc, floor, rng, isBossBattle, linearGrowth);
             }
+
+            // 战斗中召唤出来的随从沿用同一套系数，否则 Boss 减弱而随从不变。
+            foreach (var summon in config.SummonTemplates.Values)
+                EnemyFloorScaling.Apply(summon, floor, rng, isBossBattle, linearGrowth);
         }
 
         static void ApplyMemberDeckFromSnapshot(
@@ -451,6 +459,9 @@ namespace Grimhand.Expedition
             var stats = CharacterProgression.GetStatsForCharacter(member.CharacterDefinitionId, cc.Level);
             cc.MaxHp = System.Math.Max(1, member.MaxHp > 0 ? member.MaxHp : stats.MaxHp);
             cc.BaseAttack = member.PersonalAttackBonus;
+            cc.OutgoingDamageFlatBonus =
+                member.PersonalAttackBonus + CharacterProgression.GetLevelDamageBonus(cc.Level);
+            cc.BlockGainFlatBonus = CharacterProgression.GetLevelBlockBonus(cc.Level);
             cc.BaseDefense = 0;
             cc.Speed = stats.Speed + member.PersonalSpeedBonus;
         }

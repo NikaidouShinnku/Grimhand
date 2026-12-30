@@ -25,7 +25,7 @@ namespace Grimhand.Tests.Battle
             var foundOgre = false;
             for (var i = 0; i < 50; i++)
             {
-                var id = MonsterEncounterCatalog.Roll(15, isElite: true, rng);
+                var id = MonsterEncounterCatalog.Roll(12, isElite: true, rng);
                 if (id == MonsterEncounterCatalog.EliteOgreSolo)
                     foundOgre = true;
             }
@@ -48,32 +48,33 @@ namespace Grimhand.Tests.Battle
         public void Roll_AbyssEncounterAtLayer45()
         {
             var rng = new BattleRng(11);
-            var id = MonsterEncounterCatalog.Roll(45, isElite: false, rng);
+            var id = MonsterEncounterCatalog.Roll(40, isElite: false, rng);
             var def = MonsterEncounterCatalog.GetById(id);
             Assert.NotNull(def);
-            Assert.GreaterOrEqual(def.MinFloor, ExpeditionRegionRules.AbyssStartLayer);
-            Assert.LessOrEqual(def.MinFloor, 45);
-            Assert.GreaterOrEqual(def.MaxFloor, 45);
+            var threat = ExpeditionRegionRules.ToThreatFloor(40);
+            Assert.GreaterOrEqual(def.MinFloor, ExpeditionRegionRules.ToThreatFloor(ExpeditionRegionRules.AbyssStartLayer));
+            Assert.LessOrEqual(def.MinFloor, threat);
+            Assert.GreaterOrEqual(def.MaxFloor, threat);
         }
 
         [Test]
-        public void ApplyMapStartLayer_AbyssUsesSixtyLayers()
+        public void ApplyMapStartLayer_AbyssUsesFullMap()
         {
             var config = new Grimhand.Expedition.Model.ExpeditionConfig();
             ExpeditionRegionRules.ApplyMapStartLayer(config, 41);
-            Assert.AreEqual(60, config.ChapterLayerCount);
-            Assert.AreEqual(59, config.TargetBattleCount);
-            Assert.AreEqual(41, config.MapStartLayer);
+            Assert.AreEqual(45, config.ChapterLayerCount);
+            Assert.AreEqual(44, config.TargetBattleCount);
+            Assert.AreEqual(31, config.MapStartLayer);
         }
 
         [Test]
-        public void ApplyMapStartLayer_DungeonUsesSixtyLayersWithDemoStart()
+        public void ApplyMapStartLayer_DungeonUsesFullMap()
         {
             var config = new Grimhand.Expedition.Model.ExpeditionConfig();
             ExpeditionRegionRules.ApplyMapStartLayer(config, 21);
-            Assert.AreEqual(60, config.ChapterLayerCount);
-            Assert.AreEqual(59, config.TargetBattleCount);
-            Assert.AreEqual(21, config.MapStartLayer);
+            Assert.AreEqual(45, config.ChapterLayerCount);
+            Assert.AreEqual(44, config.TargetBattleCount);
+            Assert.AreEqual(16, config.MapStartLayer);
         }
     }
 }

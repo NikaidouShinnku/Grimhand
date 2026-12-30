@@ -320,14 +320,14 @@ namespace Grimhand.Presentation.Camp
 
         void BuildEffectsBlock()
         {
-            _effect1Text = CampUiRuntime.CreateText(_overlayRoot, "", 14, FontStyle.Normal, TextAnchor.UpperLeft);
+            _effect1Text = CampUiRuntime.CreateText(_overlayRoot, "", 18, FontStyle.Normal, TextAnchor.UpperLeft);
             SetZone(_effect1Text.rectTransform, ZoneEffect1);
             _effect1Text.color = BodyText;
             _effect1Text.horizontalOverflow = HorizontalWrapMode.Wrap;
             _effect1Text.verticalOverflow = VerticalWrapMode.Truncate;
             _effect1Text.raycastTarget = false;
 
-            _effect2Text = CampUiRuntime.CreateText(_overlayRoot, "", 14, FontStyle.Normal, TextAnchor.UpperLeft);
+            _effect2Text = CampUiRuntime.CreateText(_overlayRoot, "", 18, FontStyle.Normal, TextAnchor.UpperLeft);
             SetZone(_effect2Text.rectTransform, ZoneEffect2);
             _effect2Text.color = BodyText;
             _effect2Text.horizontalOverflow = HorizontalWrapMode.Wrap;
@@ -349,19 +349,9 @@ namespace Grimhand.Presentation.Camp
             var tooltipGroup = _tooltipPanel.AddComponent<CanvasGroup>();
             tooltipGroup.blocksRaycasts = false;
             tooltipGroup.interactable = false;
-            if (_uiIcons != null && _uiIcons.UiInformationPlate != null)
-            {
-                tipImg.sprite = _uiIcons.UiInformationPlate;
-                tipImg.type = Image.Type.Simple;
-                tipImg.preserveAspect = false;
-                tipImg.color = Color.white;
-            }
-            else
-            {
-                tipImg.color = new Color(0.08f, 0.1f, 0.14f, 0.98f);
-            }
+            UiSkin.ApplyInfoPlate(tipImg);
 
-            _tooltipTitle = CampUiRuntime.CreateText(_tooltipPanel.transform, "", 16, FontStyle.Bold,
+            _tooltipTitle = CampUiRuntime.CreateText(_tooltipPanel.transform, "", 19, FontStyle.Bold,
                 TextAnchor.UpperLeft);
             _tooltipTitle.rectTransform.anchorMin = new Vector2(0f, 1f);
             _tooltipTitle.rectTransform.anchorMax = new Vector2(1f, 1f);
@@ -369,7 +359,7 @@ namespace Grimhand.Presentation.Camp
             _tooltipTitle.rectTransform.offsetMax = new Vector2(-32f, -16f);
             _tooltipTitle.color = TitleGold;
 
-            _tooltipBody = CampUiRuntime.CreateText(_tooltipPanel.transform, "", 14, FontStyle.Normal,
+            _tooltipBody = CampUiRuntime.CreateText(_tooltipPanel.transform, "", 17, FontStyle.Normal,
                 TextAnchor.UpperLeft);
             _tooltipBody.rectTransform.anchorMin = Vector2.zero;
             _tooltipBody.rectTransform.anchorMax = Vector2.one;
@@ -563,10 +553,9 @@ namespace Grimhand.Presentation.Camp
                     var lockImg = CampUiRuntime.CreateImage("Lock", iconGo.transform, new Color(0f, 0f, 0f, 0.55f));
                     CampUiRuntime.StretchFull(lockImg.rectTransform);
                     lockImg.raycastTarget = false;
-                    var lockText = CampUiRuntime.CreateText(lockImg.transform, "锁", 14, FontStyle.Bold,
-                        TextAnchor.MiddleCenter);
-                    CampUiRuntime.StretchFull(lockText.rectTransform);
-                    lockText.raycastTarget = false;
+                    var lockIcon = UiSkin.Create("Icon", lockImg.transform, "lock");
+                    lockIcon.preserveAspect = true;
+                    CampUiRuntime.SetAnchored(lockIcon.rectTransform, 0.27f, 0.24f, 0.73f, 0.76f);
                 }
 
                 var name = CampUiRuntime.CreateText(row.transform, talent.ShortTitle, 19, FontStyle.Bold,

@@ -63,13 +63,26 @@ namespace Grimhand.Presentation.Battle
 
             // 巨翼蝙蝠首击闪避改由脚标 evade + 50% 展示，不再叠立绘旁红字
 
+            switch (MonsterVariantCatalog.Of(combatant))
+            {
+                case MonsterVariant.Stone when combatant.VariantHitPending:
+                    lines.Add("首次受伤减半");
+                    break;
+                case MonsterVariant.Shadow when combatant.VariantEnraged:
+                    lines.Add("落单狂暴");
+                    break;
+                case MonsterVariant.Gold when combatant.BountyTurnsLeft > 0:
+                    lines.Add($"赏金剩 {combatant.BountyTurnsLeft} 回合");
+                    break;
+            }
+
             if (HasTrait(combatant, MinionTraitCatalog.SkeletonCardDef)
                 || HasTrait(combatant, MinionTraitCatalog.SkeletonEliteCardStats))
             {
                 var n = combatant.CardsResolvedCount;
                 var mod = n % MinionTraitCatalog.CardsPerStatBonus;
                 var need = mod == 0 ? MinionTraitCatalog.CardsPerStatBonus : MinionTraitCatalog.CardsPerStatBonus - mod;
-                lines.Add($"出牌 {n}（再{need}张触发）");
+                lines.Add($"再出 {need} 张牌强化");
             }
 
             if (HasTrait(combatant, MinionTraitCatalog.PhantomCaptainFrenzy)

@@ -234,7 +234,7 @@ namespace Grimhand.Presentation.Battle
                 textRt.anchoredPosition = new Vector2(IconSize + 2f, 0f);
                 textRt.sizeDelta = new Vector2(24f, IconSize);
                 var text = textGo.GetComponent<Text>();
-                text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                text.font = Grimhand.Presentation.UiFonts.Body;
                 text.fontSize = (int)StackFontSize;
                 text.fontStyle = FontStyle.Bold;
                 text.alignment = TextAnchor.MiddleLeft;

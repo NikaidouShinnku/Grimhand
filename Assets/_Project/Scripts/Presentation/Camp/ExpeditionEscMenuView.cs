@@ -10,16 +10,13 @@ namespace Grimhand.Presentation.Camp
     [DisallowMultipleComponent]
     public sealed class ExpeditionEscMenuView : MonoBehaviour
     {
-        const float PrimaryButtonTargetWidth = 420f;
-        const float ButtonSpacing = 10f;
-
         [SerializeField] BattleUiIconCatalogSO uiIcons;
 
         bool _built;
         RectTransform _root;
         Image _backgroundImage;
         CampConfirmPromptView _forfeitConfirm;
-        Button _forfeitButton;
+        MenuPlateButton _forfeitButton;
         Action _onReturnToGame;
         Action _onSettings;
         Action _onForfeitConfirmed;
@@ -130,34 +127,12 @@ namespace Grimhand.Presentation.Camp
             CampUiRuntime.StretchFull(dim.rectTransform);
             dim.raycastTarget = true;
 
-            var sprites = ResolveMenuSprites();
-            var primaryWidth = sprites[0] != null ? sprites[0].rect.width : 178f;
-
-            var buttonColumn = CampUiRuntime.CreateRect("MenuButtons", _root).GetComponent<RectTransform>();
-            buttonColumn.anchorMin = new Vector2(0.5f, 0.5f);
-            buttonColumn.anchorMax = new Vector2(0.5f, 0.5f);
-            buttonColumn.pivot = new Vector2(0.5f, 0.5f);
-            buttonColumn.anchoredPosition = Vector2.zero;
-
-            var layout = buttonColumn.gameObject.AddComponent<VerticalLayoutGroup>();
-            layout.spacing = ButtonSpacing;
-            layout.childAlignment = TextAnchor.MiddleCenter;
-            layout.childControlWidth = false;
-            layout.childControlHeight = false;
-            layout.childForceExpandWidth = false;
-            layout.childForceExpandHeight = false;
-
-            CreateSpriteButton(buttonColumn, sprites[0], primaryWidth, () =>
-            {
-                // 先恢复战斗 HUD，再关菜单，避免出现空战场
-                _onReturnToGame?.Invoke();
-            });
-            CreateSpriteButton(buttonColumn, sprites[1], primaryWidth, () => _onSettings?.Invoke());
-            _forfeitButton = CreateSpriteButton(buttonColumn, sprites[2], primaryWidth, ShowForfeitConfirm);
-            CreateSpriteButton(buttonColumn, sprites[3], primaryWidth, () => _onQuit?.Invoke());
-
-            LayoutRebuilder.ForceRebuildLayoutImmediate(buttonColumn);
-            buttonColumn.sizeDelta = new Vector2(buttonColumn.sizeDelta.x, layout.preferredHeight);
+            var column = MenuPlateButton.CreateColumn(_root, new Vector2(0.5f, 0.5f), 4);
+            // 先恢复战斗 HUD，再关菜单，避免出现空战场
+            MenuPlateButton.Create(column, "btn_gold_wide", "返回游戏", () => _onReturnToGame?.Invoke());
+            MenuPlateButton.Create(column, "btn_steel_wide", "设置", () => _onSettings?.Invoke());
+            _forfeitButton = MenuPlateButton.Create(column, "btn_steel_wide", "放弃远征", ShowForfeitConfirm);
+            MenuPlateButton.Create(column, "btn_ember_wide", "退出游戏", () => _onQuit?.Invoke());
 
             BuildForfeitConfirm();
             _root.gameObject.SetActive(false);
@@ -170,7 +145,7 @@ namespace Grimhand.Presentation.Camp
 
         void ShowForfeitConfirm()
         {
-            if (_forfeitButton != null && !_forfeitButton.interactable)
+            if (_forfeitButton != null && !_forfeitButton.Interactable)
                 return;
 
             if (_forfeitConfirm == null)
@@ -178,7 +153,7 @@ namespace Grimhand.Presentation.Camp
 
             _forfeitConfirm.Show(
                 "放弃当前远征？",
-                "放弃后将按攻略层数结算局外经验（×5），并同步尚未入账的局外金币。\n当前远征进度将丢失，无法继续本局。",
+                "经验按已攻略的层数结算，\n金币全部带回营地。\n本次远征到此结束。",
                 "取消",
                 "确认放弃",
                 onCancel: null,
@@ -194,7 +169,7 @@ namespace Grimhand.Presentation.Camp
             if (_forfeitButton == null)
                 return;
 
-            _forfeitButton.interactable = enabled;
+            _forfeitButton.Interactable = enabled;
             if (!enabled)
                 HideForfeitConfirm();
         }
@@ -209,50 +184,6 @@ namespace Grimhand.Presentation.Camp
                     break;
                 t = t.parent;
             }
-        }
-
-        Sprite[] ResolveMenuSprites()
-        {
-            if (uiIcons?.EscMenuButtons != null && uiIcons.EscMenuButtons.Length >= 4)
-                return uiIcons.EscMenuButtons;
-
-            Debug.LogWarning("[EscMenu] 未绑定 EscMenuButtons。请执行 Grimhand → Content → Refresh UI Visual Catalogs。");
-            return new Sprite[4];
-        }
-
-        static Button CreateSpriteButton(Transform parent, Sprite sprite, float primarySpriteWidth, Action onClick)
-        {
-            var img = CampUiRuntime.CreateImage(sprite != null ? sprite.name : "EscMenuButton", parent, Color.white);
-            img.sprite = sprite;
-            img.preserveAspect = true;
-            img.type = Image.Type.Simple;
-            img.raycastTarget = true;
-
-            var width = sprite != null
-                ? PrimaryButtonTargetWidth * (sprite.rect.width / primarySpriteWidth)
-                : PrimaryButtonTargetWidth;
-            var height = sprite != null
-                ? width * (sprite.rect.height / sprite.rect.width)
-                : 52f;
-
-            var rt = img.rectTransform;
-            rt.sizeDelta = new Vector2(width, height);
-
-            var layoutElement = img.gameObject.AddComponent<LayoutElement>();
-            layoutElement.preferredWidth = width;
-            layoutElement.preferredHeight = height;
-
-            var btn = img.gameObject.AddComponent<Button>();
-            btn.targetGraphic = img;
-            var colors = btn.colors;
-            colors.normalColor = Color.white;
-            colors.highlightedColor = new Color(1.08f, 1.08f, 1.08f, 1f);
-            colors.pressedColor = new Color(0.82f, 0.82f, 0.82f, 1f);
-            colors.disabledColor = new Color(0.42f, 0.42f, 0.42f, 0.65f);
-            btn.colors = colors;
-            btn.onClick.AddListener(() => onClick?.Invoke());
-            UiAudioHooks.WireButton(btn, menuStyle: true);
-            return btn;
         }
     }
 }

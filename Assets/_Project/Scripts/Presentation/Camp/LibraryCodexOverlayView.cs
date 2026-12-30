@@ -70,7 +70,7 @@ namespace Grimhand.Presentation.Camp
         static readonly string[] TabLabels =
         {
             "玩家角色",
-            "卡牌",
+            "角色卡牌",
             "敌方角色",
             "敌方卡牌",
             "遗物"
@@ -914,15 +914,8 @@ namespace Grimhand.Presentation.Camp
                 canvasGroup.blocksRaycasts = true;
             }
 
-            if (unlocked)
-            {
-                var body = ResolveCardDescription(def);
-                _tooltip?.BindHover(view.gameObject, def.DisplayName, body, showTitle: false);
-            }
-            else
-            {
+            if (!unlocked)
                 _tooltip?.BindHover(view.gameObject, "未解锁", "尚未拥有 / 遇见该卡牌。");
-            }
         }
 
         void ShowCardDetail(CardDefinitionSO def, string faction)
@@ -960,21 +953,6 @@ namespace Grimhand.Presentation.Camp
 
                 graphic.color = SilhouetteColor;
             }
-        }
-
-        static string ResolveCardDescription(CardDefinitionSO def)
-        {
-            if (def == null)
-                return "";
-
-            if (CardDescriptionCatalog.TryGetByCardId(def.CardId, out var byId) && !string.IsNullOrWhiteSpace(byId))
-                return byId;
-
-            if (CardDescriptionCatalog.TryGetByDisplayName(def.DisplayName, out var byName)
-                && !string.IsNullOrWhiteSpace(byName))
-                return byName;
-
-            return string.IsNullOrEmpty(def.DisplayName) ? def.CardId : def.DisplayName;
         }
 
         Transform CreatePortraitGrid(Transform parent, int columns, float cellW, float cellH)

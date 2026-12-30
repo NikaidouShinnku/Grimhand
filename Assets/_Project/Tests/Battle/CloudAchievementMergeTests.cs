@@ -136,7 +136,7 @@ namespace Grimhand.Battle.Tests
             winner.lichUnlocked = false;
             var other = Dto(); other.achievementIds = new[] { "SIGNED_PENDING" }; other.completedEngravings = 2;
             var result = Merge(winner, other);
-            Assert.That(result.saveVersion, Is.EqualTo(8));
+            Assert.That(result.saveVersion, Is.EqualTo(PlayerProfileState.CurrentSaveVersion));
             CollectionAssert.AreEqual(new[] { "SIGNED_PENDING" }, result.achievementIds);
             Assert.That(result.completedEngravings, Is.EqualTo(2));
             Assert.That(result.achievementSteamAccountId, Is.EqualTo(Owner));

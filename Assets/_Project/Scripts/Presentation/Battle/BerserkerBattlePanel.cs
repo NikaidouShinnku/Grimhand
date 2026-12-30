@@ -61,7 +61,7 @@ namespace Grimhand.Presentation.Battle
         {var go=new GameObject(name,typeof(RectTransform),typeof(Image));go.transform.SetParent(parent,false);SetRect(go.GetComponent<RectTransform>(),min,max);go.GetComponent<Image>().color=color;return go;}
         static void SetRect(RectTransform rt,Vector2 min,Vector2 max){rt.anchorMin=min;rt.anchorMax=max;rt.offsetMin=rt.offsetMax=Vector2.zero;}
         static Text Text(Transform parent,string value,int size)
-        {var go=new GameObject("Text",typeof(RectTransform),typeof(Text));go.transform.SetParent(parent,false);var t=go.GetComponent<Text>();t.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");t.fontSize=size;t.alignment=TextAnchor.MiddleCenter;t.color=Color.white;t.text=value;t.raycastTarget=false;return t;}
+        {var go=new GameObject("Text",typeof(RectTransform),typeof(Text));go.transform.SetParent(parent,false);var t=go.GetComponent<Text>();t.font=Grimhand.Presentation.UiFonts.Body;t.fontSize=size;t.alignment=TextAnchor.MiddleCenter;t.color=Color.white;t.text=value;t.raycastTarget=false;return t;}
         static void Skin(GameObject go,Sprite sprite)
         {var image=go.GetComponent<Image>();image.sprite=sprite;image.color=Color.white;image.type=sprite!=null&&sprite.border.sqrMagnitude>0?Image.Type.Sliced:Image.Type.Simple;}
         Button Button(Transform parent,string value,UnityEngine.Events.UnityAction click)

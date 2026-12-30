@@ -6,9 +6,9 @@ namespace Grimhand.Presentation.Battle
     /// <summary>规划阶段出牌/空过：button1/button2 底板 + 居中文字。</summary>
     public static class PlanningActionButtonStyle
     {
-        public const float DefaultWidth = 168f;
+        public const float DefaultWidth = 196f;
         public const float PlateAspect = 512f / 292f;
-        const int LabelFontSize = 22;
+        const int LabelFontSize = 26;
 
         public static float HeightForWidth(float width) => width / PlateAspect;
 
@@ -72,8 +72,8 @@ namespace Grimhand.Presentation.Battle
             {
                 labelRt.anchorMin = Vector2.zero;
                 labelRt.anchorMax = Vector2.one;
-                labelRt.offsetMin = new Vector2(8f, 6f);
-                labelRt.offsetMax = new Vector2(-8f, -8f);
+                labelRt.offsetMin = new Vector2(8f, 4f);
+                labelRt.offsetMax = new Vector2(-8f, -4f);
             }
 
             var le = labelTr.GetComponent<LayoutElement>();
@@ -85,7 +85,7 @@ namespace Grimhand.Presentation.Battle
                 return;
 
             text.raycastTarget = false;
-            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.font = Grimhand.Presentation.UiFonts.Body;
             text.text = label ?? "";
             text.fontSize = LabelFontSize;
             text.fontStyle = FontStyle.Bold;

@@ -12,9 +12,9 @@ namespace Grimhand.Presentation.Battle
     /// <summary>卡包三选一：event_plate 底板 + 三张卡直接摆放 + button6 放弃。</summary>
     public sealed class CardPackPickOverlayView : MonoBehaviour
     {
-        const int LayoutVersion = 4;
-        const float CardScale = 1.12f;
-        const float SkipButtonWidth = 280f;
+        const int LayoutVersion = 5;
+        const float CardScale = 1.95f;
+        const float SkipButtonWidth = 240f;
         const float Button6Aspect = 512f / 216f;
         static readonly Color HeaderGold = new(0.95f, 0.85f, 0.55f, 1f);
         static readonly Color ButtonLabel = new(0.96f, 0.92f, 0.78f, 1f);
@@ -97,7 +97,7 @@ namespace Grimhand.Presentation.Battle
             var holder = new GameObject($"Choice_{choiceIndex}", typeof(RectTransform));
             holder.transform.SetParent(_choiceRow, false);
             var rt = holder.GetComponent<RectTransform>();
-            rt.sizeDelta = new Vector2(220f, 320f);
+            rt.sizeDelta = new Vector2(CardPortraitLayout.CardWidth * CardScale, CardPortraitLayout.CardHeight * CardScale);
 
             var cardGo = Instantiate(_cardPrefab.gameObject, holder.transform);
             var cardRt = cardGo.GetComponent<RectTransform>();
@@ -105,7 +105,7 @@ namespace Grimhand.Presentation.Battle
             cardRt.anchorMax = new Vector2(0.5f, 0.5f);
             cardRt.pivot = new Vector2(0.5f, 0.5f);
             cardRt.anchoredPosition = Vector2.zero;
-            cardRt.localScale = Vector3.one * CardScale;
+            cardRt.localScale = Vector3.one;
 
             _definitions.TryGetValue(choice.Template.DefinitionId, out var definition);
             var preview = CardVisualResolver.CreatePreviewInstance(
@@ -179,8 +179,8 @@ namespace Grimhand.Presentation.Battle
             var panelGo = new GameObject("Panel", typeof(RectTransform), typeof(Image));
             panelGo.transform.SetParent(_root, false);
             var panelRt = panelGo.GetComponent<RectTransform>();
-            panelRt.anchorMin = new Vector2(0.14f, 0.16f);
-            panelRt.anchorMax = new Vector2(0.86f, 0.86f);
+            panelRt.anchorMin = new Vector2(0.13f, 0.09f);
+            panelRt.anchorMax = new Vector2(0.87f, 0.91f);
             panelRt.offsetMin = Vector2.zero;
             panelRt.offsetMax = Vector2.zero;
             _panelImage = panelGo.GetComponent<Image>();
@@ -190,18 +190,18 @@ namespace Grimhand.Presentation.Battle
             _tooltip.Initialize(panelRt, _uiIcons);
 
             _headerText = CreateText(panelGo.transform, "卡包", 30, FontStyle.Bold, TextAnchor.MiddleCenter);
-            AnchorBand(_headerText.rectTransform, 0.88f, 0.96f);
+            AnchorBand(_headerText.rectTransform, 0.875f, 0.95f);
             _headerText.color = HeaderGold;
 
             _hintText = CreateText(panelGo.transform, "", 20, FontStyle.Normal, TextAnchor.MiddleCenter);
-            AnchorBand(_hintText.rectTransform, 0.80f, 0.87f);
+            AnchorBand(_hintText.rectTransform, 0.815f, 0.87f);
 
             var rowGo = new GameObject("Choices", typeof(RectTransform), typeof(HorizontalLayoutGroup));
             rowGo.transform.SetParent(panelGo.transform, false);
             _choiceRow = rowGo.GetComponent<RectTransform>();
-            AnchorBand(_choiceRow, 0.16f, 0.78f);
+            AnchorBand(_choiceRow, 0.19f, 0.81f);
             var layout = rowGo.GetComponent<HorizontalLayoutGroup>();
-            layout.spacing = 28f;
+            layout.spacing = 70f;
             layout.childAlignment = TextAnchor.MiddleCenter;
             layout.childControlWidth = false;
             layout.childControlHeight = false;
@@ -238,7 +238,7 @@ namespace Grimhand.Presentation.Battle
             var go = new GameObject("Text", typeof(RectTransform), typeof(Text));
             go.transform.SetParent(parent, false);
             var label = go.GetComponent<Text>();
-            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.font = Grimhand.Presentation.UiFonts.Body;
             label.fontSize = size;
             label.fontStyle = style;
             label.alignment = anchor;

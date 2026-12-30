@@ -11,19 +11,19 @@ namespace Grimhand.Presentation.Camp
     public sealed class GameSettingsOverlayView : MonoBehaviour
     {
         // event_plate 约 1203×1308，略竖长
-        const float PanelWidth = 520f;
-        const float PanelHeight = 580f;
+        const float PanelWidth = 660f;
+        const float PanelHeight = 700f;
         const float ButtonAspect = 512f / 216f;
         const float ButtonHoverScale = 1.06f;
-        const int LayoutVersion = 6;
+        const int LayoutVersion = 8;
 
         static readonly Color TitleColor = new(0.95f, 0.85f, 0.55f, 1f);
         static readonly Color LabelColor = new(0.92f, 0.90f, 0.84f, 1f);
         static readonly Color ButtonLabelColor = new(0.96f, 0.92f, 0.78f, 1f);
 
         // 板内槽位（原点左下）；边距避开装饰框
-        static readonly Vector4 ZoneTitle = new(0.12f, 0.86f, 0.88f, 0.94f);
-        static readonly Vector4 ZoneBack = new(0.32f, 0.06f, 0.68f, 0.16f);
+        static readonly Vector4 ZoneTitle = new(0.12f, 0.855f, 0.88f, 0.945f);
+        static readonly Vector4 ZoneBack = new(0.34f, 0.055f, 0.66f, 0.15f);
 
         [SerializeField] BattleUiIconCatalogSO uiIcons;
 
@@ -32,6 +32,8 @@ namespace Grimhand.Presentation.Camp
         RectTransform _root;
         Slider _musicSlider;
         Slider _sfxSlider;
+        Text _musicValue;
+        Text _sfxValue;
         Text _resolutionLabel;
         Toggle _fullscreenToggle;
         Action _onClose;
@@ -56,6 +58,7 @@ namespace Grimhand.Presentation.Camp
             EnsureBuilt();
             _musicSlider.SetValueWithoutNotify(GameSettings.MusicVolume);
             _sfxSlider.SetValueWithoutNotify(GameSettings.SfxVolume);
+            RefreshVolumeLabels();
             _resolutionIndex = GameSettings.FindClosestPresetIndex();
             RefreshResolutionLabel();
             if (_fullscreenToggle != null)
@@ -135,26 +138,52 @@ namespace Grimhand.Presentation.Camp
                 Debug.LogWarning("[Settings] 缺少 UiEventPlate，请执行 Grimhand → Content → Refresh UI Visual Catalogs。");
             }
 
-            var title = CampUiRuntime.CreateText(panel, "设置", 28, FontStyle.Bold, TextAnchor.MiddleCenter);
+            var title = CampUiRuntime.CreateText(panel, "设置", 34, FontStyle.Bold, TextAnchor.MiddleCenter);
             CampUiRuntime.SetAnchored(title.rectTransform, ZoneTitle.x, ZoneTitle.y, ZoneTitle.z, ZoneTitle.w);
             title.color = TitleColor;
             title.raycastTarget = false;
 
-            _musicSlider = CreateVolumeRow(panel, "音乐", 0.72f, GameSettings.MusicVolume, v =>
+            var divider = UiSkin.Create("Divider", panel, "track");
+            divider.rectTransform.sizeDelta = new Vector2(420f, 20f);
+            divider.rectTransform.anchoredPosition = new Vector2(0f, PanelHeight * 0.335f);
+            divider.color = new Color(1f, 1f, 1f, 0.9f);
+
+            _musicSlider = CreateVolumeRow(panel, 0, "音乐", GameSettings.MusicVolume, out _musicValue, v =>
             {
                 GameSettings.MusicVolume = v;
                 GameSettings.ApplyAudioVolumes();
                 GameSettings.Save();
+                RefreshVolumeLabels();
             });
-            _sfxSlider = CreateVolumeRow(panel, "音效", 0.58f, GameSettings.SfxVolume, v =>
+            _sfxSlider = CreateVolumeRow(panel, 1, "音效", GameSettings.SfxVolume, out _sfxValue, v =>
             {
                 GameSettings.SfxVolume = v;
                 GameSettings.ApplyAudioVolumes();
                 GameSettings.Save();
+                RefreshVolumeLabels();
             });
 
-            BuildResolutionRow(panel);
-            BuildFullscreenRow(panel);
+            _resolutionLabel = UiControls.CreateStepper(
+                CreateRow(panel, 2, "分辨率"), ControlWidth, () => StepResolution(-1), () => StepResolution(1));
+            AlignLeft(_resolutionLabel.transform.parent.parent);
+
+            _fullscreenToggle = UiControls.CreateToggle(CreateRow(panel, 3, "全屏"), GameSettings.Fullscreen, v =>
+            {
+                GameSettings.Fullscreen = v;
+                GameSettings.ApplyDisplaySettings();
+                GameSettings.Save();
+            });
+            AlignLeft(_fullscreenToggle.transform);
+
+            var languageRow = CreateRow(panel, 4, "语言");
+            var refreshLanguage = UiControls.CreateTabs(
+                languageRow, ControlWidth, new[] { "简体中文", "English" },
+                index => Localization.GameLanguage.Set(index == 1));
+            AlignLeft(languageRow.GetChild(languageRow.childCount - 1));
+            void OnLanguageChanged() => refreshLanguage(Localization.GameLanguage.IsEnglish ? 1 : 0);
+            Localization.GameLanguage.Changed += OnLanguageChanged;
+            OnLanguageChanged();
+
             CreateBackButton(panel);
 
             _root.gameObject.SetActive(false);
@@ -200,99 +229,60 @@ namespace Grimhand.Presentation.Camp
             UiAudioHooks.WireButton(btn);
         }
 
-        void BuildResolutionRow(RectTransform panel)
+        const float ControlWidth = 372f;
+        const float RowHeight = 78f;
+        const float FirstRowY = 176f;
+
+        static RectTransform CreateRow(RectTransform panel, int index, string label)
         {
-            var row = CampUiRuntime.CreateRect("ResolutionRow", panel).GetComponent<RectTransform>();
-            row.anchorMin = new Vector2(0.12f, 0.40f);
-            row.anchorMax = new Vector2(0.88f, 0.52f);
-            row.offsetMin = Vector2.zero;
-            row.offsetMax = Vector2.zero;
-
-            var label = CampUiRuntime.CreateText(row, "分辨率", 18, FontStyle.Normal, TextAnchor.MiddleLeft);
-            label.rectTransform.anchorMin = new Vector2(0f, 0f);
-            label.rectTransform.anchorMax = new Vector2(0.28f, 1f);
-            label.rectTransform.offsetMin = Vector2.zero;
-            label.rectTransform.offsetMax = Vector2.zero;
-            label.color = LabelColor;
-            label.raycastTarget = false;
-
-            var prev = CampUiRuntime.CreateButton(row, "◀", new Color(0.22f, 0.26f, 0.34f, 1f),
-                new Vector2(48f, 36f));
-            var prevRt = prev.GetComponent<RectTransform>();
-            prevRt.anchorMin = new Vector2(0.3f, 0.5f);
-            prevRt.anchorMax = new Vector2(0.3f, 0.5f);
-            prevRt.pivot = new Vector2(0.5f, 0.5f);
-            prevRt.anchoredPosition = Vector2.zero;
-            prev.onClick.AddListener(() =>
-            {
-                _resolutionIndex = (_resolutionIndex - 1 + GameSettings.ResolutionPresets.Length)
-                                   % GameSettings.ResolutionPresets.Length;
-                GameSettings.SetResolutionPreset(_resolutionIndex);
-                RefreshResolutionLabel();
-            });
-
-            _resolutionLabel = CampUiRuntime.CreateText(row, "", 18, FontStyle.Bold, TextAnchor.MiddleCenter);
-            _resolutionLabel.rectTransform.anchorMin = new Vector2(0.4f, 0f);
-            _resolutionLabel.rectTransform.anchorMax = new Vector2(0.82f, 1f);
-            _resolutionLabel.rectTransform.offsetMin = Vector2.zero;
-            _resolutionLabel.rectTransform.offsetMax = Vector2.zero;
-            _resolutionLabel.color = new Color(0.92f, 0.88f, 0.72f, 1f);
-            _resolutionLabel.raycastTarget = false;
-
-            var next = CampUiRuntime.CreateButton(row, "▶", new Color(0.22f, 0.26f, 0.34f, 1f),
-                new Vector2(48f, 36f));
-            var nextRt = next.GetComponent<RectTransform>();
-            nextRt.anchorMin = new Vector2(0.9f, 0.5f);
-            nextRt.anchorMax = new Vector2(0.9f, 0.5f);
-            nextRt.pivot = new Vector2(0.5f, 0.5f);
-            nextRt.anchoredPosition = Vector2.zero;
-            next.onClick.AddListener(() =>
-            {
-                _resolutionIndex = (_resolutionIndex + 1) % GameSettings.ResolutionPresets.Length;
-                GameSettings.SetResolutionPreset(_resolutionIndex);
-                RefreshResolutionLabel();
-            });
+            var row = CampUiRuntime.CreateRect(label + "Row", panel).GetComponent<RectTransform>();
+            row.anchorMin = row.anchorMax = row.pivot = new Vector2(0.5f, 0.5f);
+            row.sizeDelta = new Vector2(520f, 60f);
+            row.anchoredPosition = new Vector2(0f, FirstRowY - RowHeight * index);
+            var text = CampUiRuntime.CreateText(row, label, 21, FontStyle.Bold, TextAnchor.MiddleLeft);
+            CampUiRuntime.SetAnchored(text.rectTransform, 0f, 0f, 0.26f, 1f);
+            text.color = LabelColor;
+            text.raycastTarget = false;
+            return row;
         }
 
-        void BuildFullscreenRow(RectTransform panel)
+        /// <summary>控件左边对齐在同一条竖线上。</summary>
+        static void AlignLeft(Transform control)
         {
-            var row = CampUiRuntime.CreateRect("FullscreenRow", panel).GetComponent<RectTransform>();
-            row.anchorMin = new Vector2(0.12f, 0.26f);
-            row.anchorMax = new Vector2(0.88f, 0.38f);
-            row.offsetMin = Vector2.zero;
-            row.offsetMax = Vector2.zero;
+            var rt = (RectTransform)control;
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0f, 0.5f);
+            rt.anchoredPosition = new Vector2(520f - ControlWidth, 0f);
+        }
 
-            var label = CampUiRuntime.CreateText(row, "全屏", 18, FontStyle.Normal, TextAnchor.MiddleLeft);
-            label.rectTransform.anchorMin = new Vector2(0f, 0f);
-            label.rectTransform.anchorMax = new Vector2(0.28f, 1f);
-            label.rectTransform.offsetMin = Vector2.zero;
-            label.rectTransform.offsetMax = Vector2.zero;
-            label.color = LabelColor;
-            label.raycastTarget = false;
+        static Slider CreateVolumeRow(
+            RectTransform panel, int index, string label, float initial, out Text value, Action<float> onChanged)
+        {
+            const float valueWidth = 64f;
+            var row = CreateRow(panel, index, label);
+            var slider = UiControls.CreateSlider(row, ControlWidth - valueWidth, initial, onChanged);
+            AlignLeft(slider.transform);
+            value = CampUiRuntime.CreateText(row, "", 19, FontStyle.Bold, TextAnchor.MiddleRight);
+            var rt = value.rectTransform;
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1f, 0.5f);
+            rt.sizeDelta = new Vector2(valueWidth, 40f);
+            rt.anchoredPosition = Vector2.zero;
+            value.color = UiSkin.Cream;
+            value.raycastTarget = false;
+            return slider;
+        }
 
-            var toggleGo = CampUiRuntime.CreateRect("FullscreenToggle", row);
-            var toggleRt = toggleGo.GetComponent<RectTransform>();
-            toggleRt.anchorMin = new Vector2(0.32f, 0.5f);
-            toggleRt.anchorMax = new Vector2(0.32f, 0.5f);
-            toggleRt.pivot = new Vector2(0.5f, 0.5f);
-            toggleRt.sizeDelta = new Vector2(36f, 36f);
+        void RefreshVolumeLabels()
+        {
+            _musicValue.text = Mathf.RoundToInt(GameSettings.MusicVolume * 100f) + "%";
+            _sfxValue.text = Mathf.RoundToInt(GameSettings.SfxVolume * 100f) + "%";
+        }
 
-            var bg = CampUiRuntime.CreateImage("Background", toggleGo.transform, new Color(0.18f, 0.2f, 0.24f, 1f));
-            CampUiRuntime.StretchFull(bg.rectTransform);
-
-            var check = CampUiRuntime.CreateImage("Checkmark", toggleGo.transform, new Color(0.92f, 0.88f, 0.72f, 1f));
-            CampUiRuntime.Stretch(check.rectTransform, 6f, 6f, -6f, -6f);
-
-            _fullscreenToggle = toggleGo.AddComponent<Toggle>();
-            _fullscreenToggle.targetGraphic = bg;
-            _fullscreenToggle.graphic = check;
-            _fullscreenToggle.isOn = GameSettings.Fullscreen;
-            _fullscreenToggle.onValueChanged.AddListener(v =>
-            {
-                GameSettings.Fullscreen = v;
-                GameSettings.ApplyDisplaySettings();
-                GameSettings.Save();
-            });
+        void StepResolution(int step)
+        {
+            var count = GameSettings.ResolutionPresets.Length;
+            _resolutionIndex = (_resolutionIndex + step + count) % count;
+            GameSettings.SetResolutionPreset(_resolutionIndex);
+            RefreshResolutionLabel();
         }
 
         void RefreshResolutionLabel()
@@ -303,71 +293,6 @@ namespace Grimhand.Presentation.Camp
             var preset = GameSettings.ResolutionPresets[
                 Mathf.Clamp(_resolutionIndex, 0, GameSettings.ResolutionPresets.Length - 1)];
             _resolutionLabel.text = $"{preset.x} × {preset.y}";
-        }
-
-        static Slider CreateVolumeRow(RectTransform panel, string label, float anchorY, float initial, Action<float> onChanged)
-        {
-            var row = CampUiRuntime.CreateRect(label + "Row", panel).GetComponent<RectTransform>();
-            row.anchorMin = new Vector2(0.12f, anchorY);
-            row.anchorMax = new Vector2(0.88f, anchorY + 0.10f);
-            row.offsetMin = Vector2.zero;
-            row.offsetMax = Vector2.zero;
-
-            var labelText = CampUiRuntime.CreateText(row, label, 18, FontStyle.Normal, TextAnchor.MiddleLeft);
-            labelText.rectTransform.anchorMin = new Vector2(0f, 0f);
-            labelText.rectTransform.anchorMax = new Vector2(0.28f, 1f);
-            labelText.rectTransform.offsetMin = Vector2.zero;
-            labelText.rectTransform.offsetMax = Vector2.zero;
-            labelText.color = LabelColor;
-            labelText.raycastTarget = false;
-
-            var sliderGo = CampUiRuntime.CreateRect("Slider", row);
-            var sliderRt = sliderGo.GetComponent<RectTransform>();
-            sliderRt.anchorMin = new Vector2(0.3f, 0.2f);
-            sliderRt.anchorMax = new Vector2(1f, 0.8f);
-            sliderRt.offsetMin = Vector2.zero;
-            sliderRt.offsetMax = Vector2.zero;
-
-            // 根节点也挂 Image，保证整条轨道可点选（避免 fill=0 时点不到）
-            var track = sliderGo.AddComponent<Image>();
-            track.color = new Color(0.18f, 0.2f, 0.24f, 1f);
-            track.raycastTarget = true;
-
-            var fillArea = CampUiRuntime.CreateRect("Fill Area", sliderGo.transform).GetComponent<RectTransform>();
-            CampUiRuntime.Stretch(fillArea, 8f, 6f, -8f, -6f);
-
-            var fill = CampUiRuntime.CreateImage("Fill", fillArea, new Color(0.45f, 0.55f, 0.35f, 1f));
-            fill.raycastTarget = false;
-            var fillRt = fill.rectTransform;
-            fillRt.anchorMin = Vector2.zero;
-            fillRt.anchorMax = Vector2.one;
-            fillRt.offsetMin = Vector2.zero;
-            fillRt.offsetMax = Vector2.zero;
-
-            var handleArea = CampUiRuntime.CreateRect("Handle Slide Area", sliderGo.transform)
-                .GetComponent<RectTransform>();
-            CampUiRuntime.StretchFull(handleArea);
-
-            var handle = CampUiRuntime.CreateImage("Handle", handleArea, new Color(0.92f, 0.88f, 0.72f, 1f));
-            handle.raycastTarget = true;
-            handle.rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
-            handle.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
-            handle.rectTransform.pivot = new Vector2(0.5f, 0.5f);
-            handle.rectTransform.sizeDelta = new Vector2(18f, 28f);
-
-            var slider = sliderGo.AddComponent<Slider>();
-            slider.fillRect = fillRt;
-            slider.handleRect = handle.rectTransform;
-            slider.targetGraphic = handle;
-            slider.direction = Slider.Direction.LeftToRight;
-            slider.minValue = 0f;
-            slider.maxValue = 1f;
-            slider.wholeNumbers = false;
-            slider.interactable = true;
-            slider.onValueChanged.AddListener(v => onChanged?.Invoke(v));
-            slider.SetValueWithoutNotify(Mathf.Clamp01(initial));
-
-            return slider;
         }
 
         static void SetZoneCoverAspect(RectTransform rt, Vector4 zone, float plateW, float plateH, float aspect)

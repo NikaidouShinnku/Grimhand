@@ -14,6 +14,12 @@ namespace Grimhand.Expedition.Model
         public string ShrineId { get; set; } = "";
         public string TreasureTier { get; set; } = "";
         public bool IsElite { get; set; }
+
+        /// <summary>地图上的横向列（0 起），只影响显示与连线走向。</summary>
+        public int Column { get; set; }
+
+        /// <summary>走完此节点后，下一层可以前往的 Options 下标；空表示不限制（教程与旧存档）。</summary>
+        public List<int> NextIndices { get; } = new();
     }
 
     public sealed class ExpeditionMapLayer

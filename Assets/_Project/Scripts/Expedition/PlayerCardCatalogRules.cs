@@ -33,7 +33,8 @@ namespace Grimhand.Expedition
             if (string.IsNullOrEmpty(definitionId))
                 return false;
 
-            if (Grimhand.Battle.Rules.BerserkerCardCatalog.Get(definitionId) != null)
+            if (Grimhand.Battle.Rules.OrderCardRules.IsOrderCard(definitionId)
+                || Grimhand.Battle.Rules.BerserkerCardCatalog.Get(definitionId) != null)
                 return true;
 
             if (ExcludedTokenIds.Contains(definitionId))

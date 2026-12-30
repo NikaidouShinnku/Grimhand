@@ -41,11 +41,26 @@ namespace Grimhand.Expedition.Model
         public bool HasSelection => CollectionCardIndex >= 0;
     }
 
+    [System.Flags]
+    public enum AltarService
+    {
+        None = 0,
+        Campfire = 1,
+        Summon = 2,
+        Upgrade = 4,
+        Rest = 8,
+        Engrave = 16
+    }
+
     public sealed class ExpeditionCardAltarState
     {
         public int SourceLayer { get; set; }
         /// <summary>本祭坛是否已用过一次刻印（任意方式）。</summary>
         public bool EngraveSlotUsed { get; set; }
+        /// <summary>本祭坛的免费生火休整是否已用。</summary>
+        public bool CampfireUsed { get; set; }
+        /// <summary>本祭坛已经用过的服务种类。</summary>
+        public AltarService UsedServices { get; set; }
 
         public Dictionary<string, ExpeditionCardAltarMemberDraft> Drafts { get; } = new();
 

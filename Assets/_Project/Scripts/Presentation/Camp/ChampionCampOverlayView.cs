@@ -18,6 +18,7 @@ namespace Grimhand.Presentation.Camp
     public sealed class ChampionCampOverlayView : MonoBehaviour
     {
         const float CardScale = 0.72f;
+        const float DeckCardScale = 0.84f;
         const int CardsPerRow = 5;
         const float HubButtonHoverScale = 1.08f;
 
@@ -106,6 +107,7 @@ namespace Grimhand.Presentation.Camp
         Dictionary<string, CardDefinitionSO> _definitions = new();
         List<CardDefinitionSO> _cardPool = new();
         List<CharacterDefinitionSO> _playableCharacters = new();
+        int _targetDeckSlot = -1;
 
         CampRosterState _roster;
         CampMetaState _meta;
@@ -119,6 +121,7 @@ namespace Grimhand.Presentation.Camp
 
         RectTransform _overlayRoot;
         RectTransform _hubPanel;
+        BarracksDioramaView _diorama;
         RectTransform _body;
         CampCollectionManageView _collectionManageView;
         RectTransform _memberRow;
@@ -261,6 +264,7 @@ namespace Grimhand.Presentation.Camp
             _overlayRoot.gameObject.SetActive(true);
             transform.SetAsLastSibling();
             _activeMemberIndex = 0;
+            _targetDeckSlot = -1;
             ShowHub();
         }
 
@@ -280,6 +284,7 @@ namespace Grimhand.Presentation.Camp
         {
             _tooltip?.Hide();
             _hubPanel.gameObject.SetActive(true);
+            _diorama.Refresh(_roster, _meta, _characterVisuals);
             _body.gameObject.SetActive(false);
             _collectionManageView?.Hide();
         }
@@ -596,6 +601,8 @@ namespace Grimhand.Presentation.Camp
                 Debug.LogWarning("[ChampionCamp] 缺少 ChampionCampHubBackground，请执行 Grimhand → Content → Refresh UI Visual Catalogs。");
             }
 
+            _diorama = BarracksDioramaView.Create(_hubPanel);
+
             var zones = CampUiRuntime.CreateRect("HubHotZones", _hubPanel);
             CampUiRuntime.StretchFull(zones.GetComponent<RectTransform>());
 
@@ -885,6 +892,7 @@ namespace Grimhand.Presentation.Camp
                 card.GetComponent<Button>().onClick.AddListener(() =>
                 {
                     _activeMemberIndex = index;
+                    _targetDeckSlot = -1;
                     Rebuild();
                 });
             }
@@ -1022,7 +1030,7 @@ namespace Grimhand.Presentation.Camp
             else
                 swapImg.color = new Color(0.45f, 0.28f, 0.12f, 0.95f);
 
-            var swapLabel = CampUiRuntime.CreateText(swapGo.transform, "换人", 12, FontStyle.Bold, TextAnchor.MiddleCenter);
+            var swapLabel = CampUiRuntime.CreateText(swapGo.transform, "换人", 16, FontStyle.Bold, TextAnchor.MiddleCenter);
             CampUiRuntime.StretchFull(swapLabel.rectTransform);
             swapLabel.color = new Color(0.96f, 0.92f, 0.78f, 1f);
             swapLabel.raycastTarget = false;
@@ -1102,6 +1110,7 @@ namespace Grimhand.Presentation.Camp
         void ShowCharacterPicker(int memberIndex)
         {
             _activeMemberIndex = memberIndex;
+            _targetDeckSlot = -1;
 
             var root = CampUiRuntime.CreateRect("CharacterPicker", _body);
             CampUiRuntime.StretchFull(root.GetComponent<RectTransform>());
@@ -1402,10 +1411,13 @@ namespace Grimhand.Presentation.Camp
         void RebuildDeckSlots()
         {
             var member = _roster.Members[_activeMemberIndex];
+            var starterIds = GetStarterCardIds(member.CharacterDefinitionId);
             for (var slot = 0; slot < CampRosterState.DeckSize; slot++)
             {
                 var slotIndex = slot;
-                var cardId = member.DeckCardIds[slot];
+                var assignedCardId = member.DeckCardIds[slot];
+                var isStarter = string.IsNullOrEmpty(assignedCardId);
+                var cardId = CampStarterDeckRules.ResolveSlotCardId(starterIds, member.DeckCardIds, slot);
                 // 空槽透明且不可点；有卡时由 CardView 响应单击卸下与悬停高亮（无蓝色选中框）
                 var slotGo = CampUiRuntime.CreateImage($"DeckSlot{slot}", _deckGrid,
                     new Color(0f, 0f, 0f, 0f)).gameObject;
@@ -1415,17 +1427,16 @@ namespace Grimhand.Presentation.Camp
 
                 if (!string.IsNullOrEmpty(cardId) && _cardPrefab != null)
                 {
-                    // 与右侧收藏使用相同宿主尺寸，保证卡牌视觉大小一致
                     var cardHost = CampUiRuntime.CreateRect("CardHost", slotGo.transform);
                     var cardHostRt = cardHost.GetComponent<RectTransform>();
                     cardHostRt.anchorMin = new Vector2(0.5f, 0.5f);
                     cardHostRt.anchorMax = new Vector2(0.5f, 0.5f);
                     cardHostRt.pivot = new Vector2(0.5f, 0.5f);
-                    cardHostRt.sizeDelta = new Vector2(168f * CardScale + 8f, 236f * CardScale + 8f);
+                    cardHostRt.sizeDelta = new Vector2(168f * DeckCardScale + 8f, 236f * DeckCardScale + 8f);
 
                     _definitions.TryGetValue(cardId, out var definition);
                     var view = Instantiate(_cardPrefab, cardHost.transform);
-                    CardView.ApplyHandPresentationScaleCentered(view, CardScale);
+                    CardView.ApplyHandPresentationScaleCentered(view, DeckCardScale);
                     var preview = CardVisualResolver.CreatePreviewInstance(
                         cardId,
                         member.CharacterDefinitionId,
@@ -1445,16 +1456,72 @@ namespace Grimhand.Presentation.Camp
                         _characterVisuals,
                         _ =>
                         {
-                            CampRosterLoadoutRules.ClearSlot(member, slotIndex);
+                            if (isStarter)
+                            {
+                                _targetDeckSlot = _targetDeckSlot == slotIndex ? -1 : slotIndex;
+                            }
+                            else
+                            {
+                                CampRosterLoadoutRules.ClearSlot(member, slotIndex);
+                                _targetDeckSlot = -1;
+                            }
+
                             Rebuild();
                         },
                         null,
                         null);
-                    BindCardTooltip(view.gameObject, preview);
+                    if (isStarter)
+                        AddStarterBadge(cardHostRt, _targetDeckSlot == slotIndex);
+                }
+                else
+                {
+                    var empty = CampUiRuntime.CreateText(
+                        slotGo.transform, "额外\n携带位", 15, FontStyle.Bold, TextAnchor.MiddleCenter);
+                    CampUiRuntime.StretchFull(empty.rectTransform);
+                    empty.color = new Color(0.72f, 0.68f, 0.62f, 0.75f);
+                    empty.raycastTarget = false;
                 }
 
                 _dynamicObjects.Add(slotGo);
             }
+        }
+
+        static void AddStarterBadge(RectTransform host, bool targeted)
+        {
+            var badge = CampUiRuntime.CreateImage("StarterBadge", host,
+                targeted ? new Color(0.62f, 0.32f, 0.08f, 0.96f) : new Color(0.10f, 0.09f, 0.11f, 0.88f));
+            badge.raycastTarget = false;
+            var rt = badge.rectTransform;
+            rt.anchorMin = new Vector2(0.12f, 0f);
+            rt.anchorMax = new Vector2(0.88f, 0f);
+            rt.pivot = new Vector2(0.5f, 0f);
+            rt.sizeDelta = new Vector2(0f, 24f);
+            rt.anchoredPosition = Vector2.zero;
+            var label = CampUiRuntime.CreateText(
+                badge.transform, targeted ? "选择替换牌" : "初始牌", 14, FontStyle.Bold, TextAnchor.MiddleCenter);
+            CampUiRuntime.StretchFull(label.rectTransform);
+            label.color = targeted ? new Color(1f, 0.93f, 0.7f, 1f) : new Color(0.8f, 0.77f, 0.7f, 1f);
+            label.raycastTarget = false;
+        }
+
+        List<string> GetStarterCardIds(string characterId)
+        {
+            var result = new List<string>();
+            foreach (var character in _playableCharacters)
+            {
+                if (character == null || character.CharacterId != characterId)
+                    continue;
+
+                foreach (var card in character.Deck)
+                {
+                    if (card != null)
+                        result.Add(card.CardId);
+                }
+
+                break;
+            }
+
+            return result;
         }
 
         static HubNormRect GetTeamDeckSlotRect(int slot)
@@ -1536,7 +1603,6 @@ namespace Grimhand.Presentation.Camp
                     _ => AssignCollectionEntryToFirstEmptySlot(capturedIndex),
                     null,
                     null);
-                BindCardTooltip(view.gameObject, preview);
                 ScrollRectNavigation.WireForwarding(holder, _poolScroll);
 
                 _dynamicObjects.Add(holder);
@@ -1547,23 +1613,12 @@ namespace Grimhand.Presentation.Camp
             UpdateHint();
         }
 
-        void BindCardTooltip(GameObject target, CardInstanceState card)
-        {
-            if (_tooltip == null || target == null || card == null)
-                return;
-
-            var descCard = CardVisualResolver.ResolveForDescription(card, _definitions);
-            var stats = BattleUiFormatters.BuildCardStatsLinePreview(descCard, _definitions);
-            var keywords = BattleUiFormatters.BuildCardKeywordTooltip(null, descCard, _definitions)
-                .Replace("<b>", "").Replace("</b>", "");
-            var body = string.IsNullOrWhiteSpace(keywords) ? stats : $"{stats}\n\n{keywords}";
-            _tooltip.BindHover(target, card.DisplayName, body, showTitle: false);
-        }
-
         void AssignCollectionEntryToFirstEmptySlot(int collectionEntryIndex)
         {
             var member = _roster.Members[_activeMemberIndex];
-            var slot = FindFirstEmptyDeckSlot(member);
+            var slot = _targetDeckSlot >= 0 && _targetDeckSlot < CampRosterState.DeckSize
+                ? _targetDeckSlot
+                : FindFirstEmptyDeckSlot(member);
             if (slot < 0)
                 return;
 
@@ -1577,6 +1632,7 @@ namespace Grimhand.Presentation.Camp
                     out _))
                 return;
 
+            _targetDeckSlot = -1;
             Rebuild();
         }
 

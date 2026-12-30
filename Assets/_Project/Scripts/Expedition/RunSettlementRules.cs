@@ -2,7 +2,7 @@ using Grimhand.Expedition.Model;
 
 namespace Grimhand.Expedition
 {
-    /// <summary>远征结束结算：局外经验（层数×5）。</summary>
+    /// <summary>远征结束结算：局外经验。</summary>
     public static class RunSettlementRules
     {
         public static void ApplyRunEndMetaRewards(ExpeditionRunState run, CampMetaState meta)

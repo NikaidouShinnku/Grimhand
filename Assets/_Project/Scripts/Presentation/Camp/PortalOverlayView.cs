@@ -4,19 +4,21 @@ using Grimhand.Content;
 using Grimhand.Expedition;
 using Grimhand.Expedition.Model;
 using Grimhand.Presentation.Audio;
+using Grimhand.Presentation.Battle;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Grimhand.Presentation.Camp
 {
     /// <summary>
-    /// 传送门 / 开启远征：模板底图 + 三槽出征角色 + 难度说明 + 返回 / 开始远征。
+    /// 传送门 / 开启远征：模板底图 + 三槽出征角色 + 本次携带的收藏卡牌 + 返回 / 开始远征。
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class PortalOverlayView : MonoBehaviour
     {
-        const int LayoutVersion = 7;
+        const int LayoutVersion = 11;
         const float ButtonHoverScale = 1.06f;
+        const float LoadoutCardScale = 0.5f;
 
         // 模板归一化（原点左下）1672×941
         static readonly Vector4[] ZoneSlots =
@@ -25,8 +27,9 @@ namespace Grimhand.Presentation.Camp
             new(0.398f, 0.355f, 0.588f, 0.720f), // 中排
             new(0.580f, 0.355f, 0.770f, 0.720f)  // 前排：微右
         };
-        static readonly Vector4 ZoneDifficulty = new(0.220f, 0.175f, 0.780f, 0.305f);
+        static readonly Vector4 ZoneLoadout = new(0.252f, 0.118f, 0.748f, 0.268f);
         static readonly Vector4 ZoneBack = new(0.055f, 0.035f, 0.215f, 0.125f);
+        static readonly Vector4 ZonePact = new(0.355f, 0.026f, 0.645f, 0.112f);
         // 开始远征：略左移并略放大
         static readonly Vector4 ZoneStart = new(0.748f, 0.028f, 0.938f, 0.138f);
 
@@ -35,7 +38,6 @@ namespace Grimhand.Presentation.Camp
         static readonly Color GoldText = new(0.95f, 0.85f, 0.55f, 1f);
         static readonly Color ButtonLabel = new(0.96f, 0.92f, 0.78f, 1f);
         static readonly Color ReadyGreen = new(0.70f, 0.95f, 0.72f, 1f);
-        static readonly Color WarnOrange = new(0.95f, 0.75f, 0.55f, 1f);
 
         CharacterVisualCatalogSO _characterVisuals;
         BattleUiIconCatalogSO _uiIcons;
@@ -43,17 +45,20 @@ namespace Grimhand.Presentation.Camp
         CampMetaState _meta;
         Action _onConfirm;
         Action _onClose;
+        Action<CampMetaState> _onMetaChanged;
+        PactSelectorView _pact;
 
         RectTransform _overlayRoot;
         Image _bgImage;
         Button _startButton;
         readonly List<GameObject> _slotHosts = new();
         readonly List<GameObject> _dynamicObjects = new();
-        const int FixedStartLayer = 1;
+        RectTransform _loadoutRoot;
+        CardView _cardPrefab;
+        CardVisualCatalogSO _cardCatalog;
+        Dictionary<string, CardDefinitionSO> _definitions = new();
         bool _built;
         int _builtVersion = -1;
-
-        public int SelectedStartLayer => FixedStartLayer;
 
         public bool IsOpen => _overlayRoot != null && _overlayRoot.gameObject.activeSelf;
 
@@ -68,22 +73,21 @@ namespace Grimhand.Presentation.Camp
         }
 
         public void Initialize(
-            BattleSetupSO battleSetup,
-            CharacterVisualCatalogSO characterVisuals,
-            Action onConfirm,
-            Action onClose)
-        {
-            Initialize(characterVisuals, null, onConfirm, onClose);
-        }
-
-        public void Initialize(
             CharacterVisualCatalogSO characterVisuals,
             BattleUiIconCatalogSO uiIcons,
+            CardView cardPrefab,
+            CardVisualCatalogSO cardCatalog,
+            Dictionary<string, CardDefinitionSO> definitions,
             Action onConfirm,
-            Action onClose)
+            Action onClose,
+            Action<CampMetaState> onMetaChanged)
         {
+            _onMetaChanged = onMetaChanged;
             _characterVisuals = characterVisuals;
             _uiIcons = uiIcons;
+            _cardPrefab = cardPrefab;
+            _cardCatalog = cardCatalog;
+            _definitions = definitions ?? new Dictionary<string, CardDefinitionSO>();
             _onConfirm = onConfirm;
             _onClose = onClose;
             EnsureBuilt();
@@ -104,6 +108,8 @@ namespace Grimhand.Presentation.Camp
             transform.SetAsLastSibling();
             _overlayRoot.SetAsLastSibling();
             RebuildPartySlots();
+            RebuildLoadout();
+            _pact.Bind(_meta);
         }
 
         public void Hide()
@@ -159,25 +165,81 @@ namespace Grimhand.Presentation.Camp
                 _slotHosts.Add(host);
             }
 
-            BuildDifficultySelector();
+            BuildLoadoutArea();
             BuildBackButton();
             BuildStartButton();
+            _pact = PactSelectorView.Create(_overlayRoot, () => _onMetaChanged?.Invoke(_meta));
+            SetZone(_pact.GetComponent<RectTransform>(), ZonePact);
         }
 
-        void BuildDifficultySelector()
+        void BuildLoadoutArea()
         {
-            var go = CampUiRuntime.CreateRect("Difficulty", _overlayRoot);
-            SetZone(go.GetComponent<RectTransform>(), ZoneDifficulty);
+            _loadoutRoot = CampUiRuntime.CreateRect("Loadout", _overlayRoot).GetComponent<RectTransform>();
+            SetZone(_loadoutRoot, ZoneLoadout);
+        }
 
-            var label = CampUiRuntime.CreateText(
-                go.transform,
-                "难度1：无调整",
-                22,
-                FontStyle.Bold,
-                TextAnchor.MiddleCenter);
-            CampUiRuntime.StretchFull(label.rectTransform);
-            label.color = GoldText;
-            label.raycastTarget = false;
+        /// <summary>这趟远征从军营带进去的收藏卡牌；悬停可看效果。</summary>
+        void RebuildLoadout()
+        {
+            for (var i = _loadoutRoot.childCount - 1; i >= 0; i--)
+                Destroy(_loadoutRoot.GetChild(i).gameObject);
+
+            var carried = new List<(string CardId, string OwnerId)>();
+            if (_roster != null)
+            {
+                foreach (var memberIndex in CampFormationDisplay.VisualOrderMemberIndices)
+                {
+                    if (memberIndex >= _roster.Members.Count || _roster.Members[memberIndex] == null)
+                        continue;
+
+                    var member = _roster.Members[memberIndex];
+                    foreach (var cardId in member.DeckCardIds)
+                    {
+                        if (!string.IsNullOrEmpty(cardId))
+                            carried.Add((cardId, member.CharacterDefinitionId));
+                    }
+                }
+            }
+
+            var title = CampUiRuntime.CreateText(
+                _loadoutRoot,
+                carried.Count > 0 ? "携带卡牌" : "未携带收藏卡牌，以初始卡组出征",
+                22, FontStyle.Bold, TextAnchor.MiddleCenter);
+            title.color = carried.Count > 0 ? GoldText : MuteText;
+            title.raycastTarget = false;
+            if (carried.Count == 0 || _cardPrefab == null)
+            {
+                CampUiRuntime.StretchFull(title.rectTransform);
+                return;
+            }
+
+            CampUiRuntime.SetAnchored(title.rectTransform, 0.02f, 0f, 0.15f, 1f);
+            const float rowStart = 0.17f;
+            const float rowWidth = 0.80f;
+            var cardWidth = CardPortraitLayout.CardWidth * LoadoutCardScale + 6f;
+            var available = _loadoutRoot.rect.width * rowWidth - cardWidth;
+            var step = carried.Count > 1 ? Mathf.Min(cardWidth, available / (carried.Count - 1)) : 0f;
+            for (var i = 0; i < carried.Count; i++)
+            {
+                var (cardId, ownerId) = carried[i];
+                var holder = CampUiRuntime.CreateRect("Card", _loadoutRoot).GetComponent<RectTransform>();
+                holder.anchorMin = holder.anchorMax = new Vector2(rowStart, 0.5f);
+                holder.pivot = new Vector2(0f, 0.5f);
+                holder.sizeDelta = new Vector2(cardWidth, CardPortraitLayout.CardHeight * LoadoutCardScale);
+                holder.anchoredPosition = new Vector2(step * i, 0f);
+
+                _definitions.TryGetValue(cardId, out var definition);
+                var view = Instantiate(_cardPrefab, holder);
+                CardView.ApplyHandPresentationScaleCentered(view, LoadoutCardScale);
+                var preview = CardVisualResolver.CreatePreviewInstance(
+                    cardId, ownerId, definition?.DisplayName ?? cardId, definition);
+                view.BindWithCard(
+                    preview,
+                    CardVisualResolver.Resolve(preview, _cardCatalog, _characterVisuals, _definitions),
+                    false, false, true, "",
+                    BattleUiFormatters.BuildCardStatsLinePreview(preview, _definitions),
+                    _uiIcons, _characterVisuals, null, null, null);
+            }
         }
 
         void BuildBackButton()
@@ -344,21 +406,21 @@ namespace Grimhand.Presentation.Camp
             levelText.raycastTarget = false;
             _dynamicObjects.Add(levelText.gameObject);
 
-            var deckCount = 0;
+            var customCount = 0;
             foreach (var id in member.DeckCardIds)
             {
                 if (!string.IsNullOrEmpty(id))
-                    deckCount++;
+                    customCount++;
             }
 
             var deck = CampUiRuntime.CreateText(
                 host,
-                $"卡组 {deckCount}/{CampRosterState.DeckSize}",
+                customCount == 0 ? "初始卡组" : $"自选牌 {customCount} 张",
                 15,
                 FontStyle.Normal,
                 TextAnchor.MiddleCenter);
             CampUiRuntime.SetAnchored(deck.rectTransform, 0.06f, 0.08f, 0.94f, 0.18f);
-            deck.color = deckCount == CampRosterState.DeckSize ? ReadyGreen : WarnOrange;
+            deck.color = customCount == 0 ? BodyText : ReadyGreen;
             deck.raycastTarget = false;
             _dynamicObjects.Add(deck.gameObject);
 

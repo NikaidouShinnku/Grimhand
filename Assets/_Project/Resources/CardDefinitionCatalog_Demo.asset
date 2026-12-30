@@ -13,6 +13,18 @@ MonoBehaviour:
   m_Name: CardDefinitionCatalog_Demo
   m_EditorClassIdentifier: Grimhand.Content::Grimhand.Content.CardDefinitionCatalogSO
   Cards:
+  - {fileID: 11400000, guid: 27c34894af5dbc39d6d6993a0788d1e6, type: 2}
+  - {fileID: 11400000, guid: 4430f83dc4f6accc38cd45c340c5ba4f, type: 2}
+  - {fileID: 11400000, guid: 2a32ad4f395ea65b8cbce93ba0467113, type: 2}
+  - {fileID: 11400000, guid: 2fa3c78f8687d082912ed79b80a8fc6d, type: 2}
+  - {fileID: 11400000, guid: 88a44e13106e1a678e4d9c9af220fb18, type: 2}
+  - {fileID: 11400000, guid: 7111f5d6c7c52d1e72a99361d8b3ac4f, type: 2}
+  - {fileID: 11400000, guid: 41f874e3d385d08ccf24d429778d8230, type: 2}
+  - {fileID: 11400000, guid: 9fcde16e0b04f18950345901c65a9cf0, type: 2}
+  - {fileID: 11400000, guid: 488c12fe8f08805df5a158a9b058dcae, type: 2}
+  - {fileID: 11400000, guid: 96dc6a897488d030ec337f3a15fffa52, type: 2}
+  - {fileID: 11400000, guid: 5271ed0eaf4a15c6087883c8d8b6f518, type: 2}
+  - {fileID: 11400000, guid: 4934d9dacd18cf67dd34b08194f9bed9, type: 2}
   - {fileID: 11400000, guid: 98370ecd8bb003b4c8b3ff8d8e5b1827, type: 2}
   - {fileID: 11400000, guid: 20efa282966a78943ac69c984188fbd1, type: 2}
   - {fileID: 11400000, guid: e185bf15b573f1745a1b2644a98b0da3, type: 2}

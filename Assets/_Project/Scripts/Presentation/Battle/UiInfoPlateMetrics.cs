@@ -3,14 +3,14 @@ using UnityEngine.UI;
 
 namespace Grimhand.Presentation.Battle
 {
-    /// <summary>information plate 内文字测量：优先加高，少加宽。</summary>
+    /// <summary>说明牌内文字测量：优先加高，少加宽。</summary>
     public static class UiInfoPlateMetrics
     {
-        public const float PadX = 34f;
-        public const float PadY = 34f;
+        public const float PadX = 20f;
+        public const float PadY = 16f;
         public const float MinWidth = 240f;
         public const float MaxWidth = 400f;
-        public const float HeightFudge = 24f;
+        public const float HeightFudge = 6f;
 
         public static float InnerWidth(float panelWidth) =>
             Mathf.Max(40f, panelWidth - PadX * 2f);

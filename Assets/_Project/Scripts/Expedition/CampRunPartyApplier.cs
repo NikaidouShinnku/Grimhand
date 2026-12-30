@@ -21,14 +21,18 @@ namespace Grimhand.Expedition
                 if (run.Party.Count >= CampRosterState.PartySize)
                     break;
 
-                var stats = CharacterProgression.GetStatsForCharacter(loadout.CharacterDefinitionId, 1);
+                // 局外等级直接作为远征起始等级：每级都提高生命，成长看得见。
+                var level = meta == null
+                    ? 1
+                    : MetaProgressionRules.ClampLevel(meta.GetOrCreate(loadout.CharacterDefinitionId).OutOfRunLevel);
+                var stats = CharacterProgression.GetStatsForCharacter(loadout.CharacterDefinitionId, level);
                 var member = new PartyMemberSnapshot
                 {
                     CharacterDefinitionId = loadout.CharacterDefinitionId,
                     DisplayName = CharacterDisplayNames.GetOrFallback(
                         loadout.CharacterDefinitionId,
                         loadout.DisplayName),
-                    Level = 1,
+                    Level = level,
                     Hp = stats.MaxHp,
                     MaxHp = stats.MaxHp
                 };

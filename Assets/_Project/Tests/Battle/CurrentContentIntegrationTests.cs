@@ -41,6 +41,8 @@ namespace Grimhand.Battle.Tests
             ExpeditionRegionRules.ApplyMapStartLayer(config, floor);
             var engine = new ExpeditionEngine(config);
             engine.StartRun();
+            // 首领层起步会直接开战，这里改回选路阶段
+            engine.Run.Phase = ExpeditionPhase.RouteSelect;
             engine.Run.PendingRoutes.Clear();
             engine.Run.PendingRoutes.Add(new ExpeditionRouteOption
             {
@@ -53,6 +55,25 @@ namespace Grimhand.Battle.Tests
             battle.StartBattle();
             Assert.AreEqual(BattleOutcome.Ongoing, battle.State.Outcome);
             Assert.Greater(battle.State.EnemyPlan.PlayQueue.Count, 0, id);
+        }
+
+        [Test]
+        public void TrainingGround_UsesStarterCardsWhenCampSlotsAreEmpty()
+        {
+            var config = Config();
+            var roster = new CampRosterState();
+            foreach (var id in new[] { "char_knight", "char_mage", "char_ranger" })
+            {
+                var loadout = new CampMemberLoadout { CharacterDefinitionId = id, DisplayName = id };
+                CampRosterLoadoutRules.EnsureDeckStructure(loadout);
+                roster.Members.Add(loadout);
+            }
+
+            var engine = new ExpeditionEngine(config);
+            engine.StartTrainingGround(roster, CampMetaState.CreateNewProfile(), config.CombatEncounters[0]);
+            var battle = new BattleEngine(engine.Run.CurrentBattleConfig);
+            battle.StartBattle();
+            Assert.Greater(battle.State.PlayerHand.Count, 0);
         }
 
         [TestCase(CardPackIds.Common)]
@@ -142,9 +163,9 @@ namespace Grimhand.Battle.Tests
             Assert.IsNull(run.PendingCardPackOffer);
         }
 
-        [TestCase(20)]
-        [TestCase(40)]
-        [TestCase(60)]
+        [TestCase(ExpeditionRegionRules.CaveBossLayer)]
+        [TestCase(ExpeditionRegionRules.DungeonBossLayer)]
+        [TestCase(ExpeditionRegionRules.AbyssBossLayer)]
         public void BossCheckpoint_ResumePreservesEnemyAndDoesNotAdvanceRandomState(int floor)
         {
             var config = Config();

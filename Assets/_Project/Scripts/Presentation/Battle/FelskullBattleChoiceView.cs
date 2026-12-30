@@ -153,7 +153,7 @@ namespace Grimhand.Presentation.Battle
             textRt.offsetMin = new Vector2(28f, 10f);
             textRt.offsetMax = new Vector2(-28f, -12f);
             var text = textGo.GetComponent<Text>();
-            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.font = Grimhand.Presentation.UiFonts.Body;
             text.fontSize = 18;
             text.fontStyle = FontStyle.Bold;
             text.lineSpacing = 1.05f;
@@ -190,7 +190,7 @@ namespace Grimhand.Presentation.Battle
             rt.offsetMin = Vector2.zero;
             rt.offsetMax = Vector2.zero;
             var text = go.GetComponent<Text>();
-            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.font = Grimhand.Presentation.UiFonts.Body;
             text.fontSize = fontSize;
             text.fontStyle = style;
             text.alignment = TextAnchor.MiddleCenter;

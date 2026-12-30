@@ -125,13 +125,22 @@ namespace Grimhand.Expedition
                 return false;
             }
 
+            if (run?.CardAltar != null && !DifficultyRules.CanUseAltarService(run, AltarService.Engrave))
+            {
+                reason = "这座祭坛的力量已经耗尽。";
+                return false;
+            }
+
             return true;
         }
 
         public static void MarkAltarEngraveSlotUsed(ExpeditionRunState run)
         {
             if (run?.CardAltar != null)
+            {
                 run.CardAltar.EngraveSlotUsed = true;
+                DifficultyRules.MarkAltarService(run, AltarService.Engrave);
+            }
         }
 
         public static bool CanSelectAsEngraveTarget(

@@ -23,6 +23,7 @@ namespace Grimhand.Battle.Rules
                 return;
 
             SyncAllSpiderPoisonVulnerability(state, events);
+            MonsterVariantRules.ProcessTurnStart(state);
 
             foreach (var combatant in state.Combatants)
             {
@@ -423,6 +424,7 @@ namespace Grimhand.Battle.Rules
 
             TryTriggerWraithEliteEnrage(state, recipient, events);
             RefreshLowHpSpeed(state, recipient);
+            DifficultyTraitRules.OnDamageTaken(state, recipient, events);
         }
 
         public static void OnCardResolved(
@@ -544,6 +546,7 @@ namespace Grimhand.Battle.Rules
             if (state == null || actor == null || recipient == null || hpDamage <= 0)
                 return;
 
+            MonsterVariantRules.OnDamageDealt(state, actor, recipient, events);
             if (recipient.Team != TeamSide.Player || !HasTrait(actor, MinionTraitCatalog.AbyssCreaturePoisonOnDamage))
                 return;
 

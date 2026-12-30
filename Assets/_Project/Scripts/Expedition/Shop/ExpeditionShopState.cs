@@ -9,6 +9,8 @@ namespace Grimhand.Expedition.Shop
 
         public List<ShopOffer> Offers { get; } = new();
         public int RefreshCount { get; set; }
+        /// <summary>本次进店是否已删过牌（每家店限一次）。</summary>
+        public bool CardRemovalUsed { get; set; }
 
         /// <summary>第一次刷新 0 金币，之后每次 +20。</summary>
         public int NextRefreshCost => RefreshCount * RefreshCostIncrement;
@@ -19,6 +21,7 @@ namespace Grimhand.Expedition.Shop
         {
             Offers.Clear();
             RefreshCount = 0;
+            CardRemovalUsed = false;
         }
     }
 }

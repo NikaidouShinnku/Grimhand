@@ -65,6 +65,8 @@ namespace Grimhand.Persistence
                 lastGoldReward = run.LastGoldReward,
                 lastXpReward = run.LastXpReward,
                 totalGoldGained = run.TotalGoldGained,
+                mapStartLayer = run.MapStartLayer,
+                shopCardRemovals = run.ShopCardRemovals,
                 totalXpGained = run.TotalXpGained,
                 sharedXpPool = run.SharedXpPool,
                 lastBattleWasElite = run.LastBattleWasElite,
@@ -90,6 +92,7 @@ namespace Grimhand.Persistence
                 achievementsDisabled = run.AchievementsDisabled,
                 achievementRelicEvolved = run.AchievementRelicEvolved,
                 isTrainingGround = run.IsTrainingGround,
+                difficulty = run.Difficulty,
                 achievementBattleStartConsumableCount = run.AchievementBattleStartConsumableCount,
                 modifiers = ToModifiersDto(run.Modifiers),
                 map = ToMapDto(run.Map),
@@ -138,6 +141,9 @@ namespace Grimhand.Persistence
                 LastGoldReward = dto.lastGoldReward,
                 LastXpReward = dto.lastXpReward,
                 TotalGoldGained = dto.totalGoldGained,
+                MapStartLayer = System.Math.Max(1, dto.mapStartLayer),
+                Difficulty = DifficultyRules.Clamp(dto.difficulty),
+                ShopCardRemovals = System.Math.Max(0, dto.shopCardRemovals),
                 TotalXpGained = dto.totalXpGained,
                 SharedXpPool = dto.sharedXpPool,
                 LastBattleWasElite = dto.lastBattleWasElite,
@@ -159,7 +165,7 @@ namespace Grimhand.Persistence
                 ChestRewardRevealed = dto.chestRewardRevealed,
                 IsTutorialRun = dto.isTutorialRun,
                 WasAbandoned = dto.wasAbandoned,
-                AchievementsDisabled = dto.achievementsDisabled || dto.isTutorialRun || dto.isTrainingGround || config?.MapStartLayer > 1,
+                AchievementsDisabled = dto.achievementsDisabled || dto.isTutorialRun || dto.isTrainingGround || (config != null && ExpeditionRegionRules.IsBossTestStartLayer(config.MapStartLayer)),
                 AchievementRelicEvolved = dto.achievementRelicEvolved,
                 IsTrainingGround = dto.isTrainingGround,
                 AchievementBattleStartConsumableCount = dto.achievementBattleStartConsumableCount
@@ -441,7 +447,9 @@ namespace Grimhand.Persistence
                     eventId = option.EventId ?? "",
                     shrineId = option.ShrineId ?? "",
                     treasureTier = option.TreasureTier ?? "",
-                    isElite = option.IsElite
+                    isElite = option.IsElite,
+                    column = option.Column,
+                    nextIndices = option.NextIndices.ToArray()
                 };
             }
 
@@ -503,8 +511,11 @@ namespace Grimhand.Persistence
                     EventId = dto.eventId ?? "",
                     ShrineId = dto.shrineId ?? "",
                     TreasureTier = dto.treasureTier ?? "",
-                    IsElite = dto.isElite
+                    IsElite = dto.isElite,
+                    Column = dto.column
                 });
+                if (dto.nextIndices != null)
+                    options[options.Count - 1].NextIndices.AddRange(dto.nextIndices);
             }
         }
 
@@ -777,7 +788,11 @@ namespace Grimhand.Persistence
             if (shop == null)
                 return new ExpeditionShopSaveData();
 
-            var dto = new ExpeditionShopSaveData { refreshCount = shop.RefreshCount };
+            var dto = new ExpeditionShopSaveData
+            {
+                refreshCount = shop.RefreshCount,
+                cardRemovalUsed = shop.CardRemovalUsed
+            };
             if (shop.Offers.Count == 0)
                 return dto;
 
@@ -810,6 +825,7 @@ namespace Grimhand.Persistence
                 return;
 
             shop.RefreshCount = dto.refreshCount;
+            shop.CardRemovalUsed = dto.cardRemovalUsed;
             if (dto.offers == null)
                 return;
 
@@ -868,7 +884,9 @@ namespace Grimhand.Persistence
             var dto = new ExpeditionCardAltarSaveData
             {
                 sourceLayer = altar.SourceLayer,
-                engraveSlotUsed = altar.EngraveSlotUsed
+                engraveSlotUsed = altar.EngraveSlotUsed,
+                campfireUsed = altar.CampfireUsed,
+                usedServices = (int)altar.UsedServices
             };
             if (altar.Drafts.Count == 0)
                 return dto;
@@ -899,7 +917,9 @@ namespace Grimhand.Persistence
             var altar = new ExpeditionCardAltarState
             {
                 SourceLayer = dto.sourceLayer,
-                EngraveSlotUsed = dto.engraveSlotUsed
+                EngraveSlotUsed = dto.engraveSlotUsed,
+                CampfireUsed = dto.campfireUsed,
+                UsedServices = (AltarService)dto.usedServices
             };
             if (dto.drafts == null)
                 return altar;

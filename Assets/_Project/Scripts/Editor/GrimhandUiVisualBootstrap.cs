@@ -81,12 +81,9 @@ namespace Grimhand.Editor
             catalog.ChampionCampButton2 = LoadNamedSprite(
                 NewUiRoot + "interactables_and_ui/champion_camp_button2.png", "champion_camp_button2_0")
                 ?? LoadFirstSprite(NewUiRoot + "interactables_and_ui/champion_camp_button2.png");
-            catalog.UiButton3 = LoadNamedSprite(NewUiRoot + "interactables_and_ui/button3.png", "button3_0")
-                ?? LoadFirstSprite(NewUiRoot + "interactables_and_ui/button3.png");
-            catalog.UiButton1 = LoadNamedSprite(NewUiRoot + "interactables_and_ui/button1.png", "button1_0")
-                ?? LoadFirstSprite(NewUiRoot + "interactables_and_ui/button1.png");
-            catalog.UiButton2 = LoadNamedSprite(NewUiRoot + "interactables_and_ui/button2.png", "button2_0")
-                ?? LoadFirstSprite(NewUiRoot + "interactables_and_ui/button2.png");
+            catalog.UiButton3 = LoadFirstSprite("Assets/_Project/Resources/UiSkin/btn_ember.png");
+            catalog.UiButton1 = LoadFirstSprite("Assets/_Project/Resources/UiSkin/btn_gold.png");
+            catalog.UiButton2 = LoadFirstSprite("Assets/_Project/Resources/UiSkin/btn_steel.png");
             catalog.UiButton4 = LoadNamedSprite(NewUiRoot + "interactables_and_ui/button4.png", "button4_0")
                 ?? LoadFirstSprite(NewUiRoot + "interactables_and_ui/button4.png");
             catalog.UiButton6 = LoadNamedSprite(NewUiRoot + "interactables_and_ui/button6.png", "button6_0")

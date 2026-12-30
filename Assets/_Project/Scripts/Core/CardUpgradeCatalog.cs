@@ -59,6 +59,18 @@ namespace Grimhand.Core
 
         static Dictionary<string, UpgradeSpec> Build() => new()
         {
+            ["抢阵"] = new() { MaxUpgrades = 5, XpCostPerLevel = 10, DamagePerLevel = 1 },
+            ["殿后"] = new() { MaxUpgrades = 5, XpCostPerLevel = 15, BlockPerLevel = 1 },
+            ["暮光裁决"] = new() { MaxUpgrades = 5, XpCostPerLevel = 15, DamagePerLevel = 2 },
+            ["薪火相传"] = new() { MaxUpgrades = 5, XpCostPerLevel = 10, BlockPerLevel = 1 },
+            ["血债接力"] = new() { MaxUpgrades = 5, XpCostPerLevel = 15, DamagePerLevel = 1 },
+            ["夜袭"] = new() { MaxUpgrades = 5, XpCostPerLevel = 10, DamagePerLevel = 1 },
+            ["伏牙"] = new() { MaxUpgrades = 5, XpCostPerLevel = 10, PoisonStacksPerLevel = 1 },
+            ["盘身"] = new() { MaxUpgrades = 5, XpCostPerLevel = 10, BlockPerLevel = 1 },
+            ["先兆"] = new() { MaxUpgrades = 5, XpCostPerLevel = 10, DamagePerLevel = 1 },
+            ["魂火传递"] = new() { MaxUpgrades = 5, XpCostPerLevel = 15, BlockPerLevel = 1 },
+            ["先血"] = new() { MaxUpgrades = 5, XpCostPerLevel = 10, DamagePerLevel = 1 },
+            ["收尾一斧"] = new() { MaxUpgrades = 5, XpCostPerLevel = 15, DamagePerLevel = 2 },
             ["裂斧斩"] = new() { MaxUpgrades=5, XpCostPerLevel=8, DamagePerLevel=1 },
             ["铁臂架挡"] = new() { MaxUpgrades=5, XpCostPerLevel=8, BlockPerLevel=1 },
             ["反击重劈"] = new() { MaxUpgrades=5, XpCostPerLevel=8, DamagePerLevel=1 },

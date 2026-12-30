@@ -128,20 +128,26 @@ namespace Grimhand.Battle.Tests
             var profile = CreateSampleProfile();
             profile.AccountGold = 100;
             profile.ActiveRun = new ActiveRunSnapshot { MetaGoldSyncedRunGold = 5 };
-            var run = new ExpeditionRunState { Gold = 12 };
+            var run = new ExpeditionRunState { Gold = 12, TotalGoldGained = 12 };
 
             MetaEconomySync.SyncMetaGoldFromRun(profile, run);
 
             Assert.AreEqual(107, profile.AccountGold);
             Assert.AreEqual(12, profile.ActiveRun.MetaGoldSyncedRunGold);
 
+            // 花掉 4 金币不影响入账，之后再赚到的 5 金币照常入账。
             run.Gold = 8;
             MetaEconomySync.SyncMetaGoldFromRun(profile, run);
             Assert.AreEqual(107, profile.AccountGold);
+
+            run.Gold = 13;
+            run.TotalGoldGained = 17;
+            MetaEconomySync.SyncMetaGoldFromRun(profile, run);
+            Assert.AreEqual(112, profile.AccountGold);
         }
 
         [Test]
-        public void RunSettlementRules_GrantsNodesCompletedTimesFiveXp()
+        public void RunSettlementRules_GrantsBaseAndPerLayerXp()
         {
             var meta = CampMetaState.CreateNewProfile();
             var run = new ExpeditionRunState();
@@ -150,7 +156,9 @@ namespace Grimhand.Battle.Tests
 
             RunSettlementRules.ApplyRunEndMetaRewards(run, meta);
 
-            Assert.AreEqual(20, meta.GetOrCreate(TalentCatalog.KnightId).OutOfRunXp);
+            // 保底 70 + 4 层 × 10 = 110：升到 2 级（100），余 10。
+            Assert.AreEqual(2, meta.GetOrCreate(TalentCatalog.KnightId).OutOfRunLevel);
+            Assert.AreEqual(10, meta.GetOrCreate(TalentCatalog.KnightId).OutOfRunXp);
         }
 
         [Test]
@@ -174,7 +182,21 @@ namespace Grimhand.Battle.Tests
             RunSettlementRules.ApplyRunEndMetaRewards(run, meta);
 
             Assert.AreEqual(2, progress.OutOfRunLevel);
-            Assert.AreEqual(0, progress.OutOfRunXp);
+            Assert.AreEqual(80, progress.OutOfRunXp);
+        }
+
+        [Test]
+        public void RunSettlement_ChapterStartDoesNotCountSkippedLayers()
+        {
+            var run = new ExpeditionRunState
+            {
+                MapStartLayer = ExpeditionRegionRules.DungeonStartLayer,
+                BattlesWon = 2,
+                Map = new ExpeditionMapState { NodesCompleted = ExpeditionRegionRules.DungeonStartLayer + 2 }
+            };
+            Assert.AreEqual(
+                MetaProgressionRules.MetaXpRunBase + 3 * MetaProgressionRules.MetaXpPerCompletedLayer,
+                MetaProgressionRules.ComputeRunEndMetaXpGrant(run));
         }
 
         static PlayerProfileState CreateSampleProfile()

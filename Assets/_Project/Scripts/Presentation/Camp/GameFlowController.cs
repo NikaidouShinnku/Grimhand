@@ -47,7 +47,11 @@ namespace Grimhand.Presentation.Camp
         int _activeMapStartLayer = 1;
         CampConfirmPromptView _campReturnConfirm;
 
-        void Awake() => EnsureReferences();
+        void Awake()
+        {
+            Grimhand.Battle.BattleEngine.ErrorSink = Debug.LogException;
+            EnsureReferences();
+        }
 
         void Start()
         {
@@ -153,7 +157,9 @@ namespace Grimhand.Presentation.Camp
                 uiIcons,
                 OnMetaSaved,
                 OnOverlayClosed);
-            portalOverlay?.Initialize(charCatalog, uiIcons, BeginExpedition, OnOverlayClosed);
+            portalOverlay?.Initialize(
+                charCatalog, uiIcons, cardPrefab, cardCatalog, _definitions, BeginExpedition, OnOverlayClosed,
+                OnMetaSaved);
             metaShop?.Initialize(
                 expeditionSetup,
                 battleSetup,
@@ -250,6 +256,7 @@ namespace Grimhand.Presentation.Camp
         {
             escMenu?.Hide();
             campScreen?.Show(_profile.AccountGold);
+            RefreshCampHeroes();
             championCamp?.Hide();
             talentCamp?.Hide();
             portalOverlay?.Hide();
@@ -767,13 +774,19 @@ namespace Grimhand.Presentation.Camp
                 return;
 
             campScreen?.Show(_profile.AccountGold);
+            RefreshCampHeroes();
         }
+
+        /// <summary>营地里站着的就是当前编队。</summary>
+        void RefreshCampHeroes() =>
+            campScreen?.SetHeroes(_roster, battleController.CharacterVisualCatalog);
 
         void OnRosterSaved(CampRosterState roster)
         {
             _roster = roster;
             _profile.Roster = roster;
             battleController.SetCampRoster(_roster);
+            RefreshCampHeroes();
             SaveProfile();
         }
 
@@ -817,7 +830,8 @@ namespace Grimhand.Presentation.Camp
                 return;
             }
 
-            _activeMapStartLayer = portalOverlay?.SelectedStartLayer ?? 1;
+            // 每趟远征都从第 1 层出发，沿同一张图越走越深
+            _activeMapStartLayer = 1;
             battleController.SetCampRoster(_roster);
             battleController.SetCampMeta(_meta);
             ShowBattle();

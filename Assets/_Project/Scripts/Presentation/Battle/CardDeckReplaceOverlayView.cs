@@ -261,31 +261,8 @@ namespace Grimhand.Presentation.Battle
                     graphic.raycastTarget = false;
             }
 
-            BindCardTooltip(parent.gameObject, preview);
+            CardKeywordHover.Attach(parent.gameObject, cardView);
             return cardView;
-        }
-
-        void BindCardTooltip(GameObject target, CardInstanceState card)
-        {
-            if (_tooltip == null || target == null || card == null)
-                return;
-
-            var descCard = CardVisualResolver.ResolveForDescription(card, _definitions);
-            var stats = BattleUiFormatters.BuildCardStatsLinePreview(descCard, _definitions);
-            var keywords = StripRichText(BattleUiFormatters.BuildCardKeywordTooltip(
-                _session?.Engine?.State,
-                descCard,
-                _definitions));
-            var body = string.IsNullOrWhiteSpace(keywords) ? stats : $"{stats}\n\n{keywords}";
-            _tooltip.BindHover(target, card.DisplayName, body, showTitle: false);
-        }
-
-        static string StripRichText(string value)
-        {
-            if (string.IsNullOrEmpty(value))
-                return "";
-
-            return value.Replace("<b>", "").Replace("</b>", "");
         }
 
         void ClearDynamic()
@@ -491,7 +468,7 @@ namespace Grimhand.Presentation.Battle
             go.transform.SetParent(parent, false);
             var text = go.GetComponent<Text>();
             text.text = value;
-            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.font = Grimhand.Presentation.UiFonts.Body;
             text.fontSize = size;
             text.fontStyle = style;
             text.alignment = align;

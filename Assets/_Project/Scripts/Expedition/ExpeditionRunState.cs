@@ -15,6 +15,14 @@ namespace Grimhand.Expedition
         public int LastXpReward { get; set; }
         /// <summary>本局实际领取到的金币累计（不含花费扣减）。</summary>
         public int TotalGoldGained { get; set; }
+        /// <summary>本次远征在商店删过几张牌（决定下次删牌价格）。</summary>
+        public int ShopCardRemovals { get; set; }
+        /// <summary>本次远征的出发层（1 / 16 / 31）。</summary>
+        public int MapStartLayer { get; set; } = 1;
+        /// <summary>本次远征的深渊契约等级；0 为普通难度。</summary>
+        public int Difficulty { get; set; }
+        /// <summary>本次通关刚解锁的契约等级，仅供结算界面提示。</summary>
+        public int NewlyUnlockedDifficulty { get; set; }
         /// <summary>本局进入经验池的经验累计（战斗/事件等）。</summary>
         public int TotalXpGained { get; set; }
         /// <summary>v0.8：全队共享经验池，祭坛节点手动分配。</summary>
@@ -77,6 +85,10 @@ namespace Grimhand.Expedition
         /// <summary>新手教程短途远征：固定节点与教学提示。</summary>
         public bool IsTutorialRun { get; set; }
         public bool WasAbandoned { get; set; }
+
+        /// <summary>没走完全图就主动收队：算完成，不算战败或放弃。</summary>
+        public bool WasExtracted =>
+            Phase == ExpeditionPhase.RunComplete && Map != null && Map.NodesCompleted < Map.ChapterLayerCount;
         public bool AchievementsDisabled { get; set; }
         public bool AchievementRelicEvolved { get; set; }
         public int AchievementBattleStartConsumableCount { get; set; }

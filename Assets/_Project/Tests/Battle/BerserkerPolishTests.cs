@@ -14,15 +14,14 @@ namespace Grimhand.Battle.Tests
 {
     public sealed class BerserkerPolishTests
     {
-        [TestCase(19,true,false,false,false)][TestCase(20,false,false,false,false)]
-        [TestCase(20,true,true,false,false)][TestCase(20,true,false,true,false)]
-        [TestCase(20,true,false,false,true)]
-        public void UnlockRequiresFloor20BossVictory(int floor,bool boss,bool training,bool tutorial,bool expected)
+        [TestCase(4,false,false,false)][TestCase(5,false,false,true)]
+        [TestCase(5,true,false,false)][TestCase(5,false,true,false)]
+        public void UnlockRequiresReachingFloorFive(int floor,bool training,bool tutorial,bool expected)
         {
             var meta=CampMetaState.CreateNewProfile();Assert.IsFalse(CharacterUnlockRules.IsUnlocked(meta,TalentCatalog.BerserkerId));
-            Assert.AreEqual(expected,CharacterUnlockRules.RecordVictory(meta,floor,boss,training,tutorial,"char_skeleton_king"));
+            Assert.AreEqual(expected,CharacterUnlockRules.RecordFloorReached(meta,floor,training,tutorial));
             Assert.AreEqual(expected,CharacterUnlockRules.IsUnlocked(meta,TalentCatalog.BerserkerId));
-            Assert.IsFalse(CharacterUnlockRules.RecordVictory(meta,19,true,false,false));
+            Assert.IsFalse(CharacterUnlockRules.RecordFloorReached(meta,4,false,false));
         }
         [Test] public void UnlockSurvivesSaveRoundTripAndDoesNotFollowMetaEntryPresence()
         {
@@ -63,8 +62,7 @@ namespace Grimhand.Battle.Tests
                     var choices=CardPackRoller.RollMetaChoices(pack,config,ids,new Grimhand.Core.BattleRng(seed));
                     Assert.IsNotEmpty(choices);Assert.IsFalse(choices.Any(c=>c.OwnerCharacterId==TalentCatalog.BerserkerId||c.Template.OwnerCharacterId==TalentCatalog.BerserkerId));
                 }
-            CharacterUnlockRules.RecordVictory(meta,20,true,false,false,"char_skeleton_king");
-            CharacterUnlockRules.RecordVictory(meta,20,true,false,false,"char_ghost_queen");
+            CharacterUnlockRules.RecordFloorReached(meta,CharacterUnlockRules.LichUnlockFloor,false,false);
             Assert.AreEqual(6,CharacterUnlockRules.CollectUnlocked(meta,TalentCatalog.PlayableCharacterIds).Count);
             Assert.IsTrue(CardPackRoller.RollMetaChoices(CardPackIds.Common,config,new[]{TalentCatalog.BerserkerId},new Grimhand.Core.BattleRng(1)).All(c=>c.OwnerCharacterId==TalentCatalog.BerserkerId));
         }
@@ -75,13 +73,13 @@ namespace Grimhand.Battle.Tests
             var config=UnityEditor.AssetDatabase.LoadAssetAtPath<Grimhand.Content.ExpeditionSetupSO>("Assets/_Project/Data/Setups/ExpeditionSetup_Demo.asset").ToExpeditionConfig();
             var profile=new PlayerProfileState{Meta=CampMetaState.CreateNewProfile()};
             var engine=new ExpeditionEngine(config){MetaProfile=profile};engine.StartRun();
-            engine.Run.LastBattleFloor=20;engine.Run.LastBattleWasBoss=true;
+            engine.Run.LastBattleFloor=ExpeditionRegionRules.CaveBossLayer;engine.Run.LastBattleWasBoss=true;
             var state=new BattleState{Outcome=won?BattleOutcome.PlayerVictory:BattleOutcome.PlayerDefeat};
             state.Combatants.Add(new CombatantState{Id="p1",Team=TeamSide.Player,CharacterDefinitionId=TalentCatalog.KnightId,Hp=30,MaxHp=40});
             state.Combatants.Add(new CombatantState{Id="boss",Team=TeamSide.Enemy,CharacterDefinitionId=bossId,Hp=won?0:100,MaxHp=100});
             engine.OnBattleFinished(state);
-            Assert.AreEqual(won&&bossId=="char_skeleton_king",profile.Meta.BerserkerUnlocked);
-            Assert.AreEqual(won&&bossId=="char_ghost_queen",profile.Meta.LichUnlocked);
+            Assert.AreEqual(won,profile.Meta.BerserkerUnlocked);
+            Assert.AreEqual(won,profile.Meta.LichUnlocked);
         }
         [Test] public void BlockFaceHasOneNumberAndColorsChangesWithoutDesignTooltip()
         {

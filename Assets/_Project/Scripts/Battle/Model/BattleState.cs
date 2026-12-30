@@ -93,6 +93,9 @@ namespace Grimhand.Battle.Model
         /// <summary>本场战斗中已死亡的鼠人数量（含召唤鼠）；用于鼠群狂怒全局叠层。</summary>
         public int RatDeathsThisBattle { get; set; }
 
+        /// <summary>及时击杀黄金变种得到的额外金币，胜利后并入奖励。</summary>
+        public int VariantGoldEarned { get; set; }
+
         public int MiracleLeafRevivesRemaining { get; set; }
         public bool JadeDaggerFirstKillConsumed { get; set; }
         public bool TeamFirstHitReductionPending { get; set; } = true;
@@ -147,6 +150,8 @@ namespace Grimhand.Battle.Model
         public int TalentMageFirstStatusDiscountReservedInstanceId { get; set; }
 
         public bool PlayerRespondStatusUsedThisTurn { get; set; }
+        /// <summary>本回合满足位置条件、会触发额外效果的顺序牌。</summary>
+        public HashSet<int> TriggeredOrderCardInstanceIds { get; } = new();
         public bool TalentMageFirstHitSlowPending { get; set; }
         public bool TalentMageReviveAvailable { get; set; }
         public int TalentRangerBloodDebtAttackBonus { get; set; }
@@ -229,7 +234,7 @@ namespace Grimhand.Battle.Model
 
         public IEnumerable<CombatantState> GetTeam(TeamSide team)
         {
-            foreach (var c in Combatants)
+            foreach (var c in Combatants.ToArray())
             {
                 if (c.Team == team)
                     yield return c;

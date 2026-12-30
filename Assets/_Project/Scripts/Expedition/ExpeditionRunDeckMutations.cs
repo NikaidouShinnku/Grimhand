@@ -72,7 +72,19 @@ namespace Grimhand.Expedition
             if (string.IsNullOrEmpty(id))
                 return false;
 
-            ExpeditionDeckInstanceRules.ClearUpgradeForInstance(member, entry.Template?.DeckInstanceId);
+            var instanceId = string.IsNullOrEmpty(entry.Key) ? entry.Template?.DeckInstanceId : entry.Key;
+            ExpeditionDeckInstanceRules.ClearUpgradeForInstance(member, instanceId);
+
+            // 军营卡组按槽位记实例，删的就是选中的那一张；同名牌里强化过的不会被误删。
+            if (member.UsesCampDeckAsBattleBase)
+            {
+                var slot = member.BaseDeckInstanceIds.IndexOf(instanceId);
+                if (slot >= 0 && slot < member.CampDeckCardIds.Count && member.CampDeckCardIds[slot] == id)
+                {
+                    member.CampDeckCardIds[slot] = "";
+                    return true;
+                }
+            }
 
             if (!member.RemovedCardCounts.ContainsKey(id))
                 member.RemovedCardCounts[id] = 0;

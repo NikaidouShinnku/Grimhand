@@ -60,10 +60,10 @@ namespace Grimhand.Battle.Rules
             if (combatant.GhostQueenEnrageTriggered)
                 return;
 
-            if (hpBeforeDamage < CharacterTraitCatalog.GhostQueenEnrageHpThreshold)
+            if (hpBeforeDamage < CharacterTraitCatalog.GhostQueenEnrageHpThreshold(combatant.MaxHp))
                 return;
 
-            if (combatant.Hp >= CharacterTraitCatalog.GhostQueenEnrageHpThreshold)
+            if (combatant.Hp >= CharacterTraitCatalog.GhostQueenEnrageHpThreshold(combatant.MaxHp))
                 return;
 
             combatant.GhostQueenEnrageTriggered = true;

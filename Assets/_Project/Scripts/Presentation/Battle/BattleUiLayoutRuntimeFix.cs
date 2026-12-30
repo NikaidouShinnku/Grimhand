@@ -36,8 +36,8 @@ namespace Grimhand.Presentation.Battle
 
         const float ExpeditionPanelWidth = 320f;
         const float ExpeditionPanelHeight = 84f;
-        const float PlanningActionsWidth = 360f;
-        const float PlanningActionsHeight = 112f;
+        const float PlanningActionsWidth = 404f;
+        const float PlanningActionsHeight = 116f;
         const float PlanningActionButtonWidth = PlanningActionButtonStyle.DefaultWidth;
         const float PlanningActionsAboveIntentGap = 10f;
 
@@ -671,7 +671,7 @@ namespace Grimhand.Presentation.Battle
                 var textGo = new GameObject("EnergyValue", typeof(RectTransform), typeof(Text));
                 textGo.transform.SetParent(energyRow, false);
                 energyValue = textGo.GetComponent<Text>();
-                energyValue.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+                energyValue.font = Grimhand.Presentation.UiFonts.Body;
                 energyValue.fontSize = 24;
                 energyValue.fontStyle = FontStyle.Bold;
                 energyValue.color = Color.white;
@@ -731,6 +731,8 @@ namespace Grimhand.Presentation.Battle
 
                 if (viewport.GetComponent<RectMask2D>() == null)
                     viewport.gameObject.AddComponent<RectMask2D>();
+                // 头像圆盘与描边会略微探出卡面，遮罩四周留出余量
+                viewport.GetComponent<RectMask2D>().padding = new Vector4(-40f, -30f, -40f, -30f);
             }
 
             var content = handArea.Find("HandScroll/Viewport/Content");

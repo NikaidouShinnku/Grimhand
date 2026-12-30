@@ -15,7 +15,11 @@ namespace Grimhand.Presentation.Battle
         /// <summary>整体上移（归一化卡高），贴齐框顶。</summary>
         const float ProfileVerticalNudge = 0.017f;
 
-        public static void ApplyProfileOverlay(Image artImage, RectTransform cardRoot, Sprite sprite)
+        // 镂空卡框（74×106）圆窗外扩约 1.5 像素：卡图边缘藏在圆环下面，不留缝
+        static readonly Vector2 WindowAnchorMin = new(0.222f, 0.494f);
+        static readonly Vector2 WindowAnchorMax = new(0.778f, 0.949f);
+
+        public static void ApplyProfileOverlay(Image artImage, RectTransform cardRoot, Sprite sprite, bool behindFrame)
         {
             if (artImage == null || cardRoot == null)
                 return;
@@ -26,8 +30,10 @@ namespace Grimhand.Presentation.Battle
 
             artRt.localRotation = Quaternion.identity;
             artRt.localScale = Vector3.one;
-            artRt.anchorMin = new Vector2(ProfileAnchorMin.x, ProfileAnchorMin.y + ProfileVerticalNudge);
-            artRt.anchorMax = new Vector2(ProfileAnchorMax.x, ProfileAnchorMax.y + ProfileVerticalNudge);
+            artRt.anchorMin = behindFrame ? WindowAnchorMin
+                : new Vector2(ProfileAnchorMin.x, ProfileAnchorMin.y + ProfileVerticalNudge);
+            artRt.anchorMax = behindFrame ? WindowAnchorMax
+                : new Vector2(ProfileAnchorMax.x, ProfileAnchorMax.y + ProfileVerticalNudge);
             artRt.offsetMin = Vector2.zero;
             artRt.offsetMax = Vector2.zero;
             artRt.pivot = new Vector2(0.5f, 0.5f);

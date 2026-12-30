@@ -14,6 +14,24 @@ using Grimhand.Expedition.Model;
 
 namespace Grimhand.Presentation.Battle
 {
+    public enum ActionOrderTargetKind
+    {
+        /// <summary>尚未决定，或意图未看破。</summary>
+        Unknown,
+        Unit,
+        Self,
+        AllFoes
+    }
+
+    public struct ActionOrderTarget
+    {
+        public ActionOrderTargetKind Kind;
+        public string Name;
+        public string CharacterDefinitionId;
+        public bool IsEnemyUnit;
+        public MonsterVariant Variant;
+    }
+
     public struct ActionOrderVisualEntry
     {
         public int OrderIndex;
@@ -21,10 +39,18 @@ namespace Grimhand.Presentation.Battle
         public bool IsHidden;
         /// <summary>卡牌上方标题（卡名；隐藏时为 ?）。</summary>
         public string CardTitle;
-        /// <summary>卡牌下方：出卡者→目标（如 哥布林1→AOE）。</summary>
-        public string OwnerArrowTarget;
+        public string OwnerCombatantId;
+        /// <summary>出牌者名字（同名怪物带编号）。</summary>
+        public string OwnerName;
+        /// <summary>卡牌下方的目标标签。</summary>
+        public ActionOrderTarget Target;
         /// <summary>兼容旧用法；优先用 CardTitle。</summary>
         public string DisplayName;
+        public bool IsEnemy;
+        /// <summary>悬停手牌时的插入预览，尚未真正选择。</summary>
+        public bool IsGhost;
+        /// <summary>顺序牌在当前位置会触发时的条件名（先手 / 压轴 / 接力 / 截击），否则为空。</summary>
+        public string TriggeredOrderName;
     }
 
     /// <summary>战斗 UI 文本格式化。</summary>
@@ -112,67 +138,53 @@ namespace Grimhand.Presentation.Battle
         public static string FormatActionOrderCardTitle(CardInstanceState card, bool hidden) =>
             hidden || card == null ? "?" : (card.DisplayName ?? "?");
 
-        public static string FormatActionOrderOwnerArrowTarget(
+        public static ActionOrderTarget DescribeActionOrderTarget(
             BattleState state,
             CombatantState owner,
             CardInstanceState card,
             bool hidden,
             string assignedTargetId = null)
         {
-            var ownerName = owner != null ? FormatCombatantDisambiguatedName(state, owner) : "?";
-            var target = FormatActionOrderTargetLabel(state, owner, card, hidden, assignedTargetId);
-            return $"{ownerName}→{target}";
-        }
-
-        public static string FormatActionOrderTargetLabel(
-            BattleState state,
-            CombatantState owner,
-            CardInstanceState card,
-            bool hidden,
-            string assignedTargetId = null)
-        {
-            if (hidden)
-                return "?";
-            if (state == null || card == null)
-                return "?";
+            var unknown = new ActionOrderTarget { Kind = ActionOrderTargetKind.Unknown, Name = "？" };
+            if (hidden || state == null || card == null)
+                return unknown;
 
             if (CardPreviewRules.CardUsesAoeEnemyPreview(card) || CardHasAllEnemiesTarget(card))
-                return "AOE";
+                return new ActionOrderTarget { Kind = ActionOrderTargetKind.AllFoes, Name = "全体" };
 
             if (CardTargetsSelfOnly(card))
-                return "自己";
+                return DescribeTargetUnit(state, owner, owner);
 
             if (!string.IsNullOrEmpty(assignedTargetId))
             {
                 var assigned = state.GetCombatant(assignedTargetId);
                 if (assigned != null && assigned.IsAlive)
-                {
-                    if (owner != null && assigned.Id == owner.Id)
-                        return "自己";
-                    return FormatCombatantDisambiguatedName(state, assigned);
-                }
+                    return DescribeTargetUnit(state, owner, assigned);
             }
 
-            if (owner != null && owner.Team == TeamSide.Enemy)
+            // 玩家的牌要选目标而还没选
+            if (owner != null && owner.Team != TeamSide.Enemy
+                && CardRules.GetRequiredTargetPick(card) != TargetPickSide.None)
+                return new ActionOrderTarget { Kind = ActionOrderTargetKind.Unknown, Name = "选择目标" };
+
+            var predicted = owner != null ? TargetRules.PredictIntentTarget(state, owner, card) : null;
+            return predicted == null ? unknown : DescribeTargetUnit(state, owner, predicted);
+        }
+
+        static ActionOrderTarget DescribeTargetUnit(BattleState state, CombatantState owner, CombatantState target)
+        {
+            if (target == null)
+                return new ActionOrderTarget { Kind = ActionOrderTargetKind.Unknown, Name = "？" };
+
+            var self = owner != null && owner.Id == target.Id;
+            return new ActionOrderTarget
             {
-                var predicted = TargetRules.PredictIntentTarget(state, owner, card);
-                if (predicted == null)
-                    return "?";
-                if (predicted.Id == owner.Id)
-                    return "自己";
-                return FormatCombatantDisambiguatedName(state, predicted);
-            }
-
-            // 玩家牌未选目标
-            if (CardRules.GetRequiredTargetPick(card) != TargetPickSide.None)
-                return "?";
-
-            var fallback = owner != null ? TargetRules.PredictIntentTarget(state, owner, card) : null;
-            if (fallback == null)
-                return "?";
-            if (owner != null && fallback.Id == owner.Id)
-                return "自己";
-            return FormatCombatantDisambiguatedName(state, fallback);
+                Kind = self ? ActionOrderTargetKind.Self : ActionOrderTargetKind.Unit,
+                Name = self ? "自己" : FormatCombatantDisambiguatedName(state, target),
+                CharacterDefinitionId = target.CharacterDefinitionId,
+                IsEnemyUnit = target.Team == TeamSide.Enemy,
+                Variant = MonsterVariantCatalog.Of(target)
+            };
         }
 
         static bool CardHasAllEnemiesTarget(CardInstanceState card)
@@ -360,16 +372,17 @@ namespace Grimhand.Presentation.Battle
                     lines.Add(clause);
             }
 
-            var assignedId = draft?.GetAssignedTarget(card.InstanceId);
-            if (!string.IsNullOrEmpty(assignedId))
-            {
-                var assigned = state.GetCombatant(assignedId);
-                if (assigned != null)
-                    lines.Add($"→ {assigned.DisplayName}");
-            }
-
             if (card.DefinitionId == PassiveCardMechanicsRules.EndlessBladeCardId)
                 lines.Add("使用后此牌伤害在本场战斗中翻倍");
+
+            // 升级后的顺序牌仍要写明满足行动条件时的加成。
+            if (OrderCardRules.IsOrderCard(card.DefinitionId)
+                && CardDescriptionCatalog.TryGetByCardId(card.DefinitionId, out var orderText))
+            {
+                var bonusStart = orderText.LastIndexOf('。') + 1;
+                if (bonusStart > 0 && bonusStart < orderText.Length)
+                    lines.Add(orderText.Substring(bonusStart));
+            }
 
             if (card.DefinitionId == PassiveCardMechanicsRules.SandSpearReforgeCardId)
             {
@@ -1190,7 +1203,13 @@ namespace Grimhand.Presentation.Battle
                 {
                     var def = StatusCatalog.Get(action.StatusId);
                     var name = def?.DisplayName ?? action.StatusId;
-                    return PrefixTarget(usesPick ? "" : target, $"施加 {name} {stacksText} 层{dur}");
+                    var clause = name switch
+                    {
+                        "增伤" or "减伤" or "强固" => $"获得 {stacksText}% {name}{dur}",
+                        "破损" => $"施加 {stacksText}% {name}{dur}",
+                        _ => $"施加 {name} {stacksText} 层{dur}"
+                    };
+                    return PrefixTarget(usesPick ? "" : target, clause);
                 }
             }
         }
@@ -1806,7 +1825,7 @@ namespace Grimhand.Presentation.Battle
                 case StatusCatalog.Poison:
                     return "回合开始每层 1 伤害，无视护甲";
                 case StatusCatalog.Burn:
-                    return "回合结束每层 2 伤害";
+                    return "回合开始时每层造成2伤害，会先扣除护甲";
                 case StatusCatalog.Weaken:
                     return AppendStatusDurationLine(
                         $"造成的伤害减少 {status.Stacks}%（每层 -1%）",
@@ -2234,15 +2253,25 @@ namespace Grimhand.Presentation.Battle
                     Card = card,
                     IsHidden = hidden,
                     CardTitle = FormatActionOrderCardTitle(card, hidden),
-                    OwnerArrowTarget = FormatActionOrderOwnerArrowTarget(state, owner, card, hidden, assignedId),
+                    OwnerCombatantId = owner?.Id,
+                    OwnerName = owner != null ? FormatCombatantDisambiguatedName(state, owner) : "",
+                    Target = DescribeActionOrderTarget(state, owner, card, hidden, assignedId),
                     DisplayName = owner != null && owner.Team == TeamSide.Enemy
                         ? FormatEnemyActionOrderLabel(state, owner, card, hidden)
-                        : (hidden ? "?" : card.DisplayName)
+                        : (hidden ? "?" : card.DisplayName),
+                    IsEnemy = owner != null && owner.Team == TeamSide.Enemy,
+                    TriggeredOrderName = ResolveTriggeredOrderName(state, resolutionSteps, card)
                 });
             }
 
             return entries;
         }
+
+        static string ResolveTriggeredOrderName(
+            BattleState state, IReadOnlyList<ResolutionStep> steps, CardInstanceState card) =>
+            OrderCardRules.IsSatisfied(state, steps, card.InstanceId)
+                ? OrderCardRules.GetConditionName(OrderCardRules.GetCondition(card.DefinitionId))
+                : "";
 
         public static List<ActionOrderVisualEntry> BuildActionOrderVisualEntries(
             BattleState state,
@@ -2272,10 +2301,14 @@ namespace Grimhand.Presentation.Battle
                     Card = card,
                     IsHidden = hidden,
                     CardTitle = FormatActionOrderCardTitle(card, hidden),
-                    OwnerArrowTarget = FormatActionOrderOwnerArrowTarget(state, owner, card, hidden, assignedId),
+                    OwnerCombatantId = owner?.Id,
+                    OwnerName = owner != null ? FormatCombatantDisambiguatedName(state, owner) : "",
+                    Target = DescribeActionOrderTarget(state, owner, card, hidden, assignedId),
                     DisplayName = owner != null && owner.Team == TeamSide.Enemy
                         ? FormatEnemyActionOrderLabel(state, owner, card, hidden)
-                        : (hidden ? "?" : card.DisplayName)
+                        : (hidden ? "?" : card.DisplayName),
+                    IsEnemy = owner != null && owner.Team == TeamSide.Enemy,
+                    TriggeredOrderName = ResolveTriggeredOrderName(state, resolutionSteps, card)
                 });
             }
 
@@ -2310,8 +2343,11 @@ namespace Grimhand.Presentation.Battle
                     Card = card,
                     IsHidden = intent.IsHidden,
                     CardTitle = FormatActionOrderCardTitle(card, intent.IsHidden),
-                    OwnerArrowTarget = FormatActionOrderOwnerArrowTarget(state, owner, card, intent.IsHidden),
-                    DisplayName = FormatEnemyActionOrderLabel(state, owner, card, intent.IsHidden)
+                    OwnerCombatantId = owner?.Id,
+                    OwnerName = owner != null ? FormatCombatantDisambiguatedName(state, owner) : "",
+                    Target = DescribeActionOrderTarget(state, owner, card, intent.IsHidden),
+                    DisplayName = FormatEnemyActionOrderLabel(state, owner, card, intent.IsHidden),
+                    IsEnemy = true
                 });
             }
 
@@ -2587,7 +2623,7 @@ namespace Grimhand.Presentation.Battle
                 case ExpeditionNodeType.Treasure: return "宝箱";
                 case ExpeditionNodeType.Event: return "事件";
                 case ExpeditionNodeType.Shop: return "流浪商人";
-                case ExpeditionNodeType.Shrine: return "祭坛";
+                case ExpeditionNodeType.Shrine: return "营火祭坛";
                 case ExpeditionNodeType.Boss: return "Boss";
                 default: return type.ToString();
             }
@@ -2709,14 +2745,6 @@ namespace Grimhand.Presentation.Battle
                 return false;
 
             var lines = new List<string> { excelText.Trim() };
-
-            var assignedId = draft?.GetAssignedTarget(card.InstanceId);
-            if (!string.IsNullOrEmpty(assignedId) && state != null)
-            {
-                var assigned = state.GetCombatant(assignedId);
-                if (assigned != null)
-                    lines.Add($"→ {assigned.DisplayName}");
-            }
 
             if (card.DefinitionId == PassiveCardMechanicsRules.EndlessBladeCardId)
                 lines.Add("使用后此牌伤害在本场战斗中翻倍");

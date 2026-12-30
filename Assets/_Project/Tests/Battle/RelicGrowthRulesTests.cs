@@ -9,24 +9,24 @@ namespace Grimhand.Battle.Tests
     public class RelicGrowthRulesTests
     {
         [Test]
-        public void GrowthTiersForFloor_MatchesEveryTwentyLayers()
+        public void GrowthTiersForFloor_MatchesEveryChapter()
         {
-            Assert.AreEqual(0, RelicGrowthRules.GrowthTiersForFloor(18));
-            Assert.AreEqual(0, RelicGrowthRules.GrowthTiersForFloor(19));
-            Assert.AreEqual(1, RelicGrowthRules.GrowthTiersForFloor(20));
-            Assert.AreEqual(1, RelicGrowthRules.GrowthTiersForFloor(21));
-            Assert.AreEqual(1, RelicGrowthRules.GrowthTiersForFloor(39));
+            Assert.AreEqual(0, RelicGrowthRules.GrowthTiersForFloor(13));
+            Assert.AreEqual(0, RelicGrowthRules.GrowthTiersForFloor(14));
+            Assert.AreEqual(1, RelicGrowthRules.GrowthTiersForFloor(15));
+            Assert.AreEqual(1, RelicGrowthRules.GrowthTiersForFloor(16));
+            Assert.AreEqual(1, RelicGrowthRules.GrowthTiersForFloor(29));
+            Assert.AreEqual(2, RelicGrowthRules.GrowthTiersForFloor(30));
             Assert.AreEqual(2, RelicGrowthRules.GrowthTiersForFloor(40));
-            Assert.AreEqual(2, RelicGrowthRules.GrowthTiersForFloor(50));
         }
 
         [Test]
-        public void AcquireAtFloor18_StartsAtTier0_ThenSyncAt20()
+        public void AcquireAtFloor13_StartsAtTier0_ThenSyncAt15()
         {
             var tiers = new Dictionary<string, int>();
             var relics = new List<string> { RelicIds.Bonfire };
 
-            RelicGrowthRules.OnRelicAcquired(tiers, RelicIds.Bonfire, 18);
+            RelicGrowthRules.OnRelicAcquired(tiers, RelicIds.Bonfire, 13);
             Assert.AreEqual(0, tiers[RelicIds.Bonfire]);
 
             RelicGrowthRules.SyncFloorGrowth(tiers, relics, 20);
@@ -45,10 +45,10 @@ namespace Grimhand.Battle.Tests
         }
 
         [Test]
-        public void AcquireAtFloor50_AppliesTwoGrowthTiers()
+        public void AcquireAtFloor40_AppliesTwoGrowthTiers()
         {
             var tiers = new Dictionary<string, int>();
-            RelicGrowthRules.OnRelicAcquired(tiers, RelicIds.FlameSword, 50);
+            RelicGrowthRules.OnRelicAcquired(tiers, RelicIds.FlameSword, 40);
 
             Assert.AreEqual(2, tiers[RelicIds.FlameSword]);
 

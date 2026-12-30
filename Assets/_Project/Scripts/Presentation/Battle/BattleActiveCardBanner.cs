@@ -105,6 +105,10 @@ namespace Grimhand.Presentation.Battle
                 onHoverEnter: null,
                 onHoverExit: null);
 
+            var actor = state.GetCombatant(Grimhand.Battle.Rules.PositionRules.GetOwnerCombatantId(state, card));
+            if (actor != null)
+                _cardView.SetOwnerName(actor.DisplayName);
+
             _bannerRoot.gameObject.SetActive(true);
             _bannerRoot.SetAsLastSibling();
         }

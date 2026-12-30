@@ -10,7 +10,8 @@ namespace Grimhand.Expedition
     public static class MetaShopCatalog
     {
         public const string CollectionCapacityUpgradeId = "upgrade_card_limit";
-        public const int CollectionCapacityUpgradePrice = 1000;
+        public const int CollectionCapacityUpgradePrice = 300;
+        public const int CollectionCapacityUpgradeAmount = 5;
 
         public sealed class Offer
         {
@@ -31,7 +32,7 @@ namespace Grimhand.Expedition
                 OfferId = CardPackIds.Common,
                 PackId = CardPackIds.Common,
                 DisplayName = "",
-                Price = 500,
+                Price = 150,
                 Hint = "一次开出 3 张卡牌，全部加入收藏。"
             },
             new()
@@ -40,7 +41,7 @@ namespace Grimhand.Expedition
                 OfferId = CardPackIds.Advanced,
                 PackId = CardPackIds.Advanced,
                 DisplayName = "",
-                Price = 2000,
+                Price = 350,
                 Hint = "一次开出 3 张卡牌，全部加入收藏。"
             },
             new()
@@ -49,7 +50,7 @@ namespace Grimhand.Expedition
                 OfferId = CardPackIds.Master,
                 PackId = CardPackIds.Master,
                 DisplayName = "",
-                Price = 5000,
+                Price = 800,
                 Hint = "一次开出 3 张卡牌，全部加入收藏。"
             },
             new()
@@ -59,7 +60,7 @@ namespace Grimhand.Expedition
                 PackId = "",
                 DisplayName = "升级卡牌收藏上限",
                 Price = CollectionCapacityUpgradePrice,
-                Hint = "花费金币将军营收藏上限 +1（最高 100）。"
+                Hint = "花费金币将军营收藏上限 +5（最高 100）。"
             }
         };
 

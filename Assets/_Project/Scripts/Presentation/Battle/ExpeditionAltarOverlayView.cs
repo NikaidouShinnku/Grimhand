@@ -71,10 +71,11 @@ namespace Grimhand.Presentation.Battle
         }
 
         // 一级四服务 2×2：压低高度，避开「选择一项祭坛服务」
-        static readonly HubNormRect HubZoneSummon = new(0.120f, 0.340f, 0.480f, 0.575f);
-        static readonly HubNormRect HubZoneDistribute = new(0.520f, 0.340f, 0.880f, 0.575f);
-        static readonly HubNormRect HubZoneRest = new(0.120f, 0.080f, 0.480f, 0.315f);
-        static readonly HubNormRect HubZoneEngraving = new(0.520f, 0.080f, 0.880f, 0.315f);
+        static readonly HubNormRect HubZoneCampfire = new(0.080f, 0.375f, 0.350f, 0.585f);
+        static readonly HubNormRect HubZoneSummon = new(0.365f, 0.375f, 0.635f, 0.585f);
+        static readonly HubNormRect HubZoneDistribute = new(0.650f, 0.375f, 0.920f, 0.585f);
+        static readonly HubNormRect HubZoneRest = new(0.222f, 0.145f, 0.492f, 0.355f);
+        static readonly HubNormRect HubZoneEngraving = new(0.507f, 0.145f, 0.777f, 0.355f);
         static readonly HubNormRect HubZoneXpIcon = new(0.415f, 0.900f, 0.455f, 0.960f);
         static readonly HubNormRect HubZoneXpText = new(0.458f, 0.905f, 0.520f, 0.955f);
         static readonly HubNormRect HubZoneGoldIcon = new(0.530f, 0.895f, 0.575f, 0.960f);
@@ -118,6 +119,8 @@ namespace Grimhand.Presentation.Battle
         Button _backButton;
         Text _footerHintText;
         Button _leaveButton;
+        readonly System.Collections.Generic.Dictionary<AltarService, CanvasGroup> _serviceGroups = new();
+        Text _serviceLimitText;
         Image _panelImage;
         RectTransform _panelRt;
         RectTransform _hubLayer;
@@ -303,6 +306,20 @@ namespace Grimhand.Presentation.Battle
             {
                 case AltarScreen.Hub:
                     // 一级热区在 _hubLayer，模板已含标题文案
+                    foreach (var pair in _serviceGroups)
+                    {
+                        var usable = pair.Key == AltarService.Campfire
+                            ? _session.Expedition.CanUseAltarCampfire()
+                            : _session.Expedition.CanUseAltarService(pair.Key);
+                        pair.Value.alpha = usable ? 1f : 0.45f;
+                        pair.Value.interactable = usable;
+                    }
+
+                    var remaining = DifficultyRules.RemainingAltarServices(run);
+                    _serviceLimitText.gameObject.SetActive(remaining >= 0);
+                    _serviceLimitText.text = remaining > 0
+                        ? $"残破祭坛：还能使用 {remaining} 种服务"
+                        : "残破祭坛：力量已经耗尽";
                     break;
                 case AltarScreen.SummonCards:
                     BuildSummonScreen(_contentHost, run);
@@ -338,18 +355,27 @@ namespace Grimhand.Presentation.Battle
             _hubLayer = CreateRect("HubLayer", panelRt);
             StretchFull(_hubLayer);
 
-            CreateHubOptionButton(
-                _hubLayer, "Summon", HubZoneSummon, "◫", "召唤卡牌",
+            var campfire = CreateHubOptionButton(
+                _hubLayer, "Campfire", HubZoneCampfire, "♨", "营火休整",
+                $"免费，全队回复 {ExpeditionRecoveryRules.CampfireHealPercent}% 最大生命\n每座祭坛一次",
+                () =>
+                {
+                    if (_session.UseAltarCampfire())
+                        Refresh();
+                });
+            LimitService(campfire, AltarService.Campfire);
+            LimitService(CreateHubOptionButton(
+                _hubLayer, "Summon", HubZoneSummon, "◎", "召唤卡牌",
                 "从收藏取出卡牌，加入或替换卡组",
-                () => { _screen = AltarScreen.SummonCards; Refresh(); });
-            CreateHubOptionButton(
+                () => { _screen = AltarScreen.SummonCards; Refresh(); }), AltarService.Summon);
+            LimitService(CreateHubOptionButton(
                 _hubLayer, "Distribute", HubZoneDistribute, "★", "分配经验",
                 "花费经验强化角色与卡牌",
-                () => { _screen = AltarScreen.DistributeXp; Refresh(); });
-            CreateHubOptionButton(
+                () => { _screen = AltarScreen.DistributeXp; Refresh(); }), AltarService.Upgrade);
+            LimitService(CreateHubOptionButton(
                 _hubLayer, "Rest", HubZoneRest, "♥", "休息回复",
                 "花费金币或经验，恢复全队生命",
-                () => { _screen = AltarScreen.RestRecovery; Refresh(); });
+                () => { _screen = AltarScreen.RestRecovery; Refresh(); }), AltarService.Rest);
             _engravingHubButton = CreateHubOptionButton(
                 _hubLayer, "Engraving", HubZoneEngraving, "◆", "刻印",
                 "将局内卡牌带出至军营收藏",
@@ -359,7 +385,16 @@ namespace Grimhand.Presentation.Battle
                     _screen = AltarScreen.Engraving;
                     Refresh();
                 });
+            LimitService(_engravingHubButton, AltarService.Engrave);
+
+            _serviceLimitText = CreateStaticText(_hubLayer, "", 22, FontStyle.Bold, TextAnchor.MiddleCenter);
+            ApplyHubNormRect(_serviceLimitText.rectTransform, new HubNormRect(0.25f, 0.095f, 0.75f, 0.14f));
+            _serviceLimitText.color = TitleGold;
+            _serviceLimitText.gameObject.SetActive(false);
         }
+
+        void LimitService(RectTransform option, AltarService service) =>
+            _serviceGroups[service] = option.gameObject.AddComponent<CanvasGroup>();
 
         RectTransform CreateHubOptionButton(
             Transform parent,
@@ -402,7 +437,7 @@ namespace Grimhand.Presentation.Battle
             StretchBand(titleText.rectTransform, 0.42f, 0.62f);
             titleText.color = TextMain;
 
-            var descText = CreateStaticText(visualGo, desc, 14, FontStyle.Normal, TextAnchor.UpperCenter);
+            var descText = CreateStaticText(visualGo, desc, 17, FontStyle.Normal, TextAnchor.UpperCenter);
             StretchBand(descText.rectTransform, 0.06f, 0.40f);
             descText.color = TextMuted;
             descText.horizontalOverflow = HorizontalWrapMode.Wrap;
@@ -904,7 +939,7 @@ namespace Grimhand.Presentation.Battle
             StretchBand(titleText.rectTransform, 0.58f, 0.88f);
             titleText.color = TextMain;
 
-            var descText = CreateStaticText(go, desc, 16, FontStyle.Normal, TextAnchor.UpperCenter);
+            var descText = CreateStaticText(go, desc, 18, FontStyle.Normal, TextAnchor.UpperCenter);
             StretchBand(descText.rectTransform, 0.10f, 0.56f);
             descText.color = TextMuted;
             descText.horizontalOverflow = HorizontalWrapMode.Wrap;
@@ -2104,7 +2139,7 @@ namespace Grimhand.Presentation.Battle
             textGo.transform.SetParent(rowGo.transform, false);
             textGo.GetComponent<LayoutElement>().preferredWidth = 96f;
             var amountText = textGo.GetComponent<Text>();
-            amountText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            amountText.font = Grimhand.Presentation.UiFonts.Body;
             amountText.fontSize = 28;
             amountText.fontStyle = FontStyle.Bold;
             amountText.alignment = TextAnchor.MiddleLeft;
@@ -2333,6 +2368,7 @@ namespace Grimhand.Presentation.Battle
             var visual = CardVisualResolver.Resolve(preview, _cardCatalog, _characterVisuals, _definitions);
             var statsLine = BattleUiFormatters.BuildCardStatsLinePreview(preview, _definitions);
             cardView.BindWithCard(preview, visual, false, false, false, "", statsLine, _uiIcons, _characterVisuals, null, null, null);
+            CardKeywordHover.Attach(parent.gameObject, cardView);
             var cg = cardView.GetComponent<CanvasGroup>();
             if (cg != null)
                 cg.blocksRaycasts = false;
@@ -2664,7 +2700,8 @@ namespace Grimhand.Presentation.Battle
             if (_titleLeftText != null)
             {
                 ApplyHubNormRect(_titleLeftText.rectTransform, HubZoneTitleLeft);
-                _titleLeftText.gameObject.SetActive(!secondaryChrome);
+                // 祭坛图上已有标题
+                _titleLeftText.gameObject.SetActive(false);
             }
 
             if (_xpHeaderIcon != null)
@@ -3159,7 +3196,7 @@ namespace Grimhand.Presentation.Battle
             var go = new GameObject("Text", typeof(RectTransform), typeof(Text));
             go.transform.SetParent(parent, false);
             var label = go.GetComponent<Text>();
-            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.font = Grimhand.Presentation.UiFonts.Body;
             label.fontSize = size;
             label.fontStyle = style;
             label.alignment = anchor;

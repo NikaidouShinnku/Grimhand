@@ -52,13 +52,13 @@ namespace Grimhand.Presentation.Battle
             var titleGo = new GameObject("Title", typeof(RectTransform), typeof(Text));
             titleGo.transform.SetParent(_content, false);
             _title = titleGo.GetComponent<Text>();
-            Style(_title, 16, TextAnchor.UpperLeft);
+            Style(_title, 19, TextAnchor.UpperLeft);
             StretchTop(_title.rectTransform);
 
             var bodyGo = new GameObject("Body", typeof(RectTransform), typeof(Text));
             bodyGo.transform.SetParent(_content, false);
             _body = bodyGo.GetComponent<Text>();
-            Style(_body, 14, TextAnchor.UpperLeft);
+            Style(_body, 17, TextAnchor.UpperLeft);
             _body.fontStyle = FontStyle.Normal;
             StretchTop(_body.rectTransform);
         }
@@ -77,19 +77,7 @@ namespace Grimhand.Presentation.Battle
             if (_panelBg == null)
                 return;
 
-            var plate = icons != null ? icons.UiInformationPlate : null;
-            if (plate != null)
-            {
-                _panelBg.sprite = plate;
-                _panelBg.type = Image.Type.Simple;
-                _panelBg.preserveAspect = false;
-                _panelBg.color = Color.white;
-            }
-            else
-            {
-                _panelBg.sprite = null;
-                _panelBg.color = new Color(0.04f, 0.05f, 0.08f, 0.98f);
-            }
+            UiSkin.ApplyInfoPlate(_panelBg);
         }
 
         public void BindHover(GameObject target, string title, string body, bool showTitle = true)
@@ -316,7 +304,7 @@ namespace Grimhand.Presentation.Battle
 
         static void Style(Text text, int size, TextAnchor anchor)
         {
-            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            text.font = Grimhand.Presentation.UiFonts.Body;
             text.fontSize = size;
             text.fontStyle = FontStyle.Bold;
             text.color = Color.white;

@@ -287,7 +287,7 @@ namespace Grimhand.Presentation.Battle
             _battleEndHandled = false;
             _turnLog.Reset();
             _consumablesUsedThisBattle.Clear();
-            AddLog($"第 {Expedition.CurrentBattleNumber}/{Expedition.Run.TargetBattleCount} 场 — 种子 {config.Seed}");
+            AddLog($"第 {Expedition.CurrentBattleNumber} 层战斗开始");
             AddLog("队伍 HP: " + BattleUiFormatters.FormatPartyHpLine(Expedition.Run.Party));
             NotifyChanged();
         }
@@ -864,6 +864,16 @@ namespace Grimhand.Presentation.Battle
             NotifyChanged();
         }
 
+        public bool ExtractFromExpedition()
+        {
+            if (Expedition?.TryExtract() != true)
+                return false;
+
+            AddLog("队伍已撤离。");
+            NotifyChanged();
+            return true;
+        }
+
         public bool SelectRoute(int routeIndex)
         {
             if (Expedition == null)
@@ -1003,6 +1013,26 @@ namespace Grimhand.Presentation.Battle
             if (!string.IsNullOrEmpty(Expedition.Run.LastEventMessage))
                 AddLog(Expedition.Run.LastEventMessage);
 
+            NotifyChanged();
+            return true;
+        }
+
+        public bool RemoveCardAtShop(string memberId, string deckCardKey)
+        {
+            if (Expedition?.TryRemoveCardAtShop(memberId, deckCardKey) != true)
+                return false;
+
+            AddLog(Expedition.Run.LastEventMessage);
+            NotifyChanged();
+            return true;
+        }
+
+        public bool UseAltarCampfire()
+        {
+            if (Expedition?.TryUseAltarCampfire() != true)
+                return false;
+
+            AddLog(Expedition.Run.LastEventMessage);
             NotifyChanged();
             return true;
         }
@@ -1454,6 +1484,7 @@ namespace Grimhand.Presentation.Battle
                 return;
 
             _battleEndHandled = true;
+            GameAudioService.Instance.PlayBattleEnd(state.Outcome == BattleOutcome.PlayerVictory);
 
             if (Expedition.Run.IsTrainingGround)
             {

@@ -8,16 +8,13 @@ namespace Grimhand.Presentation.Battle
     [DisallowMultipleComponent]
     public sealed class BattleTurnDetailPanelView : MonoBehaviour
     {
-        const float PanelWidth = 520f;
-        const float PanelHeight = 560f;
-        // 左下三按钮（约 8+96）右侧，避免盖住
-        const float PanelLeft = 120f;
-        const float PanelBottom = 12f;
+        const float PanelWidth = 860f;
+        const float PanelHeight = 720f;
 
-        const int DetailLayoutVersion = 5;
+        const int DetailLayoutVersion = 6;
         const float ScrollbarWidth = 18f;
         // 相对面板右缘内缩，避免贴住装饰边框
-        const float ScrollbarInsetRight = 14f;
+        const float ScrollbarInsetRight = 30f;
         int _layoutVersion;
 
         BattleSession _session;
@@ -160,10 +157,8 @@ namespace Grimhand.Presentation.Battle
             var go = new GameObject("TurnDetailPanel", typeof(RectTransform), typeof(Image));
             go.transform.SetParent(battleRoot, false);
             _panel = go.GetComponent<RectTransform>();
-            _panel.anchorMin = new Vector2(0f, 0f);
-            _panel.anchorMax = new Vector2(0f, 0f);
-            _panel.pivot = new Vector2(0f, 0f);
-            _panel.anchoredPosition = new Vector2(PanelLeft, PanelBottom);
+            _panel.anchorMin = _panel.anchorMax = _panel.pivot = new Vector2(0.5f, 0.5f);
+            _panel.anchoredPosition = Vector2.zero;
             _panel.sizeDelta = new Vector2(PanelWidth, PanelHeight);
 
             var bg = go.GetComponent<Image>();
@@ -176,7 +171,7 @@ namespace Grimhand.Presentation.Battle
             titleBarRt.anchorMax = new Vector2(1f, 1f);
             titleBarRt.pivot = new Vector2(0.5f, 1f);
             titleBarRt.anchoredPosition = Vector2.zero;
-            titleBarRt.sizeDelta = new Vector2(0f, 44f);
+            titleBarRt.sizeDelta = new Vector2(0f, 84f);
             var titleBg = titleGo.GetComponent<Image>();
             titleBg.color = Color.clear;
             titleBg.raycastTarget = true;
@@ -188,15 +183,15 @@ namespace Grimhand.Presentation.Battle
             var titleRt = titleTextGo.GetComponent<RectTransform>();
             titleRt.anchorMin = Vector2.zero;
             titleRt.anchorMax = Vector2.one;
-            titleRt.offsetMin = new Vector2(28f, -4f);
-            titleRt.offsetMax = new Vector2(-12f, -8f);
+            titleRt.offsetMin = Vector2.zero;
+            titleRt.offsetMax = new Vector2(0f, -14f);
             var title = titleTextGo.GetComponent<Text>();
-            title.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            title.fontSize = 20;
+            title.font = Grimhand.Presentation.UiFonts.Body;
+            title.fontSize = 34;
             title.fontStyle = FontStyle.Bold;
-            title.alignment = TextAnchor.MiddleLeft;
-            title.color = Color.white;
-            title.text = "明细";
+            title.alignment = TextAnchor.MiddleCenter;
+            title.color = UiSkin.Gold;
+            title.text = "战斗明细";
             title.raycastTarget = false;
             foreach (var fx in title.GetComponents<Shadow>())
                 Destroy(fx);
@@ -206,8 +201,8 @@ namespace Grimhand.Presentation.Battle
             var scrollRt = scrollGo.GetComponent<RectTransform>();
             scrollRt.anchorMin = new Vector2(0f, 0f);
             scrollRt.anchorMax = new Vector2(1f, 1f);
-            scrollRt.offsetMin = new Vector2(16f, 16f);
-            scrollRt.offsetMax = new Vector2(-(ScrollbarInsetRight + ScrollbarWidth + 6f), -52f);
+            scrollRt.offsetMin = new Vector2(52f, 40f);
+            scrollRt.offsetMax = new Vector2(-(ScrollbarInsetRight + ScrollbarWidth + 12f), -96f);
             var scrollBg = scrollGo.GetComponent<Image>();
             scrollBg.color = Color.clear;
             scrollBg.raycastTarget = true;
@@ -244,8 +239,9 @@ namespace Grimhand.Presentation.Battle
             bodyRt.sizeDelta = new Vector2(-16f, 0f);
 
             _bodyText = bodyGo.GetComponent<Text>();
-            _bodyText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            _bodyText.fontSize = 16;
+            _bodyText.font = Grimhand.Presentation.UiFonts.Body;
+            _bodyText.fontSize = 22;
+            _bodyText.lineSpacing = 1.15f;
             _bodyText.fontStyle = FontStyle.Normal;
             _bodyText.alignment = TextAnchor.UpperLeft;
             _bodyText.color = new Color(0.92f, 0.94f, 0.98f, 1f);
@@ -285,8 +281,8 @@ namespace Grimhand.Presentation.Battle
             scrollbarRt.pivot = new Vector2(1f, 0.5f);
             scrollbarRt.sizeDelta = new Vector2(ScrollbarWidth, 0f);
             scrollbarRt.anchoredPosition = new Vector2(-ScrollbarInsetRight, 0f);
-            scrollbarRt.offsetMin = new Vector2(scrollbarRt.offsetMin.x, 16f);
-            scrollbarRt.offsetMax = new Vector2(scrollbarRt.offsetMax.x, -52f);
+            scrollbarRt.offsetMin = new Vector2(scrollbarRt.offsetMin.x, 40f);
+            scrollbarRt.offsetMax = new Vector2(scrollbarRt.offsetMax.x, -96f);
 
             var barImg = scrollbarGo.GetComponent<Image>();
             barImg.color = Color.white;
@@ -337,20 +333,9 @@ namespace Grimhand.Presentation.Battle
             if (image == null)
                 return;
 
-            var plate = _icons != null ? _icons.UiEventPlate : null;
-            if (plate != null)
-            {
-                image.sprite = plate;
-                image.type = Image.Type.Simple;
-                image.preserveAspect = false;
-                image.color = Color.white;
-            }
-            else
-            {
-                image.sprite = null;
-                image.color = new Color(0.08f, 0.1f, 0.14f, 0.97f);
-            }
-
+            UiSkin.Slice(image, "panel", 1.6f);
+            image.preserveAspect = false;
+            image.color = Color.white;
             image.raycastTarget = true;
         }
     }

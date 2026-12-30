@@ -79,7 +79,7 @@ namespace Grimhand.Presentation.Battle
             rt.offsetMax = Vector2.zero;
 
             _fastLabel = labelGo.GetComponent<Text>();
-            _fastLabel.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            _fastLabel.font = Grimhand.Presentation.UiFonts.Body;
             _fastLabel.fontSize = 22;
             _fastLabel.fontStyle = FontStyle.Bold;
             _fastLabel.alignment = TextAnchor.LowerRight;

@@ -267,5 +267,35 @@ namespace Grimhand.Battle.Tests
             Assert.AreEqual(200, DifficultyRules.ScaleCarriedGold(200, 0));
             Assert.AreEqual(260, DifficultyRules.ScaleCarriedGold(200, 3));
         }
+
+        [Test]
+        public void AmbushSpeedLastsExactlyTheFirstTurn()
+        {
+            var config = Encounter("char_goblin");
+            config.Combatants[0].Speed = 5;
+            config.Combatants.Add(new CombatantConfig { Id = "h", Team = TeamSide.Player, CharacterDefinitionId = "char_knight", MaxHp = 50, Speed = 5 });
+            DifficultyRules.ApplyToBattle(config, DifficultyRules.EliteAmbush, isElite: true, isBoss: false);
+            var engine = new BattleEngine(config);
+            engine.StartBattle();
+            var enemy = engine.State.GetCombatant("e0");
+            Assert.AreEqual(8, StatusRules.GetEffectiveSpeed(engine.State, enemy));
+            engine.SkipPlayerTurn();
+            engine.FlushPendingEndOfTurn();
+            Assert.AreEqual(2, engine.State.TurnNumber);
+            Assert.AreEqual(5, StatusRules.GetEffectiveSpeed(engine.State, enemy));
+        }
+
+        [Test]
+        public void RunDifficultyAndAltarUseSurviveSaveAndCopy()
+        {
+            var run = new ExpeditionRunState { Difficulty = 7, CardAltar = new ExpeditionCardAltarState { SourceLayer = 5 } };
+            DifficultyRules.MarkAltarService(run, AltarService.Rest);
+            var config = new ExpeditionConfig();
+            config.CombatEncounters.Add(new BattleConfig());
+            Assert.IsTrue(ExpeditionRunSaveCodec.TryDeserialize(
+                ExpeditionRunSaveCodec.Serialize(run, 1), config, out var loaded, out _));
+            Assert.AreEqual(7, loaded.Difficulty);
+            Assert.AreEqual(AltarService.Rest, loaded.CardAltar.UsedServices);
+        }
     }
 }

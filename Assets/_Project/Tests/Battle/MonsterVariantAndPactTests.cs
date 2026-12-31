@@ -45,6 +45,40 @@ namespace Grimhand.Battle.Tests
             return state;
         }
 
+        [TestCase("char_goblin")]
+        [TestCase("char_slime")]
+        [TestCase("char_skeleton")]
+        [TestCase("char_skeleton_elite")]
+        [TestCase("char_wraith")]
+        [TestCase("char_wraith_elite")]
+        [TestCase("char_ogre")]
+        [TestCase("char_bat")]
+        [TestCase("char_explosive_skull")]
+        [TestCase("char_rat")]
+        [TestCase("char_chain_wraith")]
+        [TestCase("char_gargoyle")]
+        [TestCase("char_spider_lady")]
+        [TestCase("char_stone_golem")]
+        [TestCase("char_seahorse_guard")]
+        [TestCase("char_jellyfish_caster")]
+        [TestCase("char_mermaid_warrior")]
+        [TestCase("char_abyss_creature")]
+        [TestCase("char_corrupted_crab")]
+        [TestCase("char_phantom_captain")]
+        public void EveryAllowedVariantHasItsOwnRepaintedParts(string id)
+        {
+            var visuals = UnityEditor.AssetDatabase.LoadAssetAtPath<Grimhand.Content.CharacterVisualCatalogSO>(
+                "Assets/_Project/Data/CharacterVisualCatalog_Demo.asset");
+            for (var kind = MonsterVariant.Flame; kind <= MonsterVariant.Shadow; kind++)
+            {
+                var allowed = MonsterVariantAssigner.Allows(id, kind);
+                Assert.AreEqual(allowed, Presentation.Battle.MonsterVariantMaterials.Get(kind, visuals.GetPortrait(id)) != null,
+                    id + " 立绘 " + kind);
+                Assert.AreEqual(allowed, Presentation.Battle.MonsterVariantMaterials.Get(kind, visuals.GetCardPortrait(id)) != null,
+                    id + " 头像 " + kind);
+            }
+        }
+
         [Test]
         public void VariantsDependOnlyOnBattleSeedAndNeverRepeatInOneFight()
         {

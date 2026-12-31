@@ -1047,7 +1047,7 @@ namespace Grimhand.Presentation.Battle
                 _footStatusIcons?.Refresh(presentation.GetFootStatuses(unit.Id), uiIcons);
             else
                 _footStatusIcons?.Refresh(unit, uiIcons, state);
-            _portraitView?.SetDamageFloaterAbovePortrait();
+            _portraitView?.SetDamageFloaterOnBody();
 
             _showExpBar = showExpBar;
 

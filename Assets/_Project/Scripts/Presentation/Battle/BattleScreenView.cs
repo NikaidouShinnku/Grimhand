@@ -2196,6 +2196,7 @@ namespace Grimhand.Presentation.Battle
 
         void SetBattlefieldVisible(bool visible)
         {
+            BattleActionFocusOverlayLayer.SetVisible(transform, visible);
             foreach (var slot in playerSlots)
             {
                 if (slot != null)

@@ -4,62 +4,84 @@ using UnityEngine;
 
 namespace Grimhand.Presentation.Battle
 {
-    /// <summary>怪物变种的重新上色材质；同一种变种在立绘、头像、卡牌上用同一份。</summary>
+    /// <summary>
+    /// 怪物变种的局部换色：只改尾巴、翼膜、腰布这类小部位，身体保持原画。
+    /// 每种怪物、每种变种各有一张上色图，立绘和圆形头像共用。
+    /// </summary>
     public static class MonsterVariantMaterials
     {
-        static readonly int HighColor = Shader.PropertyToID("_HighColor");
-        static readonly int MidColor = Shader.PropertyToID("_MidColor");
-        static readonly int LowColor = Shader.PropertyToID("_LowColor");
-        static readonly int Strength = Shader.PropertyToID("_Strength");
-        static readonly int Pulse = Shader.PropertyToID("_Pulse");
+        const string Folder = "MonsterVariants/";
+        static readonly int VariantTexture = Shader.PropertyToID("_VariantTex");
+        static readonly int VariantUv = Shader.PropertyToID("_VariantUv");
+        static readonly Vector4 FullUv = new(1f, 1f, 0f, 0f);
 
-        static readonly Dictionary<MonsterVariant, Material> Cache = new();
+        static readonly Dictionary<(string Texture, MonsterVariant Variant), Material> Cache = new();
 
-        /// <summary>普通怪物返回 null，也就是用默认材质。</summary>
-        public static Material Get(MonsterVariant variant)
+        /// <summary>圆形头像取自立绘的哪一块（xy 缩放，zw 偏移）。</summary>
+        static readonly Dictionary<string, (string Body, Vector4 Uv)> Profiles = new()
         {
-            if (variant == MonsterVariant.None)
+            ["card_profile_goblin"] = ("goblin_idle_1024", new Vector4(1.8654f, 1.8654f, -0.4420f, -0.5110f)),
+            ["card_profile_slime"] = ("slime_idle_1024", new Vector4(1.8111f, 1.8111f, -0.5779f, -0.6093f)),
+            ["card_profile_skeleton"] = ("skeleton_idle_1024", new Vector4(1.2518f, 1.2518f, -0.1274f, -0.0495f)),
+            ["card_profile_skeleton2"] = ("skeleton2_idle_1024", new Vector4(1.1956f, 1.1956f, -0.0856f, 0.0205f)),
+            ["card_profile_wraith"] = ("wraith_idle_1024", new Vector4(1.4383f, 1.4383f, -0.1933f, -0.1871f)),
+            ["card_profile_wraith2"] = ("wraith2_idle_1024", new Vector4(1.2975f, 1.2975f, -0.0789f, -0.1119f)),
+            ["card_profile_green_ogre"] = ("green_ogre", new Vector4(1.2250f, 1.2250f, -0.1616f, -0.0724f)),
+            ["card_profile_bat_girl"] = ("bat_girl", new Vector4(1.0187f, 1.0187f, -0.0313f, -0.4864f)),
+            ["card_profile_skeletonhead"] = ("skeletonhead_idle_1024", new Vector4(3.0632f, 3.0632f, -1.0282f, -1.5730f)),
+            ["card_profile_boxer_rat"] = ("boxer_rat", new Vector4(1.8231f, 1.8231f, -0.3037f, -0.5924f)),
+            ["card_profile_chained_wraith"] = ("chained_wraith", new Vector4(1.4725f, 1.4725f, -0.2824f, -0.2905f)),
+            ["card_profile_gargoyle"] = ("gargoyle", new Vector4(1.6814f, 1.6814f, -0.4913f, -0.4080f)),
+            ["card_profile_spider_girl"] = ("spider_girl", new Vector4(1.4383f, 1.4383f, -0.1740f, -0.2466f)),
+            ["card_profile_stone_golem"] = ("stone_golem", new Vector4(1.8536f, 1.8536f, -0.4878f, -0.5536f)),
+            ["card_profile_seahorse_guard"] = ("seahorse_guard", new Vector4(1.1263f, 1.1263f, -0.1325f, -0.0542f)),
+            ["card_profile_jellyfish_caster"] = ("jellyfish_caster", new Vector4(1.1258f, 1.1258f, -0.0487f, -0.0553f)),
+            ["card_profile_mermaid_warrior"] = ("mermaid_warrior", new Vector4(1.2393f, 1.2393f, 0.0186f, -0.1437f)),
+            ["card_profile_abyss_creature"] = ("abyss_creature", new Vector4(1.6375f, 1.6375f, -0.3764f, -0.3277f)),
+            ["card_profile_corrupted_crab"] = ("corrupted_crab", new Vector4(1.6696f, 1.6696f, -0.5147f, -0.5113f)),
+            ["card_profile_phantom_captain"] = ("phantom_captain", new Vector4(1.5810f, 1.5810f, -0.3139f, -0.3726f))
+        };
+
+        public static string TexturePath(string bodyTexture, MonsterVariant variant) =>
+            Folder + bodyTexture + "_" + variant.ToString().ToLowerInvariant();
+
+        /// <summary>普通怪物或没有上色图时返回 null，也就是用默认材质。</summary>
+        public static Material Get(MonsterVariant variant, Sprite sprite)
+        {
+            if (variant == MonsterVariant.None || sprite == null || sprite.texture == null)
                 return null;
-            if (Cache.TryGetValue(variant, out var cached) && cached != null)
+
+            var key = (sprite.texture.name, variant);
+            if (Cache.TryGetValue(key, out var cached) && cached != null)
                 return cached;
 
+            var (body, uv) = Profiles.TryGetValue(key.Item1, out var profile) ? profile : (key.Item1, FullUv);
+            var paint = Resources.Load<Texture2D>(TexturePath(body, variant));
             var source = Resources.Load<Material>("UI_GrimhandVariant");
-            if (source == null)
+            if (paint == null || source == null)
                 return null;
 
-            var (high, mid, low, strength, pulse) = Tones(variant);
-            var material = new Material(source) { name = "Variant_" + variant, hideFlags = HideFlags.HideAndDontSave };
-            // 着色在 gamma 空间里做，颜色按原值传入
-            material.SetVector(HighColor, high);
-            material.SetVector(MidColor, mid);
-            material.SetVector(LowColor, low);
-            material.SetFloat(Strength, strength);
-            material.SetFloat(Pulse, pulse);
-            Cache[variant] = material;
+            var material = new Material(source)
+            {
+                name = "Variant_" + key.Item1 + "_" + variant,
+                hideFlags = HideFlags.HideAndDontSave
+            };
+            material.SetTexture(VariantTexture, paint);
+            material.SetVector(VariantUv, uv);
+            Cache[key] = material;
             return material;
         }
 
-        public static Color NameColor(MonsterVariant variant)
-        {
-            if (variant == MonsterVariant.None)
-                return Color.white;
-
-            Color color = Tones(variant).Mid;
-            color.a = 1f;
-            return Color.Lerp(color, Color.white, 0.35f);
-        }
-
-        static (Vector4 High, Vector4 Mid, Vector4 Low, float Strength, float Pulse) Tones(MonsterVariant variant) =>
+        public static Color NameColor(MonsterVariant variant) =>
             variant switch
             {
-                MonsterVariant.Flame => (Rgb(255, 198, 98), Rgb(206, 54, 30), Rgb(60, 8, 36), 0.84f, 0.16f),
-                MonsterVariant.Frost => (Rgb(226, 250, 255), Rgb(84, 158, 222), Rgb(20, 28, 92), 0.80f, 0.05f),
-                MonsterVariant.Venom => (Rgb(228, 250, 140), Rgb(92, 176, 54), Rgb(14, 40, 46), 0.80f, 0.10f),
-                MonsterVariant.Gold => (Rgb(255, 242, 176), Rgb(214, 146, 40), Rgb(84, 34, 22), 0.84f, 0.20f),
-                MonsterVariant.Stone => (Rgb(226, 218, 204), Rgb(132, 126, 120), Rgb(36, 36, 50), 0.88f, 0.00f),
-                _ => (Rgb(236, 186, 255), Rgb(118, 62, 198), Rgb(20, 8, 48), 0.82f, 0.12f)
+                MonsterVariant.None => Color.white,
+                MonsterVariant.Flame => new Color(0.94f, 0.55f, 0.36f),
+                MonsterVariant.Frost => new Color(0.62f, 0.82f, 0.94f),
+                MonsterVariant.Venom => new Color(0.68f, 0.82f, 0.44f),
+                MonsterVariant.Gold => new Color(0.94f, 0.76f, 0.38f),
+                MonsterVariant.Stone => new Color(0.74f, 0.72f, 0.68f),
+                _ => new Color(0.72f, 0.58f, 0.90f)
             };
-
-        static Vector4 Rgb(int r, int g, int b) => new(r / 255f, g / 255f, b / 255f, 1f);
     }
 }

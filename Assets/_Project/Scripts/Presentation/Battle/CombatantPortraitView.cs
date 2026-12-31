@@ -23,7 +23,11 @@ namespace Grimhand.Presentation.Battle
         const float WhiteFlashDuration = 0.07f;
         const float FloaterDuration = 0.95f;
         const float DeathDuration = 0.6f;
-        const float DamageFloaterFontSize = 28f;
+        const float DamageFloaterFontSize = 34f;
+        /// <summary>飘字落在上半身：立绘中心往上这么多（占立绘高度）。再高会顶到行动条。</summary>
+        const float FloaterBodyHeight = 0.10f;
+        const float FloaterRise = 26f;
+        const int FloaterSortOrder = BattleActionFocusOverlayLayer.SortOrder + 1;
         const float ActionEffectDuration = 0.4f;
         const float ActionEffectAlpha = 0.6f;
         [SerializeField] RectTransform portraitRoot;
@@ -51,6 +55,8 @@ namespace Grimhand.Presentation.Battle
         Coroutine _flashRoutine;
         Coroutine _damageHideRoutine;
         Text _damageFloater;
+        Outline _floaterOutline;
+        Outline _floaterHalo;
         PortraitImpactEffect _impact;
         static Material _whiteFlashMaterial;
         Material _variantMaterial;
@@ -179,7 +185,8 @@ namespace Grimhand.Presentation.Battle
         /// <summary>怪物变种的上色；普通单位传 None 恢复原色。</summary>
         public void SetVariant(MonsterVariant variant)
         {
-            var material = MonsterVariantMaterials.Get(variant);
+            var material = MonsterVariantMaterials.Get(
+                variant, _visuals != null ? _visuals.GetPortrait(_characterDefinitionId) : null);
             if (_variantMaterial == material)
                 return;
 
@@ -797,8 +804,8 @@ namespace Grimhand.Presentation.Battle
             rt.sizeDelta = new Vector2(140f, 44f);
         }
 
-        /// <summary>掉血/掉盾飘字：贴在立绘可视区域顶部略上方（红框位置），勿挂到槽位容器顶。</summary>
-        public void SetDamageFloaterAbovePortrait()
+        /// <summary>掉血/掉盾飘字：落在立绘上半身，不进上方行动条的范围。</summary>
+        public void SetDamageFloaterOnBody()
         {
             EnsureDamageFloater();
             if (_damageFloater == null)
@@ -813,10 +820,12 @@ namespace Grimhand.Presentation.Battle
             rt.SetAsLastSibling();
             rt.anchorMin = new Vector2(0.5f, 0.5f);
             rt.anchorMax = new Vector2(0.5f, 0.5f);
-            rt.pivot = new Vector2(0.5f, 0f);
-            rt.sizeDelta = new Vector2(160f, 40f);
-            rt.anchoredPosition = new Vector2(0f, ResolveSpriteTopLocalY(parent) + 6f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.sizeDelta = new Vector2(200f, 48f);
+            rt.anchoredPosition = FloaterHome(parent);
         }
+
+        Vector2 FloaterHome(RectTransform parent) => new(0f, ResolveSpriteTopLocalY(parent) * 2f * FloaterBodyHeight);
 
         /// <summary>立绘 Image 在 portraitRoot 内 letterbox 后的可视顶边（相对根中心）。</summary>
         float ResolveSpriteTopLocalY(RectTransform parent)
@@ -923,22 +932,43 @@ namespace Grimhand.Presentation.Battle
             var rt = go.GetComponent<RectTransform>();
             rt.anchorMin = new Vector2(0.5f, 0.5f);
             rt.anchorMax = new Vector2(0.5f, 0.5f);
-            rt.pivot = new Vector2(0.5f, 0f);
-            rt.anchoredPosition = new Vector2(0f, ResolveSpriteTopLocalY(anchor) + 6f);
-            rt.sizeDelta = new Vector2(160f, 40f);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = FloaterHome(anchor);
+            rt.sizeDelta = new Vector2(200f, 48f);
 
             _damageFloater = go.GetComponent<Text>();
             _damageFloater.font = Grimhand.Presentation.UiFonts.Body;
             _damageFloater.fontSize = (int)DamageFloaterFontSize;
             _damageFloater.fontStyle = FontStyle.Bold;
-            _damageFloater.alignment = TextAnchor.LowerCenter;
-            _damageFloater.color = new Color(1f, 0.28f, 0.28f, 1f);
+            _damageFloater.alignment = TextAnchor.MiddleCenter;
+            _damageFloater.horizontalOverflow = HorizontalWrapMode.Overflow;
+            _damageFloater.verticalOverflow = VerticalWrapMode.Overflow;
             _damageFloater.raycastTarget = false;
             _damageFloater.gameObject.SetActive(false);
 
-            var outline = go.AddComponent<Outline>();
-            outline.effectColor = new Color(0f, 0f, 0f, 0.9f);
-            outline.effectDistance = new Vector2(2f, -2f);
+            // 两层描边：里层同色系深色，外层近黑，压在皮肤、火光上都看得清
+            _floaterOutline = go.AddComponent<Outline>();
+            _floaterOutline.effectDistance = new Vector2(1.6f, -1.6f);
+            _floaterHalo = go.AddComponent<Outline>();
+            _floaterHalo.effectColor = new Color(0.05f, 0.02f, 0.03f, 0.85f);
+            _floaterHalo.effectDistance = new Vector2(1.4f, -1.4f);
+        }
+
+        void StyleFloater(Color fill, Color edge)
+        {
+            _damageFloater.color = fill;
+            if (_floaterOutline != null)
+                _floaterOutline.effectColor = edge;
+        }
+
+        /// <summary>飘字自成一层，旁边的立绘和特效都压不住它。</summary>
+        void LiftFloater()
+        {
+            var canvas = _damageFloater.GetComponent<Canvas>();
+            if (canvas == null)
+                canvas = _damageFloater.gameObject.AddComponent<Canvas>();
+            canvas.overrideSorting = true;
+            canvas.sortingOrder = FloaterSortOrder;
         }
 
         void EnsureActionEffectImage()
@@ -978,7 +1008,7 @@ namespace Grimhand.Presentation.Battle
             if (_damageFloater == null)
                 return;
 
-            _damageFloater.color = new Color(1f, 0.35f, 0.35f, 1f);
+            StyleFloater(new Color(1f, 0.90f, 0.72f, 1f), new Color(0.72f, 0.06f, 0.06f, 1f));
             _damageFloater.text = $"-{damage}";
             _floaterPunch = Mathf.Clamp(1.25f + damage * 0.015f, 1.3f, 2f);
             _damageFloater.gameObject.SetActive(true);
@@ -995,7 +1025,7 @@ namespace Grimhand.Presentation.Battle
             if (_damageFloater == null)
                 return;
 
-            _damageFloater.color = new Color(0.55f, 0.85f, 1f, 1f);
+            StyleFloater(new Color(0.86f, 0.95f, 1f, 1f), new Color(0.10f, 0.32f, 0.62f, 1f));
             _damageFloater.text = $"护甲 -{blocked}";
             _floaterPunch = 1.25f;
             _damageFloater.gameObject.SetActive(true);
@@ -1012,7 +1042,7 @@ namespace Grimhand.Presentation.Battle
             if (_damageFloater == null)
                 return;
 
-            _damageFloater.color = new Color(0.45f, 1f, 0.55f, 1f);
+            StyleFloater(new Color(0.86f, 1f, 0.80f, 1f), new Color(0.10f, 0.46f, 0.16f, 1f));
             _damageFloater.text = $"+{amount}";
             _floaterPunch = 1.35f;
             _damageFloater.gameObject.SetActive(true);
@@ -1029,7 +1059,8 @@ namespace Grimhand.Presentation.Battle
             if (_damageFloater == null)
                 return;
 
-            _damageFloater.color = new Color(1f, 0.92f, 0.35f, 1f);
+            StyleFloater(new Color(1f, 0.96f, 0.72f, 1f), new Color(0.56f, 0.38f, 0.04f, 1f));
+            _floaterPunch = 1.25f;
             _damageFloater.text = "闪避！";
             _damageFloater.gameObject.SetActive(true);
             if (!isActiveAndEnabled || !gameObject.activeInHierarchy)
@@ -1045,7 +1076,8 @@ namespace Grimhand.Presentation.Battle
             // 数字先弹大再回落，边上浮边淡出
             var rt = _damageFloater.rectTransform;
             var parent = rt.parent as RectTransform;
-            var home = new Vector2(0f, ResolveSpriteTopLocalY(parent) + 6f);
+            LiftFloater();
+            var home = FloaterHome(parent);
             var color = _damageFloater.color;
             var duration = BattlePresentationSpeed.ScaleDuration(FloaterDuration);
             var elapsed = 0f;
@@ -1055,7 +1087,7 @@ namespace Grimhand.Presentation.Battle
                 var t = Mathf.Clamp01(elapsed / duration);
                 var pop = t < 0.18f ? Mathf.Lerp(0.6f, _floaterPunch, t / 0.18f) : Mathf.Lerp(_floaterPunch, 1f, (t - 0.18f) / 0.25f);
                 rt.localScale = new Vector3(pop, pop, 1f);
-                rt.anchoredPosition = home + new Vector2(0f, 30f * Mathf.Sqrt(t));
+                rt.anchoredPosition = home + new Vector2(0f, FloaterRise * Mathf.Sqrt(t));
                 color.a = t < 0.65f ? 1f : 1f - (t - 0.65f) / 0.35f;
                 _damageFloater.color = color;
                 yield return null;

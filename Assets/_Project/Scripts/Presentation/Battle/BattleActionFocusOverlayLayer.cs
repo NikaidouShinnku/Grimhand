@@ -40,6 +40,14 @@ namespace Grimhand.Presentation.Battle
             return rt;
         }
 
+        /// <summary>离开战斗画面时连同抬起来的立绘和飘字一起藏掉，否则会留在宝箱、商店等界面上。</summary>
+        public static void SetVisible(Transform battleScreenRoot, bool visible)
+        {
+            var layer = battleScreenRoot != null ? battleScreenRoot.Find(LayerName) : null;
+            if (layer != null)
+                layer.gameObject.SetActive(visible);
+        }
+
         public static Transform FindBattleScreenRoot(Transform from)
         {
             var t = from;

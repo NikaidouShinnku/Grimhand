@@ -36,7 +36,7 @@ namespace Grimhand.Presentation.Battle
 
         const float ExpeditionPanelWidth = 320f;
         const float ExpeditionPanelHeight = 84f;
-        const float PlanningActionsWidth = 404f;
+        const float PlanningActionsWidth = 436f;
         const float PlanningActionsHeight = 116f;
         const float PlanningActionButtonWidth = PlanningActionButtonStyle.DefaultWidth;
         const float PlanningActionsAboveIntentGap = 10f;
@@ -82,7 +82,7 @@ namespace Grimhand.Presentation.Battle
         static float HandLeftInset =>
             Mathf.Max(InventoryButtonSize + InventoryGap, EnergyHudLeft + EnergyHudWidth) + 12f;
         // 右侧留给出牌/空过，避免与下移后的按钮重叠
-        static float HandRightInset => PlanningActionsWidth + IntentPanelRight - 28f;
+        static float HandRightInset => PlanningActionsWidth + IntentPanelRight - 60f;
         static float UpperRowBottom => CardRowBottom + CardRowHeight + RowGap;
         // 出牌/空过贴在手牌上沿附近（红框位置），不再悬在半空
         static float PlanningActionsBottom => CardRowBottom + ScaledCardHeight * 0.52f;
@@ -844,7 +844,7 @@ namespace Grimhand.Presentation.Battle
                 layout = actionBar.gameObject.AddComponent<HorizontalLayoutGroup>();
 
             layout.spacing = 8;
-            layout.padding = new RectOffset(0, 0, 0, 0);
+            layout.padding = new RectOffset(0, 8, 0, 0);
             layout.childAlignment = TextAnchor.MiddleRight;
             layout.childControlWidth = false;
             layout.childControlHeight = false;

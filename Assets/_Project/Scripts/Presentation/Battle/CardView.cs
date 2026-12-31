@@ -323,7 +323,7 @@ namespace Grimhand.Presentation.Battle
         void ApplyOwner(string characterId, Sprite portrait, Sprite skillArt, MonsterVariant variant)
         {
             EnsureOwnerWidgets();
-            _ownerMaterial = MonsterVariantMaterials.Get(variant);
+            _ownerMaterial = MonsterVariantMaterials.Get(variant, portrait);
             _ownerBadge.material = _ownerMaterial;
             if (artImage != null)
                 artImage.material = skillArt == null ? _ownerMaterial : null;

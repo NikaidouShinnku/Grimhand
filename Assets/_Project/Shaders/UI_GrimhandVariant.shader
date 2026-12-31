@@ -4,11 +4,8 @@ Shader "UI/GrimhandVariant"
     {
         [PerRendererData] _MainTex ("Sprite Texture", 2D) = "white" {}
         _Color ("Tint", Color) = (1,1,1,1)
-        _HighColor ("Bright Tone", Color) = (1,0.4,0.2,1)
-        _MidColor ("Middle Tone", Color) = (0.8,0.2,0.1,1)
-        _LowColor ("Dark Tone", Color) = (0.2,0,0.05,1)
-        _Strength ("Strength", Range(0,1)) = 0.78
-        _Pulse ("Highlight Pulse", Range(0,0.5)) = 0.1
+        [NoScaleOffset] _VariantTex ("Repainted Parts (alpha = where)", 2D) = "black" {}
+        _VariantUv ("Repaint UV (xy scale, zw offset)", Vector) = (1,1,0,0)
 
         _StencilComp ("Stencil Comparison", Float) = 8
         _Stencil ("Stencil ID", Float) = 0
@@ -78,11 +75,8 @@ Shader "UI/GrimhandVariant"
 
             sampler2D _MainTex;
             fixed4 _Color;
-            half4 _HighColor;
-            half4 _MidColor;
-            half4 _LowColor;
-            half _Strength;
-            half _Pulse;
+            sampler2D _VariantTex;
+            float4 _VariantUv;
             fixed4 _TextureSampleAdd;
             float4 _ClipRect;
             float4 _MainTex_ST;
@@ -102,25 +96,13 @@ Shader "UI/GrimhandVariant"
             fixed4 frag(v2f IN) : SV_Target
             {
                 half4 color = tex2D(_MainTex, IN.texcoord) + _TextureSampleAdd;
-                half3 source = color.rgb;
-                #ifndef UNITY_COLORSPACE_GAMMA
-                source = LinearToGammaSpace(source);
-                #endif
-
-                // 按明暗重新上色：暗、中、亮各一个颜色，保留原画的描边和层次
-                half peak = max(source.r, max(source.g, source.b));
-                half tone = saturate(dot(source, half3(0.3, 0.59, 0.11)) * 0.65 + peak * 0.35);
-                half3 graded = tone < 0.45
-                    ? lerp(_LowColor.rgb, _MidColor.rgb, tone / 0.45)
-                    : lerp(_MidColor.rgb, _HighColor.rgb, saturate((tone - 0.45) / 0.45));
-                graded *= saturate(tone * 3.4);
-                graded *= 1 + _Pulse * sin(_Time.y * 2.4 + IN.texcoord.y * 5) * tone;
-                source = saturate(lerp(source, graded, _Strength));
-
-                #ifndef UNITY_COLORSPACE_GAMMA
-                source = GammaToLinearSpace(source);
-                #endif
-                color.rgb = source;
+                // 只替换上色图标出的部位，其余保持原画
+                float2 uv = IN.texcoord * _VariantUv.xy + _VariantUv.zw;
+                half4 paint = tex2D(_VariantTex, uv);
+                float2 inside = step(0, uv) * step(uv, 1);
+                half amount = paint.a * inside.x * inside.y;
+                color.rgb = lerp(color.rgb, paint.rgb, amount);
+                color.a = max(color.a, amount);
                 color *= IN.color;
 
                 #ifdef UNITY_UI_CLIP_RECT

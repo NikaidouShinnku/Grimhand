@@ -14,28 +14,28 @@ namespace Grimhand.Expedition
         public const int FirstLayer = 2;
         const int SeedSalt = 0x5A71C0DE;
 
-        /// <summary>原色相近、换了颜色也看不出来的搭配不使用。</summary>
+        /// <summary>不合这种生物的搭配不使用，例如石头水母；本来就是那个颜色、看不出区别的也不用。</summary>
         static readonly Dictionary<string, MonsterVariant[]> Excluded = new()
         {
             ["char_goblin"] = new[] { MonsterVariant.Venom },
-            ["char_slime"] = new[] { MonsterVariant.Frost },
-            ["char_skeleton"] = new[] { MonsterVariant.Stone, MonsterVariant.Frost },
-            ["char_skeleton_elite"] = new[] { MonsterVariant.Stone, MonsterVariant.Frost },
-            ["char_wraith"] = new[] { MonsterVariant.Stone, MonsterVariant.Frost },
-            ["char_wraith_elite"] = new[] { MonsterVariant.Stone, MonsterVariant.Frost },
+            ["char_slime"] = new[] { MonsterVariant.Frost, MonsterVariant.Stone },
+            ["char_wraith"] = new[] { MonsterVariant.Stone },
+            ["char_wraith_elite"] = new[] { MonsterVariant.Frost, MonsterVariant.Stone },
             ["char_ogre"] = new[] { MonsterVariant.Venom },
-            ["char_rat"] = new[] { MonsterVariant.Gold },
-            ["char_chain_wraith"] = new[] { MonsterVariant.Stone, MonsterVariant.Frost },
+            ["char_chain_wraith"] = new[] { MonsterVariant.Stone },
             ["char_gargoyle"] = new[] { MonsterVariant.Stone },
             ["char_spider_lady"] = new[] { MonsterVariant.Stone },
             ["char_stone_golem"] = new[] { MonsterVariant.Stone },
-            ["char_seahorse_guard"] = new[] { MonsterVariant.Frost },
-            ["char_jellyfish_caster"] = new[] { MonsterVariant.Frost },
+            ["char_jellyfish_caster"] = new[] { MonsterVariant.Frost, MonsterVariant.Stone },
             ["char_mermaid_warrior"] = new[] { MonsterVariant.Frost },
             ["char_abyss_creature"] = new[] { MonsterVariant.Stone },
             ["char_corrupted_crab"] = new[] { MonsterVariant.Shadow },
-            ["char_phantom_captain"] = new[] { MonsterVariant.Frost }
+            ["char_phantom_captain"] = new[] { MonsterVariant.Frost, MonsterVariant.Stone }
         };
+
+        public static bool Allows(string characterId, MonsterVariant kind) =>
+            kind != MonsterVariant.None
+            && (!Excluded.TryGetValue(characterId ?? "", out var excluded) || System.Array.IndexOf(excluded, kind) < 0);
 
         public static void Apply(BattleConfig config, int layer, bool isElite, int seed, int difficulty)
         {
@@ -118,13 +118,12 @@ namespace Grimhand.Expedition
         static MonsterVariant PickKind(
             CombatantConfig enemy, int enemyCount, HashSet<MonsterVariant> used, BattleRng rng)
         {
-            Excluded.TryGetValue(enemy.CharacterDefinitionId ?? "", out var excluded);
             var pool = new List<MonsterVariant>();
             for (var kind = MonsterVariant.Flame; kind <= MonsterVariant.Shadow; kind++)
             {
                 // 单独一只怪永远是“最后一只”，暗影对它没有取舍
                 if (used.Contains(kind) || kind == MonsterVariant.Shadow && enemyCount < 2
-                    || excluded != null && System.Array.IndexOf(excluded, kind) >= 0)
+                    || !Allows(enemy.CharacterDefinitionId, kind))
                     continue;
 
                 pool.Add(kind);
